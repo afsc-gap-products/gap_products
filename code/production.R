@@ -37,12 +37,20 @@ taxon_groups <-
   gapindex::sql_query(channel = channel,
                       query = "
 SELECT 
-    *
+    COMPS.GROUP_STANZA_ID, 
+    STANZAS.GROUP_CODE, 
+    COMPS.SPECIES_CODE, 
+    STANZAS.YEAR_START, 
+    STANZAS.YEAR_END
 FROM 
     GAP_TAXONOMY.TAXON_GROUP_COMPOSITION COMPS
 JOIN 
     GAP_TAXONOMY.TAXON_GROUP_STANZAS STANZAS 
         ON COMPS.GROUP_STANZA_ID = STANZAS.GROUP_STANZA_ID
+WHERE 
+    STANZAS.GROUP_CODE NOT IN (69323, 69322, 68580, 68560, 68590)
+ORDER BY 
+    STANZAS.GROUP_CODE
                   ")
 
 ##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -115,7 +123,7 @@ for (iregion in 1:length(x = regions) ) { ## Loop over regions -- start
     subset(x = production_data$species,
            subset = GROUP_CODE %in% single_taxon_stanza_ids 
            & ID_RANK == "species")$GROUP_CODE    
-
+  
   ## Remove complex data from the size and age data
   production_data$size <- 
     subset(x = production_data$size,
@@ -291,9 +299,12 @@ for (iregion in 1:length(x = regions) ) { ## Loop over regions -- start
   
   ## AREA_ID_FOOTPRINT denotes survey footprint and distinguishes the EBS
   ## STANDARD area vs EBS STANDARD PLUS NW 
-  production_agecomp$AREA_ID_FOOTPRINT <-
-    c("52" = "AI", "47" = "GOA", "78" = "BSS",
-      "98" = "EBS STANDARD PLUS NW", "143" = "NBS" )[paste(regions[iregion])]
+  production_agecomp$AREA_ID_FOOTPRINT <- 
+    c("98" =  99900, 
+      "143" = 99902, 
+      "47" =  99903, 
+      "52" =  99904, 
+      "78" =  99905)[paste(regions[iregion])]
   
   ## if EBS, recalculate agecomps using only the EBS Standard Region (sans
   ## strata 82 and 90) and then append to production_agecomp.
@@ -330,8 +341,7 @@ EBS Standard Area.\n\n")
     
     ## Remove subareas associated w/ the EBS + NW region from the subarea slot
     production_data_ebsstand$subarea <- 
-      subset(x = production_data_ebsstand$subarea,
-             subset = !(AREA_ID %in% c(7, 8, 9, 100, 200, 300, 99900)))
+      production_data_ebsstand$subarea[!AREA_ID %in% c(7, 8, 9, 100, 200, 300, 99900)]
     
     ## Calculate and zero-fill CPUE
     cat("\nRecalculating CPUE for the EBS Standard Area...")
@@ -424,58 +434,28 @@ EBS Standard Area.\n\n")
     names(x = production_agecomp_stratum_ebsstand$age_comp)[
       names(x = production_agecomp_stratum_ebsstand$age_comp) == "STRATUM"] <-
       "AREA_ID"
-    production_agecomp_stratum_ebsstand$age_comp$AREA_ID_FOOTPRINT <- 
-      "EBS STANDARD"
-    production_agecomp_region_ebsstand$AREA_ID_FOOTPRINT <-
-      "EBS STANDARD"
+    production_agecomp_stratum_ebsstand$age_comp$AREA_ID_FOOTPRINT <- 99901
+    production_agecomp_region_ebsstand$AREA_ID_FOOTPRINT <- 99901
     
     production_agecomp <-
       rbind(
         production_agecomp,
         production_agecomp_region_ebsstand,
-        production_agecomp_stratum_ebsstand$age_comp[, 
-                                                     names(x = production_agecomp_region_ebsstand),
-                                                     with = F])
+        production_agecomp_stratum_ebsstand$age_comp[
+          , 
+          names(x = production_agecomp_region_ebsstand),
+          with = F
+        ])
     
   }
-  
-  # ## For certain SPECIES_CODEs, constrain all of the data tables to only the
-  # ## years when we feel confident about their taxonomic accuracy, e.g., remove
-  # ## northern rock sole values prior to 1996.
-  # for (irow in 1:nrow(x = spp_start_year)) { ## Loop over species -- start
-  #   for (idata in paste0("production_", ## Loop over data table -- start
-  #                        c("cpue", "biomass", "sizecomp", "agecomp"))) { 
-  #     assign(x = idata,
-  #            value = subset(
-  #              x = get(idata),
-  #              subset = !(SPECIES_CODE == spp_start_year$SPECIES_CODE[irow] & 
-  #                           YEAR < spp_start_year$YEAR_STARTED[irow])
-  #            )
-  #     )
-  #   } ## Loop over data table -- end
-  # } ## Loop over species -- end
-  
-  ## Remove commercial crab data from cpue and biomass tables
-  production_cpue <- 
-    production_cpue[!(SPECIES_CODE %in% c(69323,69322,68580,68560,68590))]
-  production_biomass <- 
-    production_biomass[!(SPECIES_CODE %in% c(69323,69322,68580,68560,68590))]
   
   ## The EBS agecomp only applies to the Standard + NW area and thus should only
   ## go back to 1987.
-  if (names(x = regions[iregion]) == "EBS") {
-    
-    production_agecomp <- 
-      subset(x = production_agecomp,
-             subset = (YEAR >= 1987 & 
-                         AREA_ID_FOOTPRINT == "EBS STANDARD PLUS NW") |
-               (YEAR >= 1982 & 
-                  AREA_ID_FOOTPRINT == "EBS STANDARD"))
-    production_agecomp <- 
-      subset(x = production_agecomp,
-             subset = !(AREA_ID == 99901 & 
-                          AREA_ID_FOOTPRINT == "EBS STANDARD PLUS NW"))
-  }
+  if (names(x = regions[iregion]) == "EBS") 
+    production_agecomp <- production_agecomp[
+      (YEAR >= 1987 & AREA_ID_FOOTPRINT == 99900 & AREA_ID != 99901) |
+        (YEAR >= 1982 & AREA_ID_FOOTPRINT == 99901)
+    ]
   
   ## Save to the temp/ folder 
   cat("\nSaving output to temp/production/...")
