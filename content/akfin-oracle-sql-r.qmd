@@ -11,18 +11,17 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, error = FALSE, message = FAL
 
 ## Access data via Oracle (AFSC only) {.unnumbered}
 
-AFSC `Oracle` users can access the database via `SQL developer` to view and pull the production data directly from the `GAP_PRODUCTS` `Oracle` schema. The user can also use `SQL developer` to view and pull the GAP Products data directly from the `GAP_PRODUCTS` `Oracle` schema. 
+AFSC `Oracle` users can access the database via `SQL Developer` to view and pull the production data directly from the `GAP_PRODUCTS` `Oracle` schema. The user can also use `SQL developer` to view and pull the GAP Products data directly from the `GAP_PRODUCTS` `Oracle` schema. 
 
 ### Connect to Oracle from R
 
 Many users will want to access the data from `Oracle` using `R`. The user will need to install the `RODBC` `R` package and ask OFIS (IT) connect `R` to `Oracle`. Then, use the following code in `R` to establish a connection from `R` to `Oracle`: 
 
-Here, the user can establish the oracle connection by entering their username and password in the `channel <- gapindex::oracle_connect()` function. Never save usernames or passwords in scripts that may be intentionally or unintentionally shared with others. If no username and password is entered in the function, pop-ups will appear on the screen asking for the username and password. 
+Here, the user can establish the oracle connection by entering their username and password in the `channel <- gapindex::get_connected()` function. Never save usernames or passwords in scripts that may be intentionally or unintentionally shared with others. If no username and password is entered in the function, pop-ups will appear on the screen asking for the username and password. 
 
 After you connect to VPN, you'll be able to log into Oracle. 
 
 ```{r oracle-connect-2, echo = TRUE, eval = FALSE}
-library(RODBC)
 channel <- gapindex::get_connected()
 ```
 
@@ -31,10 +30,10 @@ channel <- gapindex::get_connected()
 ```{r load packages, echo = TRUE, eval = TRUE}
 library(gapindex)
 library(RODBC)
-library(flextable)
+library(flextable); set_flextable_defaults(big.mark = "")
 library(ggplot2)
 library(magrittr)
-library(dplyr)
+library(tidyverse)
 ```
 
 ### Ex. Select all data from tables
@@ -48,74 +47,20 @@ You can download all of the tables locally using a variation of the code below. 
 #| warning: false
 #| echo: true
 
-locations <- c(
-  "GAP_PRODUCTS.AKFIN_AGECOMP", 
-  "GAP_PRODUCTS.AKFIN_AREA", 
-  "GAP_PRODUCTS.AKFIN_BIOMASS", 
-  "GAP_PRODUCTS.AKFIN_CATCH", 
-  "GAP_PRODUCTS.AKFIN_CPUE", 
-  "GAP_PRODUCTS.AKFIN_CRUISE", 
-  "GAP_PRODUCTS.AKFIN_HAUL", 
-  "GAP_PRODUCTS.AKFIN_LENGTH", 
-  "GAP_PRODUCTS.AKFIN_METADATA_COLUMN", 
-  "GAP_PRODUCTS.AKFIN_SIZECOMP", 
-  "GAP_PRODUCTS.AKFIN_SPECIMEN", 
-  "GAP_PRODUCTS.AKFIN_STRATUM_GROUPS", 
-  "GAP_PRODUCTS.AKFIN_SURVEY_DESIGN", 
-  "GAP_PRODUCTS.AKFIN_TAXONOMIC_CLASSIFICATION"
-)
+## vector of tables you want to pull
+tbl_names <- c("AGECOMP", "AREA", "BIOMASS", "CPUE", "CRUISE", "HAUL", "LENGTH", 
+               "METADATA_COLUMN", "SIZECOMP", "SPECIMEN", "STRATUM_GROUPS",
+               "SURVEY_DESIGN")
 
-for (i in 1:length(locations)) {
-  print(locations[i])
-  a <- RODBC::sqlQuery(channel, paste0("SELECT * FROM ", locations[i]))
-  write.csv(x = a, file = here::here("data", paste0(locations[i], ".csv")))
+output_dir <- choose.dir()
+
+for (itbl in tbl_names) {
+  RODBC::sqlQuery(channel = channel, 
+                  query = paste0("SELECT * FROM GAP_PRODUCTS.", itbl)) |>
+    write.csv(file = here::here(output_dir, paste0(itbl, ".csv")))
+  cat("Finished downloading", itbl, "\n")
 }
 ```
-
-```{r}
-#| label: test-11
-#| message: false
-#| warning: false
-#| echo: true
-#| eval: false
-#| tbl-cap: "Pull AI rockfish with {dbplyr}. "
-
-library(odbc)
-library(RODBC)
-library(dbplyr)
-
-my_spp_codes <- c(
-  30010, #	Sebastolobus sp.	thornyhead unid.
-  30020, #	Sebastolobus alascanus	shortspine thornyhead
-  30025, #	Sebastolobus macrochir	broadfin thornyhead
-  30330, #	Sebastes melanops	black rockfish
-  30430, #	Sebastes proriger	redstripe rockfish
-  30470, #	Sebastes ruberrimus	yelloweye rockfish
-  30475, #	Sebastes babcocki	redbanded rockfish
-  30535, #	Sebastes variegatus	harlequin rockfish
-  30560, # Sebastes zacentrus	sharpchin rockfish
-  30600, # Sebastes reedi	yellowmouth rockfish
-  30030, # Sebastolobus altivelis	longspine thornyhead
-  30040, # Sebastes sp.	rockfish unid.
-  30100, # Sebastes brevispinis	silvergray rockfish
-  30150, # NA	dusky and dark rockfishes unid.
-  30152, # Sebastes variabilis	dusky rockfish
-  30170, # Sebastes crameri	darkblotched rockfish
-  30270) # Sebastes helvomaculatus	rosethorn rockfish
-
-a <- dplyr::tbl(channel, dplyr::sql('gap_products.akfin_biomass')) |> 
-  dplyr::rename_all(tolower) |> 
-  dplyr::select(survey_definition_id, area_id, species_code, year, biomass_mt, biomass_var) |> 
-  dplyr::filter(species_code %in% my_spp_codes & 
-                  area_id %in% 99904 & 
-                  year >= 1991) |> 
-  dplyr::collect() 
-
-flextable::flextable(head(a)) |> 
-  flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra()
-```
-
 
 ### Ex. CPUE for all EBS and NBS stations with associated haul, cruise, and species information.
 
@@ -126,111 +71,108 @@ flextable::flextable(head(a)) |>
 #| echo: true
 #| tbl-cap: "CPUE for all EBS and NBS stations with associated haul, cruise, and species information. "
 
-a <- RODBC::sqlQuery(channel = channel, # NOT RACEBASE.HAUL
+a <- RODBC::sqlQuery(channel = channel, 
                      query = paste0(
                        "
 -- Select columns for output data
 SELECT
-cr.CRUISEJOIN,
-cr.CRUISE,
-cr.YEAR,
-cr.SURVEY_DEFINITION_ID,
-cr.SURVEY_NAME,
-cr.VESSEL_ID,
-cr.VESSEL_NAME,
-cp.HAULJOIN,
-cp.SPECIES_CODE,
-tt.SPECIES_NAME,
-tt.COMMON_NAME,
-cp.WEIGHT_KG,
-cp.COUNT,
-cp.AREA_SWEPT_KM2,
-cp.CPUE_KGKM2,
-cp.CPUE_NOKM2,
-hh.HAUL,
-hh.STATION
+  cr.CRUISEJOIN,
+  cr.CRUISE,
+  cr.YEAR,
+  cr.SURVEY_DEFINITION_ID,
+  cr.SURVEY_NAME,
+  cr.VESSEL_ID,
+  cr.VESSEL_NAME,
+  cp.HAULJOIN,
+  cp.SPECIES_CODE,
+  tt.SPECIES_NAME,
+  tt.COMMON_NAME,
+  cp.WEIGHT_KG,
+  cp.COUNT,
+  cp.AREA_SWEPT_KM2,
+  cp.CPUE_KGKM2,
+  cp.CPUE_NOKM2,
+  hh.HAUL,
+  hh.STATION
 
 -- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_HAUL hh
-LEFT JOIN GAP_PRODUCTS.AKFIN_CRUISE cr
-ON hh.CRUISEJOIN = cr.CRUISEJOIN
-LEFT JOIN GAP_PRODUCTS.AKFIN_CPUE cp
-ON hh.HAULJOIN = cp.HAULJOIN
-LEFT JOIN GAP_PRODUCTS.TAXONOMIC_CLASSIFICATION tt
-ON cp.SPECIES_CODE = tt.SPECIES_CODE
+FROM 
+  GAP_PRODUCTS.HAUL hh
+LEFT JOIN 
+  GAP_PRODUCTS.CRUISE cr ON hh.CRUISEJOIN = cr.CRUISEJOIN
+LEFT JOIN 
+  GAP_PRODUCTS.CPUE cp ON hh.HAULJOIN = cp.HAULJOIN
+LEFT JOIN 
+  GAP_PRODUCTS.TAXONOMIC_CLASSIFICATION tt ON cp.SPECIES_CODE = tt.SPECIES_CODE
 
 -- Filter for EBS and NBS observations
-WHERE SURVEY_DEFINITION_ID IN (143, 98) -- 143 NBS, 98 EBS
-AND tt.SURVEY_SPECIES = 1
+WHERE 
+  SURVEY_DEFINITION_ID IN (143, 98) -- 143 NBS, 98 EBS
+  AND tt.ACTIVE = 1
 
 -- Only return the first 3 rows because otherwise this would be a huge table!
-FETCH FIRST 3 ROWS ONLY;")) 
+FETCH FIRST 6 ROWS ONLY;")) 
 
 flextable::flextable(head(a[,2:8])) |> 
   flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra()
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
 ```
 
-### Ex. CPUE for all stations contained in the INPFC Shumagin region (AREA_ID = 919) for Pacific cod. 
+### Ex. western Aleutian Pacific cod CPUE. 
 
 ```{r}
 #| label: test-8
 #| message: false
+#| tbl-cap: "PCod CPUE in the Western AI (AREA_ID = 299). "
 #| warning: false
 #| echo: true
 
 dat <- RODBC::sqlQuery(channel = channel,
                        query =
                          "
--- Select columns for output data
-SELECT 
-HAULJOIN, 
-SPECIES_CODE, 
-STRATUM, 
-LATITUDE_DD_START, 
-LONGITUDE_DD_START,
-CPUE_KGKM2, 
-GEAR_TEMPERATURE_C
-
+SELECT  
+  CRUISE.SURVEY_DEFINITION_ID,
+  CRUISE.YEAR,
+  cpue.HAULJOIN, 
+  cpue.SPECIES_CODE, 
+  haul.STRATUM, 
+  haul.LATITUDE_DD_START, 
+  haul.LONGITUDE_DD_START,
+  cpue.CPUE_KGKM2, 
+  haul.GEAR_TEMPERATURE_C
+  
 -- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_CPUE cpue
-LEFT JOIN GAP_PRODUCTS.AKFIN_HAUL haul
-USING (HAULJOIN) 
+FROM 
+  GAP_PRODUCTS.CPUE cpue
+JOIN -- attach haul info
+  GAP_PRODUCTS.HAUL haul on haul.HAULJOIN = cpue.HAULJOIN 
+JOIN -- attach cruise info
+  GAP_PRODUCTS.CRUISE cruise on cruise.CRUISEJOIN = haul.CRUISEJOIN
+JOIN -- attach specific design_year given the survey and survey year
+  GAP_PRODUCTS.SURVEY_DESIGN DESIGN ON DESIGN.SURVEY_DEFINITION_ID = CRUISE.SURVEY_DEFINITION_ID AND DESIGN.YEAR = CRUISE.YEAR
+JOIN -- join stratum groupings by subareas 
+  GAP_PRODUCTS.STRATUM_GROUPS STRATUM_GROUPS ON STRATUM_GROUPS.STRATUM = HAUL.STRATUM
 
--- Filter for P. Cod observations
-WHERE SPECIES_CODE IN (21720)
-
--- Select all stratum within the area_id 919 (INPFC Shumagin region)
-AND haul.STRATUM IN
-(
-SELECT 
-STRATUM
-FROM GAP_PRODUCTS.AKFIN_STRATUM_GROUPS 
-WHERE AREA_ID = 919
-);")
-```
-
-```{r}
-#| label: test-8-tbl
-#| tbl-cap: "CPUE for all stations contained in the Shumagin region (AREA_ID = 919). "
-#| message: false
-#| warning: false
-#| echo: true
-
-dat <- dat |> 
-  dplyr::select(HAULJOIN, STRATUM, SPECIES_CODE, LATITUDE_DD_START, LONGITUDE_DD_START, CPUE_KGKM2, GEAR_TEMPERATURE_C) |> 
-  dplyr::mutate(SPECIES_CODE = as.character(SPECIES_CODE), 
-                STRATUM = as.character(STRATUM)) |> 
-  dplyr::arrange(SPECIES_CODE)
+WHERE 
+    -- Filter for P. Cod observations the Western AI  
+    CPUE.SPECIES_CODE IN (21720, 21740)
+    AND CRUISE.SURVEY_DEFINITION_ID = 52
+    AND STRATUM_GROUPS.AREA_ID = 299
+;
+"
+)
 
 flextable::flextable(head(dat)) |>   
   flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra()
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
+
 ```
 
 ### Ex. EBS Pacific Ocean perch CPUE and [`akgfmaps`](https://github.com/afsc-gap-products/akgfmaps) map 
 
-Pacific Ocean perch catch-per-unit-effort estimates for EBS in 2021 from `GAP_PRODUCTS.AKFIN_CPUE` and map constructed using [`akgfmaps`](https://github.com/afsc-gap-products/akgfmaps). Here, we'll use AKFIN HAUL and CRUISES data also included in this repo, for convenience, though they are very similar to their `RACEBASE` analogs. 
+Pacific Ocean perch catch-per-unit-effort estimates for EBS in 2021 from `GAP_PRODUCTS.CPUE` and map constructed using [`akgfmaps`](https://github.com/afsc-gap-products/akgfmaps).
 
 ```{r}
 #| label: test-6
@@ -243,23 +185,29 @@ dat <- RODBC::sqlQuery(channel = channel,
                          "
 -- Select columns for output data
 SELECT 
-(cp.CPUE_KGKM2/100) CPUE_KGHA, -- akgfmaps is expecting hectares, but can take any units
-hh.LATITUDE_DD_START LATITUDE,
-hh.LONGITUDE_DD_START LONGITUDE
+  (cp.CPUE_KGKM2/100) CPUE_KGHA, -- akgfmaps is expecting hectares, but can take any units
+  hh.LATITUDE_DD_START LATITUDE,
+  hh.LONGITUDE_DD_START LONGITUDE
 
 -- Use HAUL data to obtain LATITUDE & LONGITUDE and connect to cruisejoin
-FROM GAP_PRODUCTS.AKFIN_CPUE cp
-LEFT JOIN GAP_PRODUCTS.AKFIN_HAUL hh
-ON cp.HAULJOIN = hh.HAULJOIN
+FROM 
+  GAP_PRODUCTS.CPUE cp
+  
+LEFT JOIN 
+  GAP_PRODUCTS.HAUL hh ON cp.HAULJOIN = hh.HAULJOIN
 
 -- Use CRUISES data to obtain YEAR and SURVEY_DEFINITION_ID
-LEFT JOIN GAP_PRODUCTS.AKFIN_CRUISE cc
-ON hh.CRUISEJOIN = cc.CRUISEJOIN
+LEFT JOIN GAP_PRODUCTS.CRUISE cc ON hh.CRUISEJOIN = cc.CRUISEJOIN
 
 -- Filter data
-WHERE cp.SPECIES_CODE = 30060 
-AND cc.SURVEY_DEFINITION_ID = 98 
-AND cc.YEAR = 2021;")
+WHERE 
+  cp.SPECIES_CODE = 30060 
+  AND cc.SURVEY_DEFINITION_ID = 98 
+  AND cc.YEAR = 2021
+  
+-- Order by descending CPUE
+ORDER by -cp.CPUE_KGKM2
+;")
 ```
 
 ```{r}
@@ -269,12 +217,12 @@ AND cc.YEAR = 2021;")
 #| warning: false
 #| echo: true
 
-dat |> 
-  dplyr::arrange(desc(CPUE_KGHA)) |> 
+dat |>
   head() |> 
   flextable::flextable() |>  
   flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra()
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
 ```
 
 
@@ -285,9 +233,6 @@ dat |>
 #| echo: true
 #| warning: false
 
-# pak::pak("afsc-gap-products/akgfmaps")
-library(akgfmaps)
-
 figure <- akgfmaps::make_idw_map(
   x = dat, # Pass data as a data frame
   region = "bs.south", # Predefined EBS area
@@ -295,7 +240,8 @@ figure <- akgfmaps::make_idw_map(
   in.crs = "+proj=longlat", # Set input coordinate reference system
   out.crs = "EPSG:3338", # Set output coordinate reference system
   grid.cell = c(20000, 20000), # 20x20km grid
-  key.title = "Pacific Ocean perch") # Include in the legend title
+  key.title = "Pacific Ocean perch" # Include in the legend title
+) 
 
 figure$plot
 ```
@@ -313,29 +259,32 @@ Biomass and abundance for Pacific Ocean perch from 1990 – 2023 for the western
 dat <- RODBC::sqlQuery(channel = channel, 
                        query = 
                          "
--- Manipulate data to join to
-WITH FILTERED_STRATA AS (
-SELECT AREA_ID, DESCRIPTION FROM GAP_PRODUCTS.AKFIN_AREA
-WHERE AREA_TYPE in ('REGULATORY AREA', 'REGION') 
-AND SURVEY_DEFINITION_ID = 47
--- Use the AREA records associated with the GOA stratification prior to 2025
-AND DESIGN_YEAR = 1984)
-
--- Select columns for output data
 SELECT 
-BIOMASS_MT,
-POPULATION_COUNT, 
-YEAR, 
-DESCRIPTION
-
--- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_BIOMASS BIOMASS
-JOIN FILTERED_STRATA STRATA 
-ON STRATA.AREA_ID = BIOMASS.AREA_ID
-
--- Filter data results
-WHERE BIOMASS.SPECIES_CODE = 30060
-AND BIOMASS.YEAR BETWEEN 1990 AND 2023")
+  BIOMASS.YEAR, 
+  BIOMASS.SPECIES_CODE,
+  STRATA.AREA_ID,
+  STRATA.DESCRIPTION,
+  BIOMASS.BIOMASS_MT,
+  BIOMASS.POPULATION_COUNT
+  
+FROM 
+  GAP_PRODUCTS.BIOMASS BIOMASS
+  
+JOIN 
+  GAP_PRODUCTS.AREA STRATA 
+    ON STRATA.AREA_ID = BIOMASS.AREA_ID
+    
+WHERE 
+  BIOMASS.SPECIES_CODE = 30060
+  AND BIOMASS.YEAR BETWEEN 1990 AND 2023
+  -- Use the AREA records associated with the GOA stratification prior to 2025
+  AND STRATA.AREA_TYPE IN ('REGULATORY AREA', 'REGION') 
+  AND STRATA.SURVEY_DEFINITION_ID = 47
+  AND STRATA.DESIGN_YEAR = 2024
+  
+ORDER BY 
+  BIOMASS.YEAR, 
+  STRATA.AREA_ID;")
 ```
 
 ```{r}
@@ -364,7 +313,8 @@ dat0 <- dat |>
 flextable::flextable(head(dat)) |> 
   flextable::fit_to_width(max_width = 6) |> 
   flextable::theme_zebra() |>
-  flextable::colformat_num(j = "YEAR", big.mark = "")
+  flextable::colformat_num(j = "YEAR", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
 ```
 
 ```{r}
@@ -406,21 +356,27 @@ Northern and Southern rock sole size composition data from 1991 – 2022 for the
 dat <- RODBC::sqlQuery(channel = channel, 
                        query = "
 SELECT 
-YEAR,
-LENGTH_MM / 10 AS LENGTH_CM, 
-SUM(POPULATION_COUNT) AS POPULATION_COUNT
+  YEAR,
+  LENGTH_MM / 10 AS LENGTH_CM, 
+  SUM(POPULATION_COUNT) AS POPULATION_COUNT
 
 -- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_SIZECOMP 
+FROM 
+  GAP_PRODUCTS.SIZECOMP 
 
--- 99904 is the AREA_ID that codes for the whole AI survey region
-WHERE AREA_ID = 99904
--- including northern rock sole, southern rock sole, and rock sole unid.
-AND SPECIES_CODE IN (10260, 10261, 10262)
--- remove the -9 LENGTH_MM code
-AND LENGTH_MM > 0
--- sum over species_codes and sexes
-GROUP BY (YEAR, LENGTH_MM)")
+
+WHERE 
+  -- 99904 is the AREA_ID that codes for the whole AI survey region
+  AREA_ID = 99904
+  -- including northern rock sole, southern rock sole, and rock sole unid.
+  AND SPECIES_CODE IN (10260, 10261, 10262)
+  -- remove the -9 LENGTH_MM code
+  AND LENGTH_MM > 0
+  
+-- Sum over YEAR and length bin
+GROUP BY 
+  YEAR, 
+  LENGTH_MM")
 ```
 
 ```{r}
@@ -430,14 +386,14 @@ GROUP BY (YEAR, LENGTH_MM)")
 #| warning: false
 #| echo: true
 
-dat0 <- dat |> 
+dat |> 
   janitor::clean_names() |> 
   head() |> 
   flextable::flextable() |> 
   flextable::fit_to_width(max_width = 6) |> 
   flextable::theme_zebra() |>
-  flextable::colformat_num(j = "year", big.mark = "")
-dat0
+  flextable::colformat_num(j = "year", big.mark = "")|>
+  flextable::align(align = "center", part = "all")
 ```
 
 
@@ -477,30 +433,19 @@ Walleye pollock age composition for the EBS standard + NW Area from 2023, with a
 
 dat <- RODBC::sqlQuery(channel = channel, 
                        query = "
--- Manipulate data to join to
-WITH FILTERED_STRATA AS (
 SELECT 
-AREA_ID, 
-DESCRIPTION 
-FROM GAP_PRODUCTS.AKFIN_AREA
--- Filter for EBS Standard + NW Area 
-WHERE AREA_ID = 99900)
-
--- Select columns for output data
-SELECT 
-AGECOMP.AGE, 
-AGECOMP.POPULATION_COUNT, 
-AGECOMP.SEX
-
--- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_AGECOMP AGECOMP
-JOIN FILTERED_STRATA STRATA 
-ON STRATA.AREA_ID = AGECOMP.AREA_ID
-
--- Filter data results
-WHERE SPECIES_CODE = 21740
-AND YEAR = 2023
-AND AGE >= 0")
+  SEX,
+  AGE, 
+  POPULATION_COUNT
+FROM 
+  GAP_PRODUCTS.AGECOMP
+WHERE 
+  -- Filter for EBS Standard + NW Area
+  AREA_ID = 99900
+  -- Filter pollock 2023 data
+  AND SPECIES_CODE = 21740
+  AND YEAR = 2023
+  AND AGE >= 0;")
 ```
 
 ```{r}
@@ -520,7 +465,8 @@ dat0 <- dat |>
 
 flextable::flextable(head(dat)) |> 
   flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra()
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
 ```
 
 
@@ -562,22 +508,26 @@ Pacific cod biomass and abundance data for the NBS by stratum.
 dat <- RODBC::sqlQuery(channel = channel, 
                        query = 
                          "
-SELECT YEAR, AREA_ID AS STRATUM, AREA_NAME, BIOMASS_MT, POPULATION_COUNT 
-FROM GAP_PRODUCTS.AKFIN_BIOMASS
+SELECT 
+  BIO.YEAR, 
+  BIO.AREA_ID AS STRATUM, 
+  AREA.AREA_NAME, 
+  BIO.BIOMASS_MT, 
+  BIO.POPULATION_COUNT 
+FROM 
+  GAP_PRODUCTS.BIOMASS BIO
+JOIN
+    GAP_PRODUCTS.SURVEY_DESIGN DESIGN ON DESIGN.SURVEY_DEFINITION_ID = BIO.SURVEY_DEFINITION_ID AND DESIGN.YEAR = BIO.YEAR
+JOIN 
+    GAP_PRODUCTS.AREA AREA ON AREA.AREA_ID = BIO.AREA_ID AND AREA.SURVEY_DEFINITION_ID = BIO.SURVEY_DEFINITION_ID AND AREA.DESIGN_YEAR = DESIGN.DESIGN_YEAR
 
-JOIN ( -- join with area table
-SELECT AREA_ID, AREA_NAME
-FROM GAP_PRODUCTS.AKFIN_AREA
-WHERE AREA_TYPE = 'STRATUM'
-AND SURVEY_DEFINITION_ID = 143
-AND DESIGN_YEAR = 2022)
-
-USING (AREA_ID)
-
--- Filter data results to NBS Pacific cod
-WHERE SURVEY_DEFINITION_ID IN 143 
-AND SPECIES_CODE = 21720
-ORDER BY YEAR, STRATUM")
+WHERE 
+  BIO.SURVEY_DEFINITION_ID IN 143 
+  AND BIO.SPECIES_CODE = 21720
+  AND AREA.AREA_TYPE = 'STRATUM'
+ORDER BY 
+  BIO.YEAR, 
+  BIO.AREA_ID")
 ```
 
 ```{r}
@@ -600,7 +550,8 @@ dat0 <- dat |>
 flextable::flextable(dat) |> 
   flextable::fit_to_width(max_width = 6) |> 
   flextable::theme_zebra() |>
-  flextable::colformat_num(j = "YEAR", big.mark = "")
+  flextable::colformat_num(j = "YEAR", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
 ```
 
 ```{r}
@@ -629,7 +580,7 @@ figure
 
 ### Ex. GOA Pacific Ocean perch biomass and line plot
 
-Pacific Ocean perch biomass totals for GOA between 1984-2021 from `GAP_PRODUCTS.AKFIN_BIOMASS`
+Pacific Ocean perch biomass totals for GOA standard time series from `GAP_PRODUCTS.BIOMASS`
 
 ```{r}
 #| label: test-5
@@ -641,34 +592,36 @@ dat <- RODBC::sqlQuery(channel = channel,
                        query = "
 -- Select columns for output data
 SELECT
-SURVEY_DEFINITION_ID,
-BIOMASS_MT / 1000000 AS BIOMASS_MMT,
-(BIOMASS_MT - 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_DW,
-(BIOMASS_MT + 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_UP,
-YEAR
+  YEAR,
+  SURVEY_DEFINITION_ID,
+  BIOMASS_MT / 1000000 AS BIOMASS_MMT,
+  (BIOMASS_MT - 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_DW,
+  (BIOMASS_MT + 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_UP
 
 -- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_BIOMASS
+FROM 
+  GAP_PRODUCTS.BIOMASS
 
 -- Filter data results
-WHERE SPECIES_CODE = 30060
-AND SURVEY_DEFINITION_ID = 47
-AND AREA_ID = 99903
-AND YEAR BETWEEN 1990 AND 2023" ) |> 
+WHERE 
+  SPECIES_CODE = 30060
+  AND SURVEY_DEFINITION_ID = 47
+  AND AREA_ID = 99903" ) |> 
   janitor::clean_names()
 ```
 
 ```{r}
 #| label: test-5-tbl
-#| tbl-cap: "GOA Pacific Ocean perch biomass and line plot. "
+#| tbl-cap: "GOA Pacific Ocean perch biomass time series. "
 #| message: false
 #| warning: false
 #| echo: true
 
-flextable::flextable(head(dat)) |>
+flextable::flextable(dat) |>
   flextable::fit_to_width(max_width = 6) |> 
   flextable::theme_zebra() |>
-  flextable::colformat_num(j = "year", big.mark = "")
+  flextable::colformat_num(j = "year", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
 ```
 
 ```{r}
@@ -710,7 +663,7 @@ figure <-
     position = position_dodge(.9),
     alpha = 0.5, width=.2) +
   ggplot2::ggtitle(
-    label = "GOA Pacific Ocean Perch Biomass 1984-2021", 
+    label = "GOA Pacific Ocean Perch Biomass 1990-2025", 
     subtitle = paste0("Mean = ", 
                       formatC(x = a_mean$biomass_mmt, 
                               digits = 2, 
@@ -722,9 +675,9 @@ figure <-
 figure
 ```
 
-### Ex. 2022 AI Atka mackerel age specimen summary
+### Ex. 2022 Aleutian Islands specimen summary
 
-#### All ages determined:
+You can now get collection summaries for lengths, otoliths, and age reads from the VIEW GAP_PRODUCTS.SPECIMEN_COUNT. This is an example of the number of hauls and number of individuals where otoliths were collected and read from the 2022 Aleutian Islands bottom trawl survey. 
 
 ```{r}
 #| label: test-10a
@@ -734,73 +687,19 @@ figure
 
 dat <- RODBC::sqlQuery(channel = channel,
                        query = "
--- Select columns for output data
-SELECT SURVEY_DEFINITION_ID, YEAR, SPECIES_CODE, AGE
-
--- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_SPECIMEN
-JOIN (SELECT HAULJOIN, CRUISEJOIN FROM GAP_PRODUCTS.AKFIN_HAUL)
-USING (HAULJOIN)
-JOIN (SELECT CRUISEJOIN, YEAR, SURVEY_DEFINITION_ID FROM GAP_PRODUCTS.AKFIN_CRUISE)
-USING (CRUISEJOIN)
-
--- Filter data results
-WHERE GAP_PRODUCTS.AKFIN_SPECIMEN.SPECIMEN_SAMPLE_TYPE = 1
-AND SPECIES_CODE = 21921
-AND YEAR = 2022
-AND SURVEY_DEFINITION_ID = 52") |> 
-  janitor::clean_names()
-```
-
-```{r}
-#| label: test-10a-tbl
-#| tbl-cap: "2022 AI Atka mackerel age specimen summary: all ages determined. "
-#| message: false
-#| warning: false
-#| echo: true
-
-flextable::flextable(head(dat) |> 
-                       dplyr::arrange(age)) |>
-  flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra() |>
-  flextable::colformat_num(j = c("year", "species_code"), big.mark = "")
-```
-
-#### How many of each age was found:
-
-```{r}
-#| label: test-10b
-#| message: false
-#| warning: false
-#| echo: true
-
-dat <- RODBC::sqlQuery(channel = channel,
-                       query = "
--- Select columns for output data
-SELECT SURVEY_DEFINITION_ID, YEAR, SPECIES_CODE, AGE, 
-COUNT(AGE) AS COUNTAGE
-
--- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_SPECIMEN
-JOIN (SELECT HAULJOIN, CRUISEJOIN FROM GAP_PRODUCTS.AKFIN_HAUL)
-USING (HAULJOIN)
-JOIN (SELECT CRUISEJOIN, YEAR, SURVEY_DEFINITION_ID FROM GAP_PRODUCTS.AKFIN_CRUISE)
-USING (CRUISEJOIN)
-
--- Filter data results
-WHERE AGE >= 0
-AND SPECIES_CODE = 21921
-AND YEAR = 2022
-AND SURVEY_DEFINITION_ID = 52
-GROUP BY (YEAR, SURVEY_DEFINITION_ID, SPECIES_CODE, AGE)
-
-ORDER BY AGE") |> 
+select * 
+from gap_products.specimen_count
+where survey_definition_id = 52 
+and year = 2022
+and specimen_sample_type in ('OTOLITH', 'AGE')
+order by species_code;
+") |> 
   janitor::clean_names()
 ```
 
 ```{r}
 #| label: test-10b-tbl
-#| tbl-cap: "Ex.: 2022 AI Atka mackerel age specimen summary: how many of each age were determined. "
+#| tbl-cap: "Ex.: 2022 AI specimen summary: how many otoliths were collected and how many ages were read "
 #| message: false
 #| warning: false
 #| echo: true
@@ -808,94 +707,9 @@ ORDER BY AGE") |>
 flextable::flextable(dat) |> 
   flextable::fit_to_width(max_width = 6) |> 
   flextable::theme_zebra() |>
-  flextable::colformat_num(j = c("year", "species_code"), big.mark = "")
+  flextable::colformat_num(j = c("year", "species_code"), big.mark = "") |>
+  flextable::align(align = "center", part = "all")
 ```
-
-#### How many otoliths were aged: 
-
-Using `SQL`
-
-```{r}
-#| label: test-10c1
-#| message: false
-#| warning: false
-#| echo: true
-
-dat <- RODBC::sqlQuery(channel = channel,
-                       query = "
--- Select columns for output data
-SELECT SURVEY_DEFINITION_ID, YEAR, SPECIES_CODE, 
-COUNT(AGE) AS COUNTAGE
-
--- Identify what tables to pull data from
-FROM GAP_PRODUCTS.AKFIN_SPECIMEN
-JOIN (SELECT HAULJOIN, CRUISEJOIN FROM GAP_PRODUCTS.AKFIN_HAUL)
-USING (HAULJOIN)
-JOIN (SELECT CRUISEJOIN, YEAR, SURVEY_DEFINITION_ID FROM GAP_PRODUCTS.AKFIN_CRUISE)
-USING (CRUISEJOIN)
-
--- Filter data results
-WHERE GAP_PRODUCTS.AKFIN_SPECIMEN.SPECIMEN_SAMPLE_TYPE = 1
-AND SPECIES_CODE = 21921
-AND YEAR = 2022
-AND SURVEY_DEFINITION_ID = 52
-GROUP BY (YEAR, SURVEY_DEFINITION_ID, SPECIES_CODE)") |> 
-  janitor::clean_names()
-```
-
-Using `dbplyr`:
-
-```{r}
-#| label: test-10c2
-#| message: false
-#| warning: false
-#| echo: true
-#| eval: false
-
-library(odbc)
-library(keyring)
-library(dplyr)
-library(dbplyr)
-
-channel <- DBI::dbConnect(odbc::odbc(), "akfin", uid = keyring::key_list("akfin")$username,
-                        pwd = keyring::key_get("akfin", keyring::key_list("akfin")$username))
-
-dat <- dplyr::tbl(src = channel, dplyr::sql('gap_products.akfin_specimen')) |> 
-    dplyr::rename_all(tolower) |> 
-    dplyr::select(hauljoin, specimen = specimen_id, species_code, length = length_mm, 
-                  weight = weight_g, age, sex, age_method = age_determination_method) |> 
-    dplyr::left_join(dplyr::tbl(akfin, dplyr::sql('gap_products.akfin_haul')) |>
-                       dplyr::rename_all(tolower) |> 
-                       dplyr::select(cruisejoin, hauljoin, haul, date_collected = date_time_start, 
-                                     latitude = latitude_dd_start, longitude = longitude_dd_start),
-                     by = join_by(hauljoin)) |> 
-    dplyr::left_join(dplyr::tbl(akfin, dplyr::sql('gap_products.akfin_cruise')) |>
-                       dplyr::rename_all(tolower) |> 
-                       dplyr::select(cruisejoin, year, vessel = vessel_id, survey_definition_id),
-                     by = join_by(cruisejoin)) |> 
-    dplyr::filter(year == YEAR &
-             survey_definition_id == 52 & 
-             species_code %in% spp_codes &
-             !is.na(age)) |> 
-    dplyr::collect()
-```
-
-Both scripts will produce this table: 
-
-```{r}
-#| label: test-10c1-tbl
-#| tbl-cap: "2022 AI Atka mackerel age specimen summary: how many otoliths were aged. This quiery was created using SQL. "
-#| message: false
-#| warning: false
-#| echo: true
-
-flextable::flextable(head(dat)) |>
-  flextable::fit_to_width(max_width = 6) |> 
-  flextable::theme_zebra() |>
-  flextable::colformat_num(j = c("year", "species_code"), big.mark = "")
-```
-
-
 
 ```{r rodbc-close}
 RODBC::odbcCloseAll()
