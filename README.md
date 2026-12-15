@@ -83,8 +83,8 @@ the public domain and can be freely distributed.
   - *Eastern Bering Sea surveys:* Duane Stevenson
     (<Duane.Stevenson@noaa.gov>)
   - *Gulf of Alaska & Aleutian Islands surveys:* Ned Laman
-    (<Ned.Laman@noaa.gov>)
-  - *Crab data (all regions):* Mike Litzow (<Mike.Litzow@noaa.gov>),
+    (<Ned.Laman@noaa.gov>) and Susanne McDermott (<susanne.mcdermott@noaa.gov>)
+  - *Crab data (all regions):* Alix Laferriere (<alix.laferriere@noaa.gov>),
     Shellfish Assessment Program Lead
   - *FOSS platform feedback:* Use the Comments page on the
     [FOSS](https://www.fisheries.noaa.gov/foss) website.
