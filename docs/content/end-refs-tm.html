@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>All Publsihed Data Reports – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -33,15 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -184,7 +189,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -199,12 +204,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -271,6 +276,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#eastern-and-northern-bering-sea" id="toc-eastern-and-northern-bering-sea" class="nav-link" data-scroll-target="#eastern-and-northern-bering-sea">Eastern and Northern Bering Sea</a></li>
   <li><a href="#bering-sea-slope" id="toc-bering-sea-slope" class="nav-link" data-scroll-target="#bering-sea-slope">Bering Sea Slope</a></li>
   <li><a href="#bering-sea-crab" id="toc-bering-sea-crab" class="nav-link" data-scroll-target="#bering-sea-crab">Bering Sea Crab</a></li>
+  <li><a href="#atka-mackerel" id="toc-atka-mackerel" class="nav-link" data-scroll-target="#atka-mackerel">Atka Mackerel</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/afsc-gap-products/gap_products/edit/main/content/end-refs-tm.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/end-refs-tm.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -449,6 +455,13 @@ function googleTranslateElementInit() {
 <p>Chilton, E. A., C. E. Armistead, and R. J. Foy (2009). <em>The 2009 Eastern Bering Sea continental shelf bottom trawl survey: Results for commercial crab species</em>. NOAA Tech. Memo. NOAA technical memorandum NMFS-AFSC 201. NOAA Alaska Fisheries Science Center. URL: <a href="https://repository.library.noaa.gov/view/noaa/3674">https://repository.library.noaa.gov/view/noaa/3674</a>.</p>
 <p>Chilton, E. A., C. E. Armistead, and R. J. Foy (2008). <em>The 2008 eastern Bering Sea continental shelf and northern Bering Sea bottom trawl surveys: results for commercial crab species</em>. NOAA Tech. Memo. NOAA technical memorandum NMFS-AFSC 187. NOAA Alaska Fisheries Science Center. URL: <a href="https://repository.library.noaa.gov/view/noaa/61457">https://repository.library.noaa.gov/view/noaa/61457</a>.</p>
 <p>Chilton, E. A. (2008). <em>The 2007 eastern Bering Sea continental shelf and northern Bering Sea bottom trawl surveys: results for commercial crab species</em>. NOAA Tech. Memo. NOAA technical memorandum NMFS-AFSC 186. NOAA Alaska Fisheries Science Center. URL: <a href="https://repository.library.noaa.gov/view/noaa/22900">https://repository.library.noaa.gov/view/noaa/22900</a>.</p>
+<hr>
+</section>
+<section id="atka-mackerel" class="level3">
+<h3 class="anchored" data-anchor-id="atka-mackerel">Atka Mackerel</h3>
+<p>McDermott, S., P. Dang, M. Levine, T. Buckley, R. Dorff, D. Griffay, and M. McCallum (2015). <em>Cruise Report F/T Seafisher Cruise SF201401 (October 2-29, 2014): Atka Mackerel Tag Recovery Cruise, Central and Western Aleutian Islands, Alaska</em>. Cruise Report SF201401. NOAA Alaska Fisheries Science Center.</p>
+<p>McDermott, S., P. Munro, T. Holland, J. Colling, M. Levine, E. Seitz, and P. Dang (2012). <em>Cruise Report F/T Seafisher Cruise SF201201 (March 27th - April 17th, 2012): Atka Mackerel Tag Recovery Seguam Pass, Tanaga Pass and Petrel Bank, Aleutian Islands Alaska</em>. Cruise Report SF201201. NOAA Alaska Fisheries Science Center.</p>
+<p>McDermott, S., E. Conners, L. Lee, T. Holland, K. Keister, E. Seitz, and P. Dang (2011). <em>Cruise Report F/T Seafisher Cruise SF201101 (August 13th - September 4th, 2011): Atka Mackerel Tag Recovery Seguam Pass, Tanaga Pass and Petrel Bank, Aleutian Islands Alaska</em>. Cruise Report SF201101. NOAA Alaska Fisheries Science Center.</p>
 <hr>
 
 

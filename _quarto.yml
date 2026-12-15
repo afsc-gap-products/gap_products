@@ -43,7 +43,7 @@ book:
       chapters:
         - content/product-metadata.qmd
         - content/product-metadata-column.qmd
-        - content/akfin-oracle-sql-r.qmd
+        - content/product-oracle-sql-r.qmd
         - content/akfin-api-r.qmd
         - content/foss-platform.qmd
         - content/foss-api-r.qmd
@@ -52,12 +52,9 @@ book:
     - part: content/other-intro.qmd
       chapters:
         - content/other-pkgs.qmd
-        # - content/other-reports.qmd
-        # - content/other-outreach.qmd
     - part: content/end-contact-us.qmd 
       chapters:
         - content/end-run-notes.qmd
-        # - content/end-data-constraints.qmd
         - content/end-acknowledgements.qmd
         - content/end-refs.qmd
         - content/end-refs-tm.qmd
@@ -91,7 +88,7 @@ execute:
   comment: false
   warning: false
   code-overflow: wrap
-  freeze: auto
+  # freeze: auto
 
 format:
   titlepage-pdf:

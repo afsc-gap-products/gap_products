@@ -30,7 +30,9 @@ names0 <- c("AI" = "Aleutian Islands",
             "GOA" = "Gulf of Alaska", 
             "EBS" = "Eastern and Northern Bering Sea", 
             "BSS" = "Bering Sea Slope", 
-            "SAPcrab" = "Bering Sea Crab")
+            "SAPcrab" = "Bering Sea Crab", 
+            "Atka" = "Atka Mackerel", 
+            "pcodtag" = "Pacific Cod Tagging")
 
 # 4. Loop through regions
 for (i in seq_along(names0)) {

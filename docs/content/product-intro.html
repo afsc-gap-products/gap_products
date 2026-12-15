@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>GAP Production Data – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -54,15 +60,14 @@ div.csl-indent {
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -205,7 +210,7 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -220,12 +225,12 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -348,7 +353,7 @@ function googleTranslateElementInit() {
 
 <section id="data-description" class="level2">
 <h2 class="anchored" data-anchor-id="data-description">Data Description</h2>
-<p>The Resource Assessment and Conservation Engineering Division (RACE) Groundfish Assessment Program (GAP) of the Alaska Fisheries Science Center (AFSC) conducts fisheries-independent bottom trawl surveys to monitor the condition of the demersal fish and crab stocks of Alaska. These data are developed to describe the temporal distribution and abundance of commercially and ecologically important groundfish species, examine the changes in the species composition of the fauna over time and space, and describe the physical environment of the groundfish habitat. These data are created using the <a href="https://afsc-gap-products.github.io/gapindex/index.html">gapindex R package v2.1.0</a>.</p>
+<p>The Resource Assessment and Conservation Engineering Division (RACE) Groundfish Assessment Program (GAP) of the Alaska Fisheries Science Center (AFSC) conducts fisheries-independent bottom trawl surveys to monitor the condition of the demersal fish and crab stocks of Alaska. These data are developed to describe the temporal distribution and abundance of commercially and ecologically important groundfish species, examine the changes in the species composition of the fauna over time and space, and describe the physical environment of the groundfish habitat. These data are created using the <a href="https://afsc-gap-products.github.io/gapindex/index.html">gapindex R package</a>.</p>
 <p>Users must read and fully comprehend the metadata prior to use. Data should not be used beyond the limits of the source scale. Acknowledgement of NOAA, as the source from which these data were obtained, in any publications and/or other representations of these data, is suggested. These data are compiled and approved annually after each summer survey season. The data from previous years are unlikely to change substantially once published. Some survey data are excluded, such as non-standard stations, surveys completed in earlier years using different/non-standard gear, and special tows and non-standard data collections.</p>
 </section>
 <section id="gapindex" class="level2">
@@ -433,7 +438,7 @@ function googleTranslateElementInit() {
 <section id="access-constraints" class="level3">
 <h3 class="anchored" data-anchor-id="access-constraints">Access Constraints</h3>
 <p><strong>User Constraints:</strong> Users must read and fully comprehend the metadata prior to use. Data should not be used beyond the limits of the source scale. Acknowledgment of AFSC Groundfish Assessment Program, as the source from which these data were obtained, in any publications and/or other representations of these data, is suggested.</p>
-<p><strong>General questions and more specific data requests</strong> can be sent to <a href="mailto:nmfs.afsc.gap.metadata@noaa.gov" class="email">nmfs.afsc.gap.metadata@noaa.gov</a> or submitted as an <a href="https://github.com/afsc-gap-products/data-requests">issue on our GitHub Organization</a>. The version of this data used for stock assessments can be found through the Alaska Fisheries Information Network (AKFIN). For questions about the eastern Bering Sea surveys, contact Duane Stevenson (<a href="mailto:Duane.Stevenson@noaa.gov" class="email">Duane.Stevenson@noaa.gov</a>). For questions about the Gulf of Alaska or Aleutian Islands surveys, contact Ned Laman (<a href="mailto:Ned.Laman@noaa.gov" class="email">Ned.Laman@noaa.gov</a>). For questions specifically about crab data in any region, contact Mike Litzow (<a href="mailto:Mike.Litzow@noaa.gov" class="email">Mike.Litzow@noaa.gov</a>), the Shellfish Assessment Program lead.</p>
+<p><strong>General questions and more specific data requests</strong> can be sent to <a href="mailto:nmfs.afsc.gap.metadata@noaa.gov" class="email">nmfs.afsc.gap.metadata@noaa.gov</a> or submitted as an <a href="https://github.com/afsc-gap-products/data-requests">issue on our GitHub Organization</a>. The version of this data used for stock assessments can be found through the Alaska Fisheries Information Network (AKFIN). For questions about the eastern Bering Sea surveys, contact Duane Stevenson (<a href="mailto:Duane.Stevenson@noaa.gov" class="email">Duane.Stevenson@noaa.gov</a>). For questions about the Gulf of Alaska or Aleutian Islands surveys, contact Ned Laman (<a href="mailto:Ned.Laman@noaa.gov" class="email">Ned.Laman@noaa.gov</a>). For questions specifically about crab data in any region, contact Emily Ryznar (<a href="mailto:Emily.Ryznar@noaa.gov" class="email">Emily.Ryznar@noaa.gov</a>), the Shellfish Assessment Program lead.</p>
 <p>For questions, comments, and concerns specifically about the <a href="https://www.fisheries.noaa.gov/foss">Fisheries One Stop Shop (FOSS)</a> platform, please contact us using the Comments page on the <a href="https://www.fisheries.noaa.gov/foss">FOSS</a> webpage.</p>
 </section>
 <section id="cite-this-data-2" class="level3">

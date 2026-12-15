@@ -1,474 +1,457 @@
 ---
-  title: Survey Background
+title: "Survey Background"
+subtitle: "Overview of AFSC Groundfish Assessment Program bottom trawl surveys, regions, and sampling designs"
+number-sections: true
 ---
-  
-```{r setup, include=FALSE}
+
+```{r}
+#| label: setup
+#| include: false
 #| file: functions.R
 ```
 
-## What we do 
+## Research Objectives & Collaborators
 
-## Who is conducting the research?
+Learn more about the [Groundfish Assessment Program](https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys). The primary objectives of these bottom trawl surveys are to:
 
-Scientists from the Alaska Fisheries Science Center’s Groundfish Assessment Program (GAP) conduct these bottom trawl surveys with participation from the Alaska Department of Fish & Game (ADF&G), the International Pacific Halibut Commission (IPHC), universities, and other organizations. This research is conducted primarily on chartered fishing vessels.
+* Monitor population and environmental trends in the marine ecosystems of the Bering Sea, Aleutian Islands, and Gulf of Alaska.
+* Produce fishery-independent biomass (weight) and abundance (number) estimates for commercially important fish and crab species.
+* Collect biological and environmental data to support ecosystem-based fishery management.
 
-## What is the research objective?
+Scientists from the Alaska Fisheries Science Center's Groundfish Assessment Program (GAP) conduct these surveys aboard chartered commercial fishing vessels with participation from the Alaska Department of Fish & Game (ADF&G), the International Pacific Halibut Commission (IPHC), universities, and partner organizations.
 
-Learn more about the [program](https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys). The objectives of these surveys are to:
-  
-  - monitor the population and environmental trends in the marine ecosystem of the Bering Sea, Aleutian Islands, and Gulf of Alaska, 
-- produce fishery-independent biomass (weight) and abundance (number) estimates for commercially important fish and crab species, and 
-- collect other biological and environmental data for use in ecosystem-based fishery management.
+---
 
-## Who is conducting the research?
+## Bottom Trawl Surveys and Regions
 
-Scientists from the Alaska Fisheries Science Center conduct these bottom trawl surveys with participation from the Alaska Department of Fish & Game (ADF&G), the International Pacific Halibut Commission (IPHC), and universities. This research is conducted on chartered fishing vessels.
+```{r}
+#| label: survey-map
+#| echo: false
+#| eval: true
+#| message: false
+#| warning: false
 
-## Bottom trawl surveys and regions
-
-```{r survey-map, echo = FALSE, eval = TRUE}
 library(ggplot2)
 library(viridis)
 library(sf)
+library(dplyr)
+library(maps)
+library(here)
 # pak::pak("afsc-gap-products/akgfmaps")
 library(akgfmaps)
 
+# Ensure the output image directory exists before saving maps
+dir.create(here::here("img"), showWarnings = FALSE, recursive = TRUE)
+
+# Use Alaska Albers Equal Area projection (EPSG:3338) for all map layers
 crs_out <- "EPSG:3338"
 
-world_coordinates <- maps::map("world", plot = FALSE, fill = TRUE) |> 
+# Base land polygons for Alaska, Russia, and Canada
+world_coordinates <- maps::map("world", plot = FALSE, fill = TRUE) |>
   sf::st_as_sf() |>
-  # sf::st_union() |> 
-  sf::st_transform(crs = crs_out) |> 
-  dplyr::filter(ID %in% c("USA", "Russia", "Canada")) |> 
+  sf::st_transform(crs = crs_out) |>
+  dplyr::filter(ID %in% c("USA", "Russia", "Canada")) |>
   dplyr::mutate(ID = ifelse(ID == "USA", "Alaska", ID))
 
+# Text labels for islands, landmasses, maritime boundary, and survey regions
 place_labels <- data.frame(
-  type = c("islands", "islands", "islands", "islands", 
-           "mainland", "mainland", "mainland", 
-           "convention line", "peninsula", 
-           "survey", "survey", "survey", "survey", "survey"), 
-  lab = c("Pribilof Isl.", "Nunivak", "St. Matthew", "St. Lawrence", 
-          "Alaska", "Russia", "Canada", 
-          "U.S.-Russia Maritime Boundary", "Alaska Peninsula", 
-          "Aleutian Islands", "Gulf of Alaska", 
-          "Bering\nSea\nSlope", "Eastern\nBering Sea", "Northern\nBering Sea"), 
-  angle = c(0, 0, 0, 0, 0, 0, 0, 30, 45, 0, 0, 0, 0, 0), 
-  lat = c(57.033348, 60.7, 61, 64.2, 
-          62.296686, 62.798276, 63.722890, 
-          62.319419, 56.352495, 
-          53.25, 54.720787, 
-          57, 57.456912, 63.905936), 
-  lon = c(-167.767168, -168, -174, -170.123016, 
-          -157.377210, 173.205231, -136.664024, 
-          -177.049063, -159.029430, 
-          -173, -154.794131, 
-          -176, -162, -165)) |>
-  dplyr::filter(type != "peninsula") |> 
-  # dplyr::mutate(
-  #   color = dplyr::case_when(
-  #     type == "mainland" ~ "grey80", 
-  #     TRUE ~ "grey30"), 
-  #   fontface = dplyr::case_when(
-  #     type == "mainland" ~ "bold", 
-  #     TRUE ~ "regular"),
-  #   size = dplyr::case_when(
-  #     type == "mainland" ~ 3, 
-  #     TRUE ~ 2) ) |> 
-  sf::st_as_sf(coords = c("lon", "lat"),
-               crs = "+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0") |>
-  sf::st_transform(crs = crs_out) 
+  type = c(
+    "islands", "islands", "islands", "islands",
+    "mainland", "mainland", "mainland",
+    "convention line", "peninsula",
+    "survey", "survey", "survey", "survey", "survey"
+  ),
+  lab = c(
+    "Pribilof Isl.", "Nunivak", "St. Matthew", "St. Lawrence",
+    "Alaska", "Russia", "Canada",
+    "U.S.-Russia Maritime Boundary", "Alaska Peninsula",
+    "Aleutian Islands", "Gulf of Alaska",
+    "Bering\nSea\nSlope", "Eastern\nBering Sea", "Northern\nBering Sea"
+  ),
+  angle = c(0, 0, 0, 0, 0, 0, 0, 30, 45, 0, 0, 0, 0, 0),
+  lat = c(
+    57.033348, 60.7, 61, 64.2,
+    62.296686, 62.798276, 63.722890,
+    62.319419, 56.352495,
+    53.25, 54.720787,
+    57, 57.456912, 63.905936
+  ),
+  lon = c(
+    -167.767168, -168, -174, -170.123016,
+    -157.377210, 173.205231, -136.664024,
+    -177.049063, -159.029430,
+    -173, -154.794131,
+    -176, -162, -165
+  )
+) |>
+  dplyr::filter(type != "peninsula") |>
+  sf::st_as_sf(
+    coords = c("lon", "lat"),
+    crs = "+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"
+  ) |>
+  sf::st_transform(crs = crs_out)
 
+# Load regional base layers from akgfmaps
 shp_ebs <- akgfmaps::get_base_layers(select.region = "bs.south", set.crs = "auto")
 shp_nbs <- akgfmaps::get_base_layers(select.region = "bs.north", set.crs = "auto")
-shp_ai <- akgfmaps::get_base_layers(select.region = "ai", set.crs = "auto")
-shp_ai$survey.strata$Stratum <- shp_ai$survey.strata$STRATUM
+shp_ai  <- akgfmaps::get_base_layers(select.region = "ai", set.crs = "auto")
 shp_goa <- akgfmaps::get_base_layers(select.region = "goa", set.crs = "auto")
-shp_goa$survey.strata$Stratum <- shp_goa$survey.strata$STRATUM
 shp_bss <- akgfmaps::get_base_layers(select.region = "ebs.slope", set.crs = "auto")
 
-# Pull together all areas ------------------------------------------------------
-shp_all <- shp <- dplyr::bind_rows(list(
-  shp_ebs$survey.area |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SURVEY = "EBS"),
-  shp_nbs$survey.area  |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SURVEY = "NBS"),
-  shp_ai$survey.area |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SURVEY = "AI"),
-  shp_goa$survey.area |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SURVEY = "GOA"),
-  shp_bss$survey.area |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SURVEY = "BSS"))) |>
+# Combine all survey outer boundaries into one sf object
+shp_all <- dplyr::bind_rows(list(
+  shp_ebs$survey.area |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SURVEY = "EBS"),
+  shp_nbs$survey.area |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SURVEY = "NBS"),
+  shp_ai$survey.area  |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SURVEY = "AI"),
+  shp_goa$survey.area |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SURVEY = "GOA"),
+  shp_bss$survey.area |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SURVEY = "BSS")
+)) |>
   dplyr::select(Survey = SURVEY, geometry)
 
-# Pull together all stations ----------------------------------------------------
+# Combine all station grids (EBS, NBS, AI, GOA)
 survey.grid <- dplyr::bind_rows(list(
-  shp_ebs$survey.grid |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SRVY = "EBS", 
-                  station = STATION),
-  shp_nbs$survey.grid  |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SRVY = "NBS", 
-                  station = STATION),
-  shp_ai$survey.grid |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SRVY = "AI", 
-                  survey_definition_id = 52, 
-                  station = STATION),
-  shp_goa$survey.grid |>
-    sf::st_transform(crs = crs_out) |>
-    dplyr::mutate(SRVY = "GOA", 
-                  survey_definition_id = 47, 
-                  station = STATION))) |> 
+  shp_ebs$survey.grid |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "EBS", station = STATION),
+  shp_nbs$survey.grid |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "NBS", station = STATION),
+  shp_ai$survey.grid  |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "AI", survey_definition_id = 52, station = STATION),
+  shp_goa$survey.grid |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "GOA", survey_definition_id = 47, station = STATION)
+)) |>
   dplyr::select(survey_definition_id, SRVY, station, geometry)
 
-# Pull together all stratum ----------------------------------------------------
+# Combine all survey strata polygons
 survey.strata <- dplyr::bind_rows(list(
-  shp_ebs$survey.strata |>
-    dplyr::mutate(SRVY = "EBS", 
-                  survey_definition_id = 98),
-  shp_nbs$survey.strata  |>
-    dplyr::mutate(SRVY = "NBS", 
-                  survey_definition_id = 143),
-  shp_ai$survey.strata |>
-    dplyr::mutate(SRVY = "AI", 
-                  survey_definition_id = 52),
-  shp_goa$survey.strata |>
-    dplyr::mutate(SRVY = "GOA",
-                  survey_definition_id = 47),
-  shp_bss$survey.strata |>
-    dplyr::mutate(SRVY = "BSS", 
-                  survey_definition_id = 78))) |>
-  dplyr::select(SRVY, survey_definition_id, geometry) 
+  shp_ebs$survey.strata |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "EBS", survey_definition_id = 98),
+  shp_nbs$survey.strata |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "NBS", survey_definition_id = 143),
+  shp_ai$survey.strata  |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "AI", survey_definition_id = 52),
+  shp_goa$survey.strata |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "GOA", survey_definition_id = 47),
+  shp_bss$survey.strata |> sf::st_transform(crs = crs_out) |> dplyr::mutate(SRVY = "BSS", survey_definition_id = 78)
+)) |>
+  dplyr::select(SRVY, survey_definition_id, geometry)
 
-# Plot -------------------------------------------------------------------------
+# Build the overview map of all five survey regions
 figure_print <- ggplot2::ggplot() +
-  ggplot2::geom_sf(data = world_coordinates,
-                   fill = "grey10",
-                   color = "grey20")  + 
-  # Survey area shapefile
-  ggplot2::geom_sf(data = shp_all,
-                   mapping = aes(fill = Survey),
-                   color = "grey50",
-                   alpha = 0.5,
-                   show.legend = FALSE) +
+  ggplot2::geom_sf(data = world_coordinates, fill = "grey10", color = "grey20") +
+  ggplot2::geom_sf(
+    data = shp_all,
+    mapping = aes(fill = Survey),
+    color = "grey50",
+    alpha = 0.5,
+    show.legend = FALSE
+  ) +
   ggplot2::scale_fill_manual(
-    values =  c("gray90",
-                viridis::viridis(
-                  option = "mako",
-                  # direction = -1,
-                  n = nrow(shp_all),
-                  begin = 0.20,
-                  end = 0.80))) + 
-  # Manage Axis extents (limits) and breaks
-  ggplot2::scale_x_continuous(name = "Longitude °W",
-                              breaks = c(seq(150, 175, 5), seq(-180, -120, 5))) +
-  ggplot2::scale_y_continuous(name = "Latitude °N",
-                              breaks = seq(50, 65, 5)) + # seq(52, 62, 2)
-  ggplot2::coord_sf(xlim = sf::st_bbox(shp_all)[c(1,3)],
-                    ylim = sf::st_bbox(shp_all)[c(2,4)]) +
+    values = c(
+      "gray90",
+      viridis::viridis(option = "mako", n = nrow(shp_all), begin = 0.20, end = 0.80)
+    )
+  ) +
+  ggplot2::scale_x_continuous(
+    name = "Longitude (°W)",
+    breaks = c(seq(150, 175, 5), seq(-180, -120, 5))
+  ) +
+  ggplot2::scale_y_continuous(name = "Latitude (°N)", breaks = seq(50, 65, 5)) +
+  ggplot2::coord_sf(
+    xlim = sf::st_bbox(shp_all)[c(1, 3)],
+    ylim = sf::st_bbox(shp_all)[c(2, 4)]
+  ) +
   ggplot2::geom_sf_text(
     data = place_labels |> dplyr::filter(type == "mainland"),
-    mapping = aes(label = lab, angle = angle), 
-    color = "grey60", 
-    size = 3, 
-    show.legend = FALSE) + 
+    mapping = aes(label = lab, angle = angle),
+    color = "grey60", size = 3, show.legend = FALSE
+  ) +
   ggplot2::geom_sf_text(
     data = place_labels |> dplyr::filter(type == "survey"),
-    mapping = aes(label = lab, angle = angle), 
-    color = "black",
-    fontface = "bold",
-    size = 2, 
-    show.legend = FALSE) + 
+    mapping = aes(label = lab, angle = angle),
+    color = "black", fontface = "bold", size = 2, show.legend = FALSE
+  ) +
   ggplot2::geom_sf_text(
     data = place_labels |> dplyr::filter(!(type %in% c("mainland", "survey"))),
-    mapping = aes(label = lab, angle = angle), 
-    color = "grey10", 
-    fontface = "italic", 
-    size = 2, 
-    show.legend = FALSE) + 
+    mapping = aes(label = lab, angle = angle),
+    color = "grey10", fontface = "italic", size = 2, show.legend = FALSE
+  ) +
   ggplot2::theme_bw() +
   ggplot2::theme(
-    plot.margin=unit(c(0,0,0,0), "cm"), 
-    strip.background = element_rect(fill = "transparent", colour = "white"), 
-    strip.text = element_text(face = "bold"), # , family = font0
-    panel.border = element_rect(colour = "grey20", linewidth = .25, fill = NA),
-    panel.background = element_rect(fill = "white"), 
-    panel.grid = element_line(colour="grey80", size=0.5), 
-    plot.title = element_text(face = "bold"), # , size = 12, family = font0
-    axis.text = element_text(face = "bold"), # , size = 12 , family = font0
-    legend.key = element_blank(), 
-    legend.key.width = unit(0.6, "cm"),
-    legend.key.size = unit(0.6, "cm"),
-    legend.title = element_text(face = "bold"), # size = 10, , family = font0
-    legend.title.position = "top", 
-    legend.background = element_blank(),
-    # legend.text = element_text(size = 10, angle = 90),
-    legend.key.spacing = unit(0.0010, 'cm'), 
-    legend.position = "right", # "bottom",
-    legend.text.position = "right"# "bottom"
-  ) + 
-  ggplot2::ggtitle(label = paste0("Bottom Trawl Survey Regions"),
-                   subtitle = "AFSC RACE Groundfish and Shellfish Public Data Coverage") 
+    plot.margin        = unit(c(0, 0, 0, 0), "cm"),
+    strip.background   = element_rect(fill = "transparent", colour = "white"),
+    strip.text         = element_text(face = "bold"),
+    panel.border       = element_rect(colour = "grey20", linewidth = 0.25, fill = NA),
+    panel.background   = element_rect(fill = "white"),
+    panel.grid         = element_line(colour = "grey80", linewidth = 0.5),
+    plot.title         = element_text(face = "bold"),
+    axis.text          = element_text(face = "bold"),
+    legend.key         = element_blank(),
+    legend.key.width   = unit(0.6, "cm"),
+    legend.key.size    = unit(0.6, "cm"),
+    legend.title       = element_text(face = "bold"),
+    legend.title.position = "top",
+    legend.background  = element_blank(),
+    legend.key.spacing = unit(0.001, "cm"),
+    legend.position    = "right",
+    legend.text.position = "right"
+  ) +
+  ggplot2::ggtitle(
+    label = "Bottom Trawl Survey Regions",
+    subtitle = "AFSC RACE Groundfish and Shellfish Public Data Coverage"
+  )
 
-# All survey areas
-ggsave(filename = paste0("survey_plot_all.png"),
-       plot = figure_print,
-       path = here::here("img"),
-       width = 7,
-       height = 3)
+# Save overview map
+ggplot2::ggsave(
+  filename = "survey_plot_all.png",
+  plot = figure_print,
+  path = here::here("img"),
+  width = 7,
+  height = 3
+)
 
-# Survey area specific plots
-for (i in 1:nrow(shp_all)) {
+# Save individual zoomed-in maps using lowercase filenames for cross-platform compatibility
+for (i in seq_len(nrow(shp_all))) {
   srvy <- shp_all$Survey[i]
+  srvy_bbox <- sf::st_bbox(shp_all[shp_all$Survey == srvy, ])
 
-  ggsave(filename = paste0("survey_plot_",srvy,".png"),
-         plot = figure_print  + 
-           ggplot2::geom_sf(data = survey.grid |> 
-           dplyr::filter(SRVY == srvy), 
-          fill = "transparent", 
-          color = "grey80",
-          alpha = .5) +
-           ggplot2::geom_sf(data = survey.strata |>
-           dplyr::filter(SRVY == srvy),
-           # linewidth = .75,
-           color = "black",
-          fill = "transparent") +
-           # ggplot2::geom_sf_label(data = survey.strata |>
-           # dplyr::filter(SRVY == srvy), 
-           # mapping = aes(label = area_id)) +
-           ggplot2::coord_sf(xlim = sf::st_bbox(shp_all[shp_all$Survey == srvy,])[c(1,3)],
-                             ylim = sf::st_bbox(shp_all[shp_all$Survey == srvy,])[c(2,4)]) +
-           ggplot2::ggtitle(label = paste0(srvy, " Bottom Trawl Survey Region"),
-                            subtitle = "AFSC RACE Groundfish and Shellfish Public Data Coverage"),
-         path = here::here("img"),
-         width = 7,
-         height = 3)
+  ggplot2::ggsave(
+    filename = paste0("survey_plot_", tolower(srvy), ".png"),
+    plot = figure_print +
+      ggplot2::geom_sf(
+        data = survey.grid |> dplyr::filter(SRVY == srvy),
+        fill = "transparent", color = "grey80", alpha = 0.5
+      ) +
+      ggplot2::geom_sf(
+        data = survey.strata |> dplyr::filter(SRVY == srvy),
+        color = "black", fill = "transparent"
+      ) +
+      ggplot2::coord_sf(xlim = srvy_bbox[c(1, 3)], ylim = srvy_bbox[c(2, 4)]) +
+      ggplot2::ggtitle(
+        label = paste0(srvy, " Bottom Trawl Survey Region"),
+        subtitle = "AFSC RACE Groundfish and Shellfish Public Data Coverage"
+      ),
+    path = here::here("img"),
+    width = 7,
+    height = 3
+  )
 }
 ```
 
 ```{r}
 #| label: srvy-bg-all
-#| fig-cap: "Strata used in the all surveys. "
+#| fig-cap: "Coverage of all AFSC bottom trawl survey regions."
 #| eval: true
 #| echo: false
-#| results: 'asis'
 
 knitr::include_graphics(path = here::here("img", "survey_plot_all.png"))
 ```
 
-```{r source-current-tm, echo=FALSE}
-source(here::here("content/references_current_tm.R")) # srvy_cite 
+```{r}
+#| label: source-current-tm
+#| echo: false
+
+# Loads `srvy_cite` lookup table with the latest technical memorandum citation per survey
+source(here::here("content", "references_current_tm.R"))
 ```
 
-Each survey conducted by the [Groundfish Assessment Program](https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation) are multispecies bottom trawl surveys. We collect environmental and biological data to assess how climate variability and [loss of sea](https://www.fisheries.noaa.gov/alaska/ecosystems/habitat-and-ecological-processes-research-regarding-loss-sea-ice) ice are affecting bottom-dwelling marine life on the Bering Sea shelf. We monitor trends in the distribution (location and movement patterns) and abundance of groundfish and crab species as well as oceanographic data (e.g., water temperature, depth). We collect biological information such as organism weight, length, stomachs to learn about diets, and [otoliths](https://www.fisheries.noaa.gov/alaska/science-data/alaska-age-and-growth-procedures-otolith-examination) to [determine fish ages](https://www.fisheries.noaa.gov/alaska/science-data/fish-otolith-chronologies). We use this information in [annual stock assessments](https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation) and to assess the state of the ecosystem. This research is conducted on fishing industry contract vessels. 
+Each survey conducted by the [Groundfish Assessment Program](https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation) is a multispecies bottom trawl survey. We collect environmental and biological data to assess how climate variability and [loss of sea ice](https://www.fisheries.noaa.gov/alaska/ecosystems/habitat-and-ecological-processes-research-regarding-loss-sea-ice) affect bottom-dwelling marine life on the Bering Sea shelf. We monitor trends in the distribution (location and movement patterns) and abundance of groundfish and crab species alongside oceanographic variables (e.g., water temperature and depth). Biological collections include organism weight, length, stomachs for diet studies, and [otoliths](https://www.fisheries.noaa.gov/alaska/science-data/alaska-age-and-growth-procedures-otolith-examination) to [determine fish ages](https://www.fisheries.noaa.gov/alaska/science-data/fish-otolith-chronologies). These data feed directly into [annual stock assessments](https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation) and ecosystem evaluations.
 
-```{r survey-summary-stats}
-#| tbl-cap: Survey summary stats
+```{r}
+#| label: survey-summary-stats
+#| tbl-cap: "Summary statistics across AFSC bottom trawl survey regions."
 #| message: false
 #| warning: false
 #| echo: false
 
-dat_cruise <- RODBC::sqlQuery(channel = channel, 
-                              query = 
-                                "SELECT 
-SURVEY_DEFINITION_ID, 
-SURVEY_NAME, 
-YEAR
-FROM GAP_PRODUCTS.AKFIN_CRUISE cc") |> 
-  dplyr::left_join(y = data.frame(SURVEY_DEFINITION_ID = c(98, 143, 47, 52, 78), 
-                                  SRVY = c("EBS", "NBS", "GOA", "AI", "BSS"))) |> 
-  dplyr::filter(!is.na(SRVY)) |> 
-  dplyr::distinct() |>
-  dplyr::group_by(SRVY, SURVEY_DEFINITION_ID, SURVEY_NAME) |> 
-  dplyr::summarise(YEARS = n(), 
-                   YEAR_S = max(YEAR, na.rm = T), 
-                   YEAR_E = min(YEAR, na.rm = T)) |> 
-  unique()#)
-
-
-dat_stratum <- RODBC::sqlQuery(channel = channel, 
-                               query = 
-                                 "SELECT 
-SURVEY_DEFINITION_ID, 
-AREA_KM2, 
-DESIGN_YEAR, 
-DEPTH_MIN_M, 
-DEPTH_MAX_M 
-FROM GAP_PRODUCTS.AREA ss")  |> 
-  dplyr::left_join(y = data.frame(SURVEY_DEFINITION_ID = c(98, 143, 47, 52, 78), 
-                                  SRVY = c("EBS", "NBS", "GOA", "AI", "BSS"))) |> 
-  dplyr::filter(!is.na(SRVY)) |> 
-  dplyr::group_by(SRVY, DESIGN_YEAR) |>
-  dplyr::summarise(STRATUM = n(), 
-                   AREA_KM2 = sum(AREA_KM2, na.rm = TRUE), 
-                   DEPTH_MIN_M = min(DEPTH_MIN_M, na.rm = TRUE), 
-                   DEPTH_MAX_M = max(DEPTH_MAX_M, na.rm = TRUE)) |> 
-  dplyr::filter(!is.na(SRVY) & 
-                  DESIGN_YEAR %in% max(DESIGN_YEAR)) |> 
-  dplyr::select(-DESIGN_YEAR)
-
-
-dat_station <- RODBC::sqlQuery(channel = channel, 
-                               query = 
-                                 "SELECT 
-SRVY, 
-STATION, 
-DESIGN_YEAR
-FROM GAP_PRODUCTS.OLD_STATION ss")  |> 
-  dplyr::left_join(y = data.frame(SURVEY_DEFINITION_ID = c(98, 143, 47, 52, 78), 
-                                  SRVY = c("EBS", "NBS", "GOA", "AI", "BSS"))) |> 
-  dplyr::filter(!is.na(SURVEY_DEFINITION_ID)) |> 
-  dplyr::group_by(SRVY, DESIGN_YEAR) |>
-  dplyr::summarise(STATION = n()) |> 
-  dplyr::select(-DESIGN_YEAR)
-
-table_raw <- dplyr::full_join(dat_stratum, dat_station) |> 
-  dplyr::full_join(dat_cruise) |> 
-  dplyr::ungroup()  |> 
-  dplyr::left_join(y = srvy_cite, 
-                   by = "SRVY")|>
-  dplyr::mutate(Years = paste0(YEAR_S, " - ", YEAR_E, " (", YEARS, ")"), 
-                area = paste0(formatC(x = AREA_KM2, format = "f", big.mark = ",", digits = 1)), 
-                depth = paste0(formatC(x = DEPTH_MIN_M, format = "f", big.mark = ",", digits = 0), 
-                               " - ", 
-                               formatC(x = DEPTH_MAX_M, format = "f", big.mark = ",", digits = 0))#, 
-                # Design = dplyr::case_when(
-                #   SRVY == "AI" ~ "Triennial (1990s)/Biennial since 2000 in even years; Modified Index-Stratified Random of Successful Stations Survey Design", 
-                # SRVY == "BSS" ~ "Intermittent (funding dependent); Modified Index-Stratified Random of Successful Stations Survey Design", 
-                # SRVY == "EBS" ~ "Annual; Fixed stations at center of 20 x 20 nm grid", 
-                # SRVY == "NBS" ~ "Biennial/Annual; Fixed stations at center of 20 x 20 nm grid", 
-                # SRVY == "GOA" ~ "Triennial (1990s)/Biennial since 2001 in odd years; Stratified Random Survey Design"), 
-                # CITE = paste0("@", CITE)
-  ) |> 
-  dplyr::select(SURVEY_NAME, SURVEY_DEFINITION_ID, Years, depth, area, STRATUM, STATION) # , Citation = CITE, Design
-
+library(dplyr)
+library(flextable)
 library(ftExtra)
 
-table_print <- table_raw |> 
-  flextable::flextable() |> 
+# Helper: surface the actual Oracle error instead of piping a character string into dplyr
+safe_sql_query <- function(channel, query) {
+  if (!inherits(channel, "RODBC")) {
+    stop("`channel` is not an active RODBC connection. Check functions.R.")
+  }
+  res <- RODBC::sqlQuery(channel = channel, query = query)
+  if (!is.data.frame(res)) {
+    stop("Oracle query failed:\n", paste(res, collapse = "\n"))
+  }
+  res
+}
+
+# Master lookup mapping Oracle SURVEY_DEFINITION_ID to short survey codes
+srvy_lookup <- data.frame(
+  SURVEY_DEFINITION_ID = c(98, 143, 47, 52, 78),
+  SRVY = c("EBS", "NBS", "GOA", "AI", "BSS")
+)
+
+# 1. Summarize survey year range and total survey years from CRUISE
+dat_cruise <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT SURVEY_DEFINITION_ID, SURVEY_NAME, YEAR
+    FROM GAP_PRODUCTS.CRUISE
+  "
+) |>
+  dplyr::inner_join(srvy_lookup, by = "SURVEY_DEFINITION_ID") |>
+  dplyr::distinct() |>
+  dplyr::group_by(SRVY, SURVEY_DEFINITION_ID, SURVEY_NAME) |>
+  dplyr::summarise(
+    YEARS  = dplyr::n(),
+    YEAR_S = min(YEAR, na.rm = TRUE), # Start year
+    YEAR_E = max(YEAR, na.rm = TRUE), # Most recent year
+    .groups = "drop"
+  )
+
+# 2. Summarize stratum count, total area, and depth range for the latest design year
+dat_stratum <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT SURVEY_DEFINITION_ID, AREA_KM2, DESIGN_YEAR, DEPTH_MIN_M, DEPTH_MAX_M
+    FROM GAP_PRODUCTS.AREA
+  "
+) |>
+  dplyr::inner_join(srvy_lookup, by = "SURVEY_DEFINITION_ID") |>
+  dplyr::group_by(SRVY, DESIGN_YEAR) |>
+  dplyr::summarise(
+    STRATUM     = dplyr::n(),
+    AREA_KM2    = sum(AREA_KM2, na.rm = TRUE),
+    DEPTH_MIN_M = min(DEPTH_MIN_M, na.rm = TRUE),
+    DEPTH_MAX_M = max(DEPTH_MAX_M, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  dplyr::group_by(SRVY) |>
+  dplyr::filter(DESIGN_YEAR == max(DESIGN_YEAR)) |>
+  dplyr::ungroup() |>
+  dplyr::select(-DESIGN_YEAR)
+
+# 3. Count possible stations per survey
+dat_station <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT SRVY, STATION, DESIGN_YEAR
+    FROM GAP_PRODUCTS.OLD_STATION
+  "
+) |>
+  dplyr::inner_join(srvy_lookup, by = "SRVY") |>
+  dplyr::group_by(SRVY, DESIGN_YEAR) |>
+  dplyr::summarise(STATION = dplyr::n(), .groups = "drop") |>
+  dplyr::select(-DESIGN_YEAR)
+
+# 4. Combine metrics and format for display
+table_raw <- dat_stratum |>
+  dplyr::full_join(dat_station, by = "SRVY") |>
+  dplyr::full_join(dat_cruise, by = "SRVY") |>
+  dplyr::left_join(srvy_cite, by = "SRVY") |>
+  dplyr::mutate(
+    Years = paste0(YEAR_S, "–", YEAR_E, " (", YEARS, ")"),
+    area  = formatC(x = AREA_KM2, format = "f", big.mark = ",", digits = 1),
+    depth = paste0(
+      formatC(x = DEPTH_MIN_M, format = "f", big.mark = ",", digits = 0),
+      "–",
+      formatC(x = DEPTH_MAX_M, format = "f", big.mark = ",", digits = 0)
+    )
+  ) |>
+  dplyr::select(SURVEY_NAME, SURVEY_DEFINITION_ID, Years, depth, area, STRATUM, STATION)
+
+table_raw |>
+  flextable::flextable() |>
   flextable::set_header_labels(
-    SURVEY_NAME = "Survey", 
-    SURVEY_DEFINITION_ID = "Survey Definition ID", 
-    depth = "Depth (m)", 
-    area = "Area (km2)", 
-    STRATUM = "# Statistical Areas", 
-    STATION = "# Possible Stations" ) |> 
+    SURVEY_NAME          = "Survey",
+    SURVEY_DEFINITION_ID = "Survey Definition ID",
+    depth                = "Depth (m)",
+    area                 = "Area (km²)",
+    STRATUM              = "# Statistical Areas",
+    STATION              = "# Possible Stations"
+  ) |>
   flextable::fit_to_width(max_width = 11) |>
-  flextable::padding(padding = 5) |> 
-  flextable::theme_zebra() |> 
-  flextable::align(part = "body", align = "center", j = "SURVEY_DEFINITION_ID") |> 
+  flextable::padding(padding = 5) |>
+  flextable::theme_zebra() |>
+  flextable::align(part = "body", align = "center", j = "SURVEY_DEFINITION_ID") |>
   flextable::width(j = "SURVEY_NAME", width = 1.5) |>
   ftExtra::colformat_md()
-
-table_print 
 ```
 
-### **Aleutian Islands** 
-Most recent data report: [@`r srvy_cite$CITE[srvy_cite$SRVY == "AI"]`]
+---
 
-- Upper Continental Slope of the Aleutian Islands from Unimak Pass to Stalemate Bank
-- Triennial (1990s)/Biennial since 2000 in even years, since 1992
-- Modified Index-Stratified Random of Successful Stations Survey Design
-- Important commercial fish species include Atka mackerel, [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), [sablefish](https://www.fisheries.noaa.gov/species/sablefish), and other rockfish species. 
+### Aleutian Islands
+
+**Most recent data report:** [@`r srvy_cite$CITE[srvy_cite$SRVY == "AI"]`]
+
+* **Extent:** Upper continental slope of the Aleutian Islands from Unimak Pass to Stalemate Bank.
+* **Cadence:** Triennial in the 1990s; biennial in even years since 2000 (time series begins in 1991/1992).
+* **Design:** Modified index-stratified random survey of previously successful stations.
+* **Key commercial species:** Atka mackerel, [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), [sablefish](https://www.fisheries.noaa.gov/species/sablefish), and other rockfish species.
 
 ```{r}
 #| label: srvy-bg-ai
-#| fig-cap: "Strata used in the Aleutian Islands bottom trawl survey. "
+#| fig-cap: "Strata used in the Aleutian Islands bottom trawl survey."
 #| eval: true
 #| echo: false
-#| results: 'asis'
-#| error: false
-#| message: false
 
 knitr::include_graphics(path = here::here("img", "survey_plot_ai.png"))
 ```
 
-### **Gulf of Alaska** 
-Most recent data report: [@`r srvy_cite$CITE[srvy_cite$SRVY == "GOA"]`]
+### Gulf of Alaska
 
-- Continental Shelf and Upper Slope of the Gulf of Alaska extending from the Islands of Four Mountains 2,300 km east to Dixon Entrance
-- Triennial (1990s)/Biennial since 2001 in odd years, since 1991
-- Stratified Random Survey Design
-- Important commercial species in the Gulf of Alaska include [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), flatfish, and other rockfish species. 
+**Most recent data report:** [@`r srvy_cite$CITE[srvy_cite$SRVY == "GOA"]`]
+
+* **Extent:** Continental shelf and upper slope of the Gulf of Alaska extending 2,300 km east from the Islands of Four Mountains to Dixon Entrance.
+* **Cadence:** Triennial in the 1990s; biennial in odd years since 2001 (time series begins in 1990/1991).
+* **Design:** Stratified random survey design.
+* **Key commercial species:** [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), flatfish, and other rockfish species.
 
 ```{r}
 #| label: srvy-bg-goa
-#| fig-cap: "Strata used in the Gulf of Alaska bottom trawl survey. "
+#| fig-cap: "Strata used in the Gulf of Alaska bottom trawl survey."
 #| eval: true
 #| echo: false
-#| results: 'asis'
-#| error: false
-#| message: false
 
 knitr::include_graphics(path = here::here("img", "survey_plot_goa.png"))
 ```
 
-### **Eastern Bering Sea Shelf** 
-Most recent data report: [@`r srvy_cite$CITE[srvy_cite$SRVY == "EBS"]`]
+### Eastern Bering Sea Shelf
 
-- The continental shelf of the eastern Bering Sea from the Aleutian Islands to the Bering Strait
-- Conducted annually since 1982. 
-- Uses a stratified systematic sampling survey design with fixed stations at center of 20 x 20 nm grid. 
-- Similar in design to the northern Bering Sea shelf bottom trawl survey. 
-- Focus species for the Bering Sea include [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), [Greenland turbot](https://www.fisheries.noaa.gov/species/greenland-turbot), [yellowfin sole](https://www.fisheries.noaa.gov/species/yellowfin-sole), [northern rock sole](https://www.fisheries.noaa.gov/species/rock-sole), [red king crab](https://www.fisheries.noaa.gov/species/red-king-crab), and [snow](https://www.fisheries.noaa.gov/species/alaska-snow-crab) and Tanner crabs.
+**Most recent data report:** [@`r srvy_cite$CITE[srvy_cite$SRVY == "EBS"]`]
+
+* **Extent:** Continental shelf of the eastern Bering Sea from the Aleutian Islands to the Bering Strait.
+* **Cadence:** Annual since 1982.
+* **Design:** Stratified systematic sampling with fixed stations at the center of a 20 × 20 nautical mile grid (same design as the Northern Bering Sea survey).
+* **Key commercial species:** [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), [Pacific cod](https://www.fisheries.noaa.gov/species/pacific-cod), [Greenland turbot](https://www.fisheries.noaa.gov/species/greenland-turbot), [yellowfin sole](https://www.fisheries.noaa.gov/species/yellowfin-sole), [northern rock sole](https://www.fisheries.noaa.gov/species/rock-sole), [red king crab](https://www.fisheries.noaa.gov/species/red-king-crab), and [snow](https://www.fisheries.noaa.gov/species/alaska-snow-crab) and Tanner crabs.
 
 ```{r}
 #| label: srvy-bg-ebs
-#| fig-cap: "Strata used in the Eastern Bering Sea bottom trawl survey. "
+#| fig-cap: "Strata used in the Eastern Bering Sea bottom trawl survey."
 #| eval: true
 #| echo: false
-#| results: 'asis'
-#| error: false
-#| message: false
-
-# knitr::include_graphics(path = here::here("img", "ebs-strata.png"))
 
 knitr::include_graphics(path = here::here("img", "survey_plot_ebs.png"))
 ```
 
-### **Northern Bering Sea** 
-Most recent data report: [@`r srvy_cite$CITE[srvy_cite$SRVY == "NBS"]`]
+### Northern Bering Sea
 
-- The continental shelf of the northern Bering Sea, including the area north of St. Lawrence Island and Norton Sound
-- Biennial/Annual; conducted intermittently since 2010
-- Uses a stratified systematic sampling survey design with fixed stations at center of 20 x 20 nm grid. 
-- Similar in design to the eastern Bering Sea shelf bottom trawl survey. 
+**Most recent data report:** [@`r srvy_cite$CITE[srvy_cite$SRVY == "NBS"]`]
+
+* **Extent:** Continental shelf of the northern Bering Sea, including the area north of St. Lawrence Island and Norton Sound.
+* **Cadence:** Biennial/annual; conducted intermittently since 2010.
+* **Design:** Stratified systematic sampling with fixed stations at the center of a 20 × 20 nautical mile grid (same design as the Eastern Bering Sea Shelf survey).
 
 ```{r}
 #| label: srvy-bg-nbs
-#| fig-cap: "Strata used in the Northern Bering Sea bottom trawl survey. "
+#| fig-cap: "Strata used in the Northern Bering Sea bottom trawl survey."
 #| eval: true
 #| echo: false
-#| results: 'asis'
-#| error: false
-#| message: false
 
 knitr::include_graphics(path = here::here("img", "survey_plot_nbs.png"))
 ```
 
-### **Eastern Bering Sea Upper Continental Slope** 
-Most recent data report: [@`r srvy_cite$CITE[srvy_cite$SRVY == "BSS"]`]
+### Eastern Bering Sea Upper Continental Slope
 
-- The eastern Bering Sea upper continental slope survey area extends from Unalaska and Akutan Islands to the U.S.-Russian Maritime Boundary at 61° N near the International Date Line (166° E to 180° W) at depths from 200 to 1,200 m
-- Conducted intermittently since 2002 (funding dependent)
-- Modified Index-Stratified Random of Successful Stations Survey Design
-- Focus species for the Bering Sea slope include giant grenadier, [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), popeye grenadier, [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), and [arrowtooth flounder](https://www.fisheries.noaa.gov/species/arrowtooth-flounder). 
+**Most recent data report:** [@`r srvy_cite$CITE[srvy_cite$SRVY == "BSS"]`]
 
+* **Extent:** Eastern Bering Sea upper continental slope from Unalaska and Akutan Islands to the U.S.-Russia Maritime Boundary at 61° N near the International Date Line (166° E to 180° W), at depths of 200 to 1,200 m.
+* **Cadence:** Intermittent since 2002 (funding dependent).
+* **Design:** Modified index-stratified random survey of previously successful stations.
+* **Key commercial species:** Giant grenadier, [Pacific ocean perch](https://www.fisheries.noaa.gov/species/pacific-ocean-perch), popeye grenadier, [walleye pollock](https://www.fisheries.noaa.gov/species/alaska-pollock), and [arrowtooth flounder](https://www.fisheries.noaa.gov/species/arrowtooth-flounder).
 
 ```{r}
 #| label: srvy-bg-bss
-#| fig-cap: "Strata used in the Bering Sea Slope bottom trawl survey. "
+#| fig-cap: "Strata used in the Eastern Bering Sea Slope bottom trawl survey."
 #| eval: true
 #| echo: false
-#| results: 'asis'
-#| error: false
-#| message: false
 
-knitr::include_graphics(path = here::here("img", "bss-strata.png"))
+knitr::include_graphics(path = here::here("img", "survey_plot_bss.png"))
 ```
+

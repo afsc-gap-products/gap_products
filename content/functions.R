@@ -69,7 +69,7 @@ base::lapply(unique(PKG), pkg_install)
 # knowns -----------------------------------------------------------------------
 
 if (file.exists("Z:/Projects/ConnectToOracle.R")) {
-  source("Z:/Projects/ConnectToOracle.R")
+  source("C:/Users/emily.markowitz/Work/projects/ConnectToOracle.R") # source("Z:/Projects/ConnectToOracle.R")
   channel <- channel_products
 } else {
   channel <- gapindex::get_connected()

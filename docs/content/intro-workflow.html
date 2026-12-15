@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Workflow – GAP Production Data Documentation</title>
+<title>2&nbsp; Workflow – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,15 +40,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -192,7 +197,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -207,12 +212,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -274,12 +279,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#operational-product-development-timeline" id="toc-operational-product-development-timeline" class="nav-link active" data-scroll-target="#operational-product-development-timeline">Operational Product Development Timeline</a></li>
-  <li><a href="#data-workflow-from-boat-to-production" id="toc-data-workflow-from-boat-to-production" class="nav-link" data-scroll-target="#data-workflow-from-boat-to-production">Data workflow from boat to production</a>
+  <li><a href="#operational-product-development-timeline" id="toc-operational-product-development-timeline" class="nav-link active" data-scroll-target="#operational-product-development-timeline"><span class="header-section-number">2.1</span> Operational Product Development Timeline</a></li>
+  <li><a href="#data-workflow-from-boat-to-production" id="toc-data-workflow-from-boat-to-production" class="nav-link" data-scroll-target="#data-workflow-from-boat-to-production"><span class="header-section-number">2.2</span> Data Workflow: From Boat to Production</a>
   <ul class="collapse">
-  <li><a href="#during-each-data-product-run-cycle" id="toc-during-each-data-product-run-cycle" class="nav-link" data-scroll-target="#during-each-data-product-run-cycle">During each data product run cycle:</a></li>
+  <li><a href="#shipboard-deck-processing" id="toc-shipboard-deck-processing" class="nav-link" data-scroll-target="#shipboard-deck-processing"><span class="header-section-number">2.2.1</span> Shipboard Deck Processing</a></li>
+  <li><a href="#production-pipeline-run.r" id="toc-production-pipeline-run.r" class="nav-link" data-scroll-target="#production-pipeline-run.r"><span class="header-section-number">2.2.2</span> Production Pipeline (<code>run.R</code>)</a></li>
+  <li><a href="#steps-in-each-production-run-cycle" id="toc-steps-in-each-production-run-cycle" class="nav-link" data-scroll-target="#steps-in-each-production-run-cycle"><span class="header-section-number">2.2.3</span> Steps in Each Production Run Cycle</a></li>
+  <li><a href="#downstream-end-users-data-level-4" id="toc-downstream-end-users-data-level-4" class="nav-link" data-scroll-target="#downstream-end-users-data-level-4"><span class="header-section-number">2.2.4</span> Downstream End-Users (Data Level 4)</a></li>
   </ul></li>
-  <li><a href="#data-levels" id="toc-data-levels" class="nav-link" data-scroll-target="#data-levels">Data levels</a></li>
+  <li><a href="#data-levels" id="toc-data-levels" class="nav-link" data-scroll-target="#data-levels"><span class="header-section-number">2.3</span> Data Levels</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/afsc-gap-products/gap_products/edit/main/content/intro-workflow.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/intro-workflow.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -307,6 +315,7 @@ function googleTranslateElementInit() {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Welcome</a></li><li class="breadcrumb-item"><a href="../content/intro-workflow.html"><span class="chapter-title">Workflow</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Workflow</span></h1>
+<p class="subtitle lead">Annual production timeline, ship-to-database data pipeline, and data processing levels</p>
 </div>
 
 
@@ -323,100 +332,126 @@ function googleTranslateElementInit() {
 </header>
 
 
-<section id="operational-product-development-timeline" class="level2">
-<h2 class="anchored" data-anchor-id="operational-product-development-timeline">Operational Product Development Timeline</h2>
-<p>Over the course of the year, the survey team is developing a variety of different data products. Planning and preparation for surveys happens in the late winter and spring, surveys occur in the summer, data validation takes place over the course of the survey and after the survey, and data products are produced through fall and late winter.</p>
-<div class="cell" data-tbl-cap="Operational product development timeline.">
+<section id="operational-product-development-timeline" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="operational-product-development-timeline"><span class="header-section-number">2.1</span> Operational Product Development Timeline</h2>
+<p>Over the course of the year, the Groundfish Assessment Program (GAP) survey team plans field operations, conducts summer bottom trawl surveys, validates incoming data, and publishes standard data products. Planning and preparation occur primarily in fall and winter, field surveys run from May through August, and finalized data products are released from fall through late winter.</p>
+<div class="cell">
+<div id="tbl-prod-timeline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prod-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Annual operational product development timeline by month. Shaded cells indicate active months for each workflow phase.
+</figcaption>
+<div aria-describedby="tbl-prod-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-c75bdaa2{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(56, 42, 84, 1.00);background-color:transparent;}.cl-4a75fab9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(65, 64, 129, 1.00);background-color:transparent;}.cl-aa5cd631{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(57, 93, 156, 1.00);background-color:transparent;}.cl-cc57adc8{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(53, 123, 162, 1.00);background-color:transparent;}.cl-d0996620{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(52, 151, 169, 1.00);background-color:transparent;}.cl-a89905e5{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(61, 180, 173, 1.00);background-color:transparent;}.cl-bfef8cef{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(96, 206, 172, 1.00);background-color:transparent;}.cl-6477613b{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-46066a14{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-2522fd55{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-150da73b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-efd9cae5{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7eca0b8f{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1c23095b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7a5eb7e4{width:0.75in;background-color:rgba(56, 42, 84, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-645cfd0b{width:0.75in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b06e669d{width:0.75in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b0c0f8c4{width:0.75in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b515663c{width:0.75in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9dc211ce{width:0.75in;background-color:rgba(53, 123, 162, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-938a8dd9{width:0.75in;background-color:rgba(52, 151, 169, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-14958a83{width:0.75in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f997bf43{width:0.75in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-62defd28{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e8a0e651{width:0.75in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f9800b86{width:0.75in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><caption><p>Operational product development timeline.</p></caption><thead><tr style="overflow-wrap:break-word;"><th class="cl-46066a14"><p class="cl-6477613b"><span class="cl-9f1c1ce9"> </span></p></th><th class="cl-2522fd55"><p class="cl-6477613b"><span class="cl-9f1c1ce9">January</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">February</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">March</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">April</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">May</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">June</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">July</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">August</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">September</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">October</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">November</span></p></th><th class="cl-150da73b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">December</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Surveys</span></p></td><td class="cl-7eca0b8f"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-7a5eb7e4"><p class="cl-6477613b"><span class="cl-c75bdaa2">1</span></p></td><td class="cl-7a5eb7e4"><p class="cl-6477613b"><span class="cl-c75bdaa2">1</span></p></td><td class="cl-7a5eb7e4"><p class="cl-6477613b"><span class="cl-c75bdaa2">1</span></p></td><td class="cl-7a5eb7e4"><p class="cl-6477613b"><span class="cl-c75bdaa2">1</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Planning</span></p></td><td class="cl-645cfd0b"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td><td class="cl-b06e669d"><p class="cl-6477613b"><span class="cl-4a75fab9">1</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Development</span></p></td><td class="cl-b0c0f8c4"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td><td class="cl-b515663c"><p class="cl-6477613b"><span class="cl-aa5cd631">1</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Deployment (survey deliverables)</span></p></td><td class="cl-7eca0b8f"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9dc211ce"><p class="cl-6477613b"><span class="cl-cc57adc8">1</span></p></td><td class="cl-9dc211ce"><p class="cl-6477613b"><span class="cl-cc57adc8">1</span></p></td><td class="cl-9dc211ce"><p class="cl-6477613b"><span class="cl-cc57adc8">1</span></p></td><td class="cl-9dc211ce"><p class="cl-6477613b"><span class="cl-cc57adc8">1</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Deployment (survey operations)</span></p></td><td class="cl-7eca0b8f"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-938a8dd9"><p class="cl-6477613b"><span class="cl-d0996620">1</span></p></td><td class="cl-938a8dd9"><p class="cl-6477613b"><span class="cl-d0996620">1</span></p></td><td class="cl-938a8dd9"><p class="cl-6477613b"><span class="cl-d0996620">1</span></p></td><td class="cl-938a8dd9"><p class="cl-6477613b"><span class="cl-d0996620">1</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-efd9cae5"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Triage (fixing bugs and errors)</span></p></td><td class="cl-14958a83"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td><td class="cl-f997bf43"><p class="cl-6477613b"><span class="cl-a89905e5">1</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-62defd28"><p class="cl-6477613b"><span class="cl-9f1c1ce9">User feedback and brainstorming</span></p></td><td class="cl-e8a0e651"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td><td class="cl-f9800b86"><p class="cl-6477613b"><span class="cl-bfef8cef">1</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-dff000cf{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-ce83045d{width:2.552in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-014a576f{width:0.532in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4f784988{width:0.548in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-2057125e{width:0.548in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c0326e14{width:0.523in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b54c5521{width:0.574in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-64f0a402{width:0.532in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-881c89d4{width:0.48in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-6afd7598{width:0.557in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-71222769{width:0.523in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b135b60d{width:0.557in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-949464d6{width:2.552in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f462c9fe{width:0.532in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1f121966{width:0.548in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-32f25aa5{width:0.548in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-94c030b0{width:0.523in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-16bd2035{width:0.574in;background-color:rgba(56, 42, 84, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-56d14f66{width:0.532in;background-color:rgba(56, 42, 84, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-40a11bf6{width:0.48in;background-color:rgba(56, 42, 84, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-773afd8e{width:0.557in;background-color:rgba(56, 42, 84, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b7746053{width:0.557in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-92439f1c{width:0.523in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-24483455{width:0.557in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7337faec{width:0.532in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-209d8d24{width:0.548in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b5b39eab{width:0.548in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0d2561e4{width:0.574in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-565fe1a9{width:0.532in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ebad9982{width:0.48in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-17da8e00{width:0.557in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-39c37275{width:0.523in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d7a06d37{width:0.557in;background-color:rgba(65, 64, 129, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c76f48db{width:0.532in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-74b917b9{width:0.548in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-201a815b{width:0.548in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3bd90a31{width:0.523in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4ab53138{width:0.574in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-77ef3316{width:0.523in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f10c310c{width:0.557in;background-color:rgba(57, 93, 156, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-77a419d7{width:0.557in;background-color:rgba(53, 123, 162, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d81d5b4d{width:0.523in;background-color:rgba(53, 123, 162, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9bf43e83{width:0.557in;background-color:rgba(53, 123, 162, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1086bee0{width:0.574in;background-color:rgba(52, 151, 169, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b8678c1c{width:0.532in;background-color:rgba(52, 151, 169, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9589f684{width:0.48in;background-color:rgba(52, 151, 169, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b6c7f4ff{width:0.557in;background-color:rgba(52, 151, 169, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-373c46b2{width:0.532in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81620eaf{width:0.548in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a8b1dca1{width:0.548in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9c1cd6c1{width:0.523in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-6aba1bd6{width:0.574in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8b555cc9{width:0.532in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5414346b{width:0.48in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-07db34e4{width:0.557in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9f5387d9{width:0.523in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-dcadc89b{width:0.557in;background-color:rgba(61, 180, 173, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f86c3801{width:2.552in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 1pt solid rgba(102, 102, 102, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-2173b8b8{width:0.532in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 1pt solid rgba(102, 102, 102, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-555544b5{width:0.548in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b443cc52{width:0.548in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-cfd4d1a8{width:0.523in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b2b8979c{width:0.574in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8ab55bab{width:0.532in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-cea4abcf{width:0.48in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8eb81448{width:0.557in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7cff93b2{width:0.523in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a2edddbe{width:0.557in;background-color:rgba(96, 206, 172, 1.00);vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-ce83045d"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9"></span></p></th><th class="cl-014a576f"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Jan</span></p></th><th class="cl-4f784988"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Feb</span></p></th><th class="cl-2057125e"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Mar</span></p></th><th class="cl-c0326e14"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Apr</span></p></th><th class="cl-b54c5521"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">May</span></p></th><th class="cl-64f0a402"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Jun</span></p></th><th class="cl-881c89d4"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Jul</span></p></th><th class="cl-6afd7598"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Aug</span></p></th><th class="cl-6afd7598"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Sep</span></p></th><th class="cl-71222769"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Oct</span></p></th><th class="cl-b135b60d"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Nov</span></p></th><th class="cl-b135b60d"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">Dec</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Surveys</span></p></td><td class="cl-f462c9fe"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1f121966"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-32f25aa5"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-94c030b0"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-16bd2035"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-56d14f66"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-40a11bf6"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-773afd8e"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-92439f1c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-24483455"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-24483455"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Planning</span></p></td><td class="cl-7337faec"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-209d8d24"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b5b39eab"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-94c030b0"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-0d2561e4"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-565fe1a9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-ebad9982"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-17da8e00"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-39c37275"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-d7a06d37"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-d7a06d37"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Development</span></p></td><td class="cl-c76f48db"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-74b917b9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-201a815b"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-3bd90a31"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-4ab53138"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-565fe1a9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-ebad9982"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-77ef3316"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-f10c310c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-f10c310c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Deployment (survey deliverables)</span></p></td><td class="cl-f462c9fe"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1f121966"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-32f25aa5"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-94c030b0"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-0d2561e4"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-565fe1a9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-ebad9982"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-77a419d7"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-d81d5b4d"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9bf43e83"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9bf43e83"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Deployment (survey operations)</span></p></td><td class="cl-f462c9fe"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1f121966"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-32f25aa5"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-94c030b0"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-1086bee0"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b8678c1c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9589f684"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b6c7f4ff"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b7746053"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-92439f1c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-24483455"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-24483455"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-949464d6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Triage (fixing bugs and errors)</span></p></td><td class="cl-373c46b2"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-81620eaf"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-a8b1dca1"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9c1cd6c1"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-6aba1bd6"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-8b555cc9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-5414346b"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-07db34e4"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-07db34e4"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-9f5387d9"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-dcadc89b"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-dcadc89b"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f86c3801"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">User feedback and brainstorming</span></p></td><td class="cl-2173b8b8"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-555544b5"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b443cc52"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-cfd4d1a8"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-b2b8979c"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-8ab55bab"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-cea4abcf"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-8eb81448"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-8eb81448"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-7cff93b2"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-a2edddbe"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td><td class="cl-a2edddbe"><p class="cl-dff000cf"><span class="cl-9f1c1ce9"></span></p></td></tr></tbody></table></div>
 </div>
 </div>
+</figure>
+</div>
+</div>
+<hr>
 </section>
-<section id="data-workflow-from-boat-to-production" class="level2">
-<h2 class="anchored" data-anchor-id="data-workflow-from-boat-to-production">Data workflow from boat to production</h2>
-<p>Organisms first need to be collected aboard the vessel before data can be entered into tablets.</p>
+<section id="data-workflow-from-boat-to-production" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="data-workflow-from-boat-to-production"><span class="header-section-number">2.2</span> Data Workflow: From Boat to Production</h2>
+<section id="shipboard-deck-processing" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="shipboard-deck-processing"><span class="header-section-number">2.2.1</span> Shipboard Deck Processing</h3>
+<p>Organisms are first sorted, weighed, and sampled aboard contracted commercial fishing vessels before data are entered into ruggedized deck tablets (<a href="#fig-deck-bio-workflow" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>).</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-deck-bio-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-deck-bio-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<pre class="mermaid mermaid-js" data-label="fig-deck-bio-workflow">flowchart 
-A1[Net and catch total weight/volume] --&gt; A2
-A1 --&gt; |Catch tablet|BB
-A2[Fish are collected and dumped on the table] --&gt; A3[Initial on deck sampling decisions  and sort by species and mix]
-P1[Specimen bag and tag] --&gt; P5[Observer collections]
-P1 --&gt; P6[Museum collections]
-P1 --&gt; P7[Research samples]
-P2[SAT/PAT fish and crab tagging]
-P3[Species condition]
-P4[Genetics]
-A3 --&gt; C1[Crab: Sex, weight]
-A3 --&gt; C2[Fish, size varying: Weight, sex, length]
-A3 --&gt; |Catch tablet|C3[Fish, small: Weight, sex]
-A3 --&gt; C4[Invertebrates, colonial: Weight]
-A3 --&gt; C5[Invertebrates, other: Weight, count]
-C1 --&gt; |Crab tablet|S1[Length, width, weight,  shell condition]
-C2 --&gt; |Specimen tablet|S2[Otolith, length, width,  weight, sex]
-C2 --&gt; |Length tablet|S3[Length, sex]
-C2 --&gt; |Stomach tablet|S4[Diet/stomach samples]
-V1[Fish collections in formalin 10%]
-V2[Invertebrate collections in ethanol]
-subgraph AA[Net on deck]
-A1
-A2
-A3
-subgraph BB[Benthic bag]
-B[Identify, presence/absence]
-end
-end
-subgraph CC[Bag composition data]
-C1
-C2
-C3
-C4
-C5
-subgraph VV[Voucher collections]
-V1
-V2
-end
-end
-subgraph SS[Individual specimen data]
-S1
-S2
-S3
-S4
-subgraph PP[Non-core science project requests]
-P1
-P2
-P3
-P4
-P5
-P6
-P7
-end
-end
-style AA fill:white,::
-style SS fill:beige,::
-style BB fill:beige,::
-style CC fill:beige,::
-style PP fill:white,::
-style VV fill:white,::
+<pre class="mermaid mermaid-js" data-label="fig-deck-bio-workflow">flowchart TD
+  %% --- Net on deck &amp; sorting ---
+  subgraph AA[Net on deck]
+    A1[Net and catch total weight/volume] --&gt; A2[Fish collected and dumped on sorting table]
+    A2 --&gt; A3[Initial on-deck sampling decisions; sort by species and mix]
+
+    subgraph BB[Benthic bag]
+      B[Identify presence/absence]
+    end
+  end
+
+  A1 --&gt; |Catch tablet| BB
+
+  %% --- Bag composition &amp; voucher collections ---
+  subgraph CC[Bag composition data]
+    C1[Crab: Sex, weight]
+    C2[Fish, size-varying: Weight, sex, length]
+    C3[Fish, small: Weight, sex]
+    C4[Invertebrates, colonial: Weight]
+    C5[Invertebrates, other: Weight, count]
+
+    subgraph VV[Voucher collections]
+      V1[Fish collections in 10% formalin]
+      V2[Invertebrate collections in ethanol]
+    end
+  end
+
+  A3 --&gt; C1
+  A3 --&gt; C2
+  A3 --&gt; |Catch tablet| C3
+  A3 --&gt; C4
+  A3 --&gt; C5
+
+  %% --- Individual specimen data &amp; special projects ---
+  subgraph SS[Individual specimen data]
+    S1[Length, width, weight, shell condition]
+    S2[Otolith, length, width, weight, sex]
+    S3[Length, sex]
+    S4[Diet/stomach samples]
+
+    subgraph PP[Non-core science project requests]
+      P1[Specimen bag and tag] --&gt; P5[Observer collections]
+      P1 --&gt; P6[Museum collections]
+      P1 --&gt; P7[Research samples]
+      P2[SAT/PAT fish and crab tagging]
+      P3[Species condition]
+      P4[Genetics]
+    end
+  end
+
+  C1 --&gt; |Crab tablet| S1
+  C2 --&gt; |Specimen tablet| S2
+  C2 --&gt; |Length tablet| S3
+  C2 --&gt; |Stomach tablet| S4
+
+  %% Valid Mermaid styling (fill + border stroke)
+  style AA fill:#ffffff,stroke:#666666
+  style BB fill:#f5f5dc,stroke:#666666
+  style CC fill:#f5f5dc,stroke:#666666
+  style VV fill:#ffffff,stroke:#666666
+  style SS fill:#f5f5dc,stroke:#666666
+  style PP fill:#ffffff,stroke:#666666
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deck-bio-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: Simplified boat deck processing workflow.
+Figure&nbsp;2.1: Simplified shipboard deck processing and tablet data-entry workflow.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The objective of this process is to take raw data, QA/QC and clean these data, curate standard data products for these survey. Please note, through this process we are not providing “data” (what we consider lower level data material; see the data levels section below) but “data products”, which is intended to facilitate the most fool-proof standard interpretation of the data. These data products only use data from standard and validated hauls, and has undergone careful review.</p>
-<p><strong>Once survey data collected on the vessel has been checked and validated</strong>, the <a href="https://github.com/afsc-gap-products/gap_products/blob/main/code/run.R"><code>gap_products/code/run.R</code></a> script is used to orchestrate a sequence of programs that calculate the standard data products resulting from the NOAA AFSC GAP bottom trawl surveys. Standard data products are the CPUE, BIOMASS, SIZECOMP, and AGECOMP tables in the <code>GAP_PRODUCTS</code> Oracle schema. The tables are slated to be updated twice a year: once after the survey season following finalization of that summer’s bottom trawl survey data to incorporate the new catch, size, and effort data and once prior to an upcoming survey to incorporate new age data that were processed after the prior summer’s survey season ended. This second pre-survey production run will also incorporate changes in the data due to the specimen voucher process as well as other post-hoc changes in the survey data.</p>
-<blockquote class="blockquote">
-<p>The data from these surveys constitute a <strong>living data set</strong> so we can continue to <strong>provide the best available data to all partners, stakeholders, and fellow scientists</strong>.</p>
-</blockquote>
+</section>
+<section id="production-pipeline-run.r" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="production-pipeline-run.r"><span class="header-section-number">2.2.2</span> Production Pipeline (<code>run.R</code>)</h3>
+<p>The objective of this pipeline is to take raw survey observations, perform QA/QC and cleaning, and curate standardized <strong>data products</strong> rather than unvalidated raw tables (see <a href="#data-levels">Data Levels</a> below). These products include only standard, validated hauls that have undergone full post-survey review.</p>
+<p>Once vessel data have been checked and validated, <a href="https://github.com/afsc-gap-products/gap_products/blob/main/code/run.R"><code>gap_products/code/run.R</code></a> orchestrates the calculation of standard design-based products—<code>CPUE</code>, <code>BIOMASS</code>, <code>SIZECOMP</code>, and <code>AGECOMP</code>—in the <code>GAP_PRODUCTS</code> Oracle schema (<a href="#fig-workflow" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>). Production tables are refreshed across <strong>four scheduled milestones per year</strong> (<a href="#tbl-refresh-schedule" class="quarto-xref">Table&nbsp;<span>2.2</span></a>): after summer survey finalization, after Bering Sea pollock otoliths are aged in early fall, after winter taxonomic/voucher updates, and after spring age updates.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Living Dataset
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The data from these surveys constitute a <strong>living dataset</strong> so we can continuously incorporate new age reads, voucher identifications, and QA/QC corrections—providing the best available scientific data to partners, stakeholders, and fellow scientists.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -424,122 +459,191 @@ Figure&nbsp;2.1: Simplified boat deck processing workflow.
 <div aria-describedby="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
 <pre class="mermaid mermaid-js" data-label="fig-workflow">flowchart LR
-A([Catch data deck tablet]) --&gt; B1[METIS Biological data editing software]
-A1([Length data deck tablets]) --&gt; B1
-A2([Specimen data deck tablet]) --&gt; B1
-A3([Haul performance w/ Marport sensors]) --&gt; B2[Poseidon haul data] 
-A4([CTD]) --&gt; B2
-A5([sea state obersvations]) --&gt; B2
-A6([HOBO bottom contact sensor]) --&gt; B2
-A7{{navmaps R package for navigation}} --&gt; B2
-B1 --&gt; C[GIDES &amp; RACE_EDIT Oracle schema &amp; whole-survey review &amp; data checking]
-B2 --&gt; C
-C --&gt; D[RACEBASE and RACE_DATA Oracle schemata]
-D1{{gapindex R package}} --&gt; F[Public Data Product: tables in GAP_PRODUCTS Oracle schema]
-D2{{gap_products R scripts}} --&gt; F
-D --&gt; D1
-D1 --&gt; D2
-D --&gt; F
-subgraph AA[Data Level 0: Raw]
-A
-A1
-A2
-A3
-A4
-A5
-A6
-A7
-end
-subgraph BB[Data Level 1: QA/QC'ed data]
-B1
-B2
-end
-subgraph CC[Data Level 2: Analysis ready product for internal use]
-C
-D
-end
-subgraph FF[Data Level 3: Analysis ready product for external/public use]
-F
-end
-style AA fill:beige,::
-style BB fill:white,::
-style CC fill:beige,::
-style FF fill:white,::
+  %% --- Level 0: Raw shipboard &amp; sensor data ---
+  subgraph AA[Data Level 0: Raw]
+    A([Catch data deck tablet])
+    A1([Length data deck tablets])
+    A2([Specimen data deck tablet])
+    A3([Haul performance w/ Marport sensors])
+    A4([CTD])
+    A5([Sea state observations])
+    A6([HOBO bottom contact sensor])
+    A7{{navmaps R package for navigation}}
+  end
+
+  %% --- Level 1: QA/QC'd internal databases ---
+  subgraph BB[Data Level 1: QA/QC'd Data]
+    B1[METIS biological data editing software]
+    B2[Poseidon haul data]
+    C[GIDES &amp; RACE_EDIT Oracle schema: whole-survey review]
+    D[RACEBASE &amp; RACE_DATA Oracle schemata]
+  end
+
+  %% --- Levels 2–3: Analysis-ready production tables ---
+  subgraph FF[Data Levels 2–3: Analysis-Ready Production Products]
+    D1{{gapindex R package}}
+    D2{{gap_products R scripts}}
+    F[Public &amp; Partner Products: GAP_PRODUCTS Oracle schema]
+  end
+
+  %% Biological inputs -&gt; METIS
+  A --&gt; B1
+  A1 --&gt; B1
+  A2 --&gt; B1
+
+  %% Haul &amp; environmental inputs -&gt; Poseidon
+  A3 --&gt; B2
+  A4 --&gt; B2
+  A5 --&gt; B2
+  A6 --&gt; B2
+  A7 --&gt; B2
+
+  %% QA/QC -&gt; Internal Oracle -&gt; Production pipeline
+  B1 --&gt; C
+  B2 --&gt; C
+  C --&gt; D
+  D --&gt; D1
+  D1 --&gt; D2
+  D1 --&gt; F
+  D2 --&gt; F
+  D --&gt; F
+
+  style AA fill:#f5f5dc,stroke:#666666
+  style BB fill:#ffffff,stroke:#666666
+  style FF fill:#f5f5dc,stroke:#666666
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.2: Simplified data workflow from boat to production.
+Figure&nbsp;2.2: Simplified data workflow from raw shipboard collection (Level 0) to public analysis-ready products (Levels 2–3).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<section id="during-each-data-product-run-cycle" class="level3">
-<h3 class="anchored" data-anchor-id="during-each-data-product-run-cycle">During each data product run cycle:</h3>
+</section>
+<section id="steps-in-each-production-run-cycle" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="steps-in-each-production-run-cycle"><span class="header-section-number">2.2.3</span> Steps in Each Production Run Cycle</h3>
 <ol type="1">
-<li><p>Versions of the tables in GAP_PRODUCTS are locally imported within the gap_products repository to compare with the updated production tables. Any changes to a production table will be compared and checked to make sure those changes are intentional and documented.</p></li>
-<li><p>Use the <code>gapindex</code> R package to calculate the four major standard data products: CPUE, BIOMASS, SIZECOMP, AGECOMP. These tables are compared and checked to their respective locally saved copies and any changes to the tables are vetted and documented. These tables are then uploaded to the GAP_PRODUCTS Oracle schema.</p></li>
-<li><p>Calculate the various materialized views for AKFIN and FOSS purposes. Since these are derivative of the tables in GAP_PRODUCTS as well as other base tables in RACEBASE and RACE_DATA, it is not necessary to check these views in addition to the data checks done in the previous steps.</p></li>
+<li><strong>Calculate standard products:</strong> The <code>gapindex</code> R package computes the four core <code>GAP_PRODUCTS</code> tables (<code>CPUE</code>, <code>BIOMASS</code>, <code>SIZECOMP</code>, <code>AGECOMP</code>) across survey regions, years, and taxa.</li>
+<li><strong>Diff &amp; stage review:</strong> Each newly generated table is compared against the current production table in <code>GAP_PRODUCTS</code>. Added, removed, and modified records are logged and verified as intentional before pushing to a staging table.</li>
+<li><strong>Update AFSC Oracle:</strong> Verified staging tables are promoted to the live <code>GAP_PRODUCTS</code> schema.</li>
+<li><strong>Sync to AKFIN:</strong> Updated <code>GAP_PRODUCTS</code> tables are transferred from the AFSC Oracle server to the AKFIN Oracle server (<code>GAP_PRODUCTS_STAGE</code> schema).</li>
+<li><strong>Publish changelog:</strong> A summary of table changes is posted to the <a href="../content/intro-news.html">News</a> page of this documentation site.</li>
 </ol>
 <div class="cell">
+<div id="tbl-refresh-schedule" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-refresh-schedule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Refresh schedule and database object types for tables and views in the <code>GAP_PRODUCTS</code> Oracle schema.
+</figcaption>
+<div aria-describedby="tbl-refresh-schedule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-31e46462{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-6477613b{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-df915107{width:2.552in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-6766cb1f{width:1.83in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-218bb388{width:5.593in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1a58b201{width:2.552in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0ad4af32{width:1.83in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d25956f3{width:5.593in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-bc0288ab{width:2.552in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0931f3c2{width:1.83in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-09d58636{width:5.593in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-88669cae{width:2.552in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9c91b77d{width:1.83in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-97454641{width:5.593in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f9dd5b8f{width:2.552in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c5227302{width:1.83in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e7069e1b{width:5.593in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-df915107"><p class="cl-6477613b"><span class="cl-31e46462">TABLE NAMES</span></p></th><th class="cl-6766cb1f"><p class="cl-6477613b"><span class="cl-31e46462">TABLE TYPE</span></p></th><th class="cl-218bb388"><p class="cl-6477613b"><span class="cl-31e46462">REFRESH FREQUENCY</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-1a58b201"><p class="cl-6477613b"><span class="cl-9f1c1ce9">AGECOMP</span><br><span class="cl-9f1c1ce9">BIOMASS</span><br><span class="cl-9f1c1ce9">CPUE</span><br><span class="cl-9f1c1ce9">SIZECOMP</span></p></td><td class="cl-0ad4af32"><p class="cl-6477613b"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-d25956f3"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Quarterly: manually updated according to the following schedule</span><br><span class="cl-9f1c1ce9">Late Summer: after survey data are finalized for each region surveyed</span><br><span class="cl-9f1c1ce9">Early Fall: after Bering Sea pollock otoliths are read</span><br><span class="cl-9f1c1ce9">Winter: If there are changes to the taxonomic tables</span><br><span class="cl-9f1c1ce9">Late Spring: after Spring ages are updated</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bc0288ab"><p class="cl-6477613b"><span class="cl-9f1c1ce9">CRUISE</span></p></td><td class="cl-0931f3c2"><p class="cl-6477613b"><span class="cl-9f1c1ce9">HAUL</span></p></td><td class="cl-09d58636"><p class="cl-6477613b"><span class="cl-9f1c1ce9">LENGTH</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-88669cae"><p class="cl-6477613b"><span class="cl-9f1c1ce9">SPECIMEN</span></p></td><td class="cl-9c91b77d"><p class="cl-6477613b"><span class="cl-9f1c1ce9">MATERIALIZED VIEW</span></p></td><td class="cl-97454641"><p class="cl-6477613b"><span class="cl-9f1c1ce9">As needed: Refreshes any time the underlying tables for these queries change</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f9dd5b8f"><p class="cl-6477613b"><span class="cl-9f1c1ce9">SURVEY_DESIGN</span><br><span class="cl-9f1c1ce9">TAXONOMIC_CLASSIFICATION</span><br><span class="cl-9f1c1ce9">TAXONOMIC_GROUPS</span><br><span class="cl-9f1c1ce9">TAXONOMIC_CHANGES</span><br><span class="cl-9f1c1ce9">TAXON_GROUPS</span></p></td><td class="cl-c5227302"><p class="cl-6477613b"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-e7069e1b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Annually (beginning of year): manually updated.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1a58b201"><p class="cl-6477613b"><span class="cl-9f1c1ce9">AREA</span><br><span class="cl-9f1c1ce9">STRATUM_GROUPS</span><br><span class="cl-9f1c1ce9">METADATA_COLUMN</span><br><span class="cl-9f1c1ce9">METADATA_TABLE</span><br><span class="cl-9f1c1ce9">SPECIES_YEAR</span></p></td><td class="cl-0ad4af32"><p class="cl-6477613b"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-d25956f3"><p class="cl-6477613b"><span class="cl-9f1c1ce9">As needed: manually updated.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bc0288ab"><p class="cl-6477613b"><span class="cl-9f1c1ce9">SAMPLE_COUNT</span></p></td><td class="cl-0931f3c2"><p class="cl-6477613b"><span class="cl-9f1c1ce9">VIEW</span></p></td><td class="cl-09d58636"><p class="cl-6477613b"><span class="cl-9f1c1ce9">When queried.</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-31e46462{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-30396ba1{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-271b01f9{width:1.864in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-fa46da20{width:1.83in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-166e60d4{width:5.109in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b107bceb{width:1.864in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e73a31fe{width:1.83in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a796afb{width:5.109in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-51e24286{width:1.864in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-870ead4d{width:1.83in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-eeb66927{width:5.109in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-aa42f114{width:1.864in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a953281a{width:1.83in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b8461851{width:5.109in;background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-271b01f9"><p class="cl-0f1762d3"><span class="cl-31e46462">TABLE NAMES</span></p></th><th class="cl-fa46da20"><p class="cl-0f1762d3"><span class="cl-31e46462">TABLE TYPE</span></p></th><th class="cl-166e60d4"><p class="cl-0f1762d3"><span class="cl-31e46462">REFRESH FREQUENCY</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-b107bceb"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">AGECOMP</span><br><span class="cl-9f1c1ce9">BIOMASS</span><br><span class="cl-9f1c1ce9">CPUE</span><br><span class="cl-9f1c1ce9">SIZECOMP</span></p></td><td class="cl-e73a31fe"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-3a796afb"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">Quarterly (manually updated across four milestones):</span><br><span class="cl-9f1c1ce9">- Late Summer: after survey data are finalized for each surveyed region</span><br><span class="cl-9f1c1ce9">- Early Fall: after Bering Sea pollock otoliths are read</span><br><span class="cl-9f1c1ce9">- Winter: when taxonomic or voucher tables are updated</span><br><span class="cl-9f1c1ce9">- Late Spring: after spring age reads are finalized</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-51e24286"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">CRUISE</span><br><span class="cl-9f1c1ce9">HAUL</span><br><span class="cl-9f1c1ce9">LENGTH</span><br><span class="cl-9f1c1ce9">SPECIMEN</span></p></td><td class="cl-870ead4d"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">MATERIALIZED VIEW</span></p></td><td class="cl-eeb66927"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">As needed: refreshes whenever underlying source tables change.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-aa42f114"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">SURVEY_DESIGN</span></p></td><td class="cl-a953281a"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-b8461851"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">Annually (beginning of year): manually updated.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-51e24286"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">AREA</span><br><span class="cl-9f1c1ce9">STRATUM_GROUPS</span><br><span class="cl-9f1c1ce9">METADATA_COLUMN</span><br><span class="cl-9f1c1ce9">METADATA_TABLE</span></p></td><td class="cl-870ead4d"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">TABLE</span></p></td><td class="cl-eeb66927"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">As needed: manually updated.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-aa42f114"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">SPECIMEN_COUNT</span></p></td><td class="cl-a953281a"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">VIEW</span></p></td><td class="cl-b8461851"><p class="cl-30396ba1"><span class="cl-9f1c1ce9">Real-time: computed dynamically when queried.</span></p></td></tr></tbody></table></div>
 </div>
 </div>
+</figure>
+</div>
+</div>
+</section>
+<section id="downstream-end-users-data-level-4" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="downstream-end-users-data-level-4"><span class="header-section-number">2.2.4</span> Downstream End-Users (Data Level 4)</h3>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-data-used" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-data-used-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<pre class="mermaid mermaid-js" data-label="fig-data-used">flowchart
-subgraph AA[Data Level 4]
-A[GAP_PRODUCTS Oracle data product tables] --&gt; C[Data process reports &amp; presentations]
-A --&gt; G3{{esrindex R package}}
-G3 --&gt; G1[ESP: Ecosystem Status Reports]
-G3 --&gt; G2[ESR: Ecosystem and Socioeconomic Profiles]
-G3 --&gt; C
-G3 --&gt; G4[Stock assessment risk assessment tables]
-A --&gt; D[Outreach]
-D --&gt; E[Plan Team Presentations]
-D --&gt; F[Community Highlight Documents]
-D --&gt; H[Survey progress &amp; temperature maps]
-A --&gt; I[Data Platforms]
-I --&gt; J[AKFIN: Alaska Fisheries Information Network]
-I --&gt; K[FOSS: Fisheries One Stop Shop]
-I --&gt; L{{afscgap Python package}}
-A --&gt; M[Model-Based Indices]
-M --&gt; N{{VAST/tinyVAST}}
-M --&gt; O{{sdmTMB}}
-M --&gt; P[EFH: Essential Fish Habitat]
-F
-end
-style AA fill:beige,::
+<pre class="mermaid mermaid-js" data-label="fig-data-used">flowchart TD
+  subgraph AA[Data Level 4: Downstream Products &amp; Applications]
+    A[GAP_PRODUCTS Oracle data product tables]
 
+    %% Reports &amp; Ecosystem products
+    A --&gt; C[Data reports &amp; presentations]
+    A --&gt; G3{{esrindex R package}}
+    G3 --&gt; G1[ESR: Ecosystem Status Reports]
+    G3 --&gt; G2[ESP: Ecosystem and Socioeconomic Profiles]
+    G3 --&gt; C
+    G3 --&gt; G4[Stock assessment risk tables]
+
+    %% Outreach
+    A --&gt; D[Outreach]
+    D --&gt; E[Plan Team presentations]
+    D --&gt; F[Community Highlight documents]
+    D --&gt; H[Survey progress &amp; temperature maps]
+
+    %% Public &amp; partner data platforms
+    A --&gt; I[Data Platforms]
+    I --&gt; J[AKFIN: Alaska Fisheries Information Network]
+    I --&gt; K[FOSS: Fisheries One Stop Shop]
+    I --&gt; L{{afscgap Python package}}
+
+    %% Model-based products
+    A --&gt; M[Model-Based Indices]
+    M --&gt; N{{VAST / tinyVAST}}
+    M --&gt; O{{sdmTMB}}
+    M --&gt; P[EFH: Essential Fish Habitat]
+  end
+
+  style AA fill:#f5f5dc,stroke:#666666
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-data-used-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.3: Major end-users of the GAP data product tables.
+Figure&nbsp;2.3: Major downstream analytical products, portals, and end-users of the <code>GAP_PRODUCTS</code> tables.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<hr>
 </section>
 </section>
-<section id="data-levels" class="level2">
-<h2 class="anchored" data-anchor-id="data-levels">Data levels</h2>
-<p>GAP produces numerous data products that are subjected to different levels of processing, ranging from raw to highly-derived. The suitability of these data products for analysis varies and there is ambiguity about which data products can be used for which purpose. This ambiguity can create challenges in communicating about data products and potentially lead to misunderstanding and misuse of data. One approach to communicating about the level of processing applied to data products and their suitability for analysis is to describe data products using a Data Processing Level system. Data Processing Level systems are widely used in earth system sciences to characterize the extent of processing that has been applied to data products. For example, the NOAA National Centers for Environmental Information (NCEI) Satellite Program uses a Data Processing Level system to describe data on a scale of 0-4, where Level 0 is raw data and Level 4 is model output or results from analysis. Example of how <a href="https://ladsweb.modaps.eosdis.nasa.gov/search/">NASA remote sensing data products</a> are shared through a public data portal with levels of data processing and documentation.</p>
-<p>For more information, see <a href="https://docs.google.com/presentation/d/1rWSZpeghWJqzWMIa5oBc4BCoy-zy1Yue86RoTw58u6M/edit?usp=sharing">Sean Rohan’s October 2022 SCRUGS presentation</a> on the topic.</p>
-<ul>
-<li><strong>Level 0</strong>: Raw and unprocessed data. Ex: Data on the G drive, some tables in RACE_DATA</li>
-<li><strong>Level 1</strong>: Data products with QA/QC applied that may or may not be expanded to analysis units, but either not georeferenced or does not include full metadata. Ex: Some tables in RACE_DATA and RACEBASE</li>
-<li><strong>Level 2</strong>: Analysis-ready data products that are derived for a standardized extent and account for zeros and missing/bad data. Ex: CPUE tables, some data products in public-facing archives and repositories</li>
-<li><strong>Level 3</strong>: Data products that are synthesized across a standardized extent, often inputs in a higher-level analytical product. Ex: Abundance indices, some data products in public-facing archives and repositories</li>
-<li><strong>Level 4</strong>: Analytically generated data products that are derived from lower-level data, often to inform management. Ex: Biological reference points from stock assessments, Essential Fish Habitat layers, indicators in Ecosystem Status Reports and Ecosystem and Socioeconomic Profiles</li>
-</ul>
+<section id="data-levels" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="data-levels"><span class="header-section-number">2.3</span> Data Levels</h2>
+<p>GAP produces datasets at multiple stages of processing, from raw vessel files to modeled management indicators. Using a standardized <strong>Data Processing Level</strong> framework—modeled on earth-science systems such as the NOAA NCEI Satellite Program and <a href="https://ladsweb.modaps.eosdis.nasa.gov/search/">NASA remote sensing data portals</a>—clarifies which products are appropriate for a given analysis and prevents misinterpretation.</p>
+<p>For additional background, see <a href="https://docs.google.com/presentation/d/1rWSZpeghWJqzWMIa5oBc4BCoy-zy1Yue86RoTw58u6M/edit?usp=sharing">Sean Rohan’s October 2022 SCRUGS presentation</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data Level</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Level 0</strong></td>
+<td style="text-align: left;">Raw, unprocessed field data.</td>
+<td style="text-align: left;">Files on the G drive; raw tables in <code>RACE_DATA</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Level 1</strong></td>
+<td style="text-align: left;">QA/QC’d data that may be expanded to sampling units but are not yet standardized or accompanied by complete public metadata.</td>
+<td style="text-align: left;">Validated tables in <code>RACE_DATA</code> and <code>RACEBASE</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Level 2</strong></td>
+<td style="text-align: left;">Analysis-ready, haul-level products derived for a standardized extent that account for zero-catch hauls and missing/bad hauls.</td>
+<td style="text-align: left;"><code>GAP_PRODUCTS.CPUE</code> and public FOSS catch/haul tables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Level 3</strong></td>
+<td style="text-align: left;">Synthesized design-based indices aggregated across standardized survey strata and areas, ready as inputs to higher-level models.</td>
+<td style="text-align: left;"><code>GAP_PRODUCTS.BIOMASS</code>, <code>SIZECOMP</code>, and <code>AGECOMP</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Level 4</strong></td>
+<td style="text-align: left;">Analytically modeled outputs derived from lower-level products to directly inform fishery management.</td>
+<td style="text-align: left;">Stock assessment biological reference points, Essential Fish Habitat (EFH) layers, ESR/ESP indicators.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

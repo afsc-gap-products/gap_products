@@ -13,7 +13,7 @@ str00 <- print_table_metadata(
   locations = 
     c("HAUL", "CPUE", "BIOMASS", "SIZECOMP", "AGECOMP", "AREA", "SURVEY_DESIGN", 
       "STRATUM_GROUPS", "CRUISE", "LENGTH", "METADATA_COLUMN", "SPECIMEN", 
-      "ENVIRONMENTAL", "VARIABLE_CODES", "INSTRUMENT_CODES", "DIRECTION_CODES") 
+      "ENVIRONMENTAL") 
 )
 ```
 

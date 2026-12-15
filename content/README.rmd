@@ -1,191 +1,140 @@
 ---
-output: 
-  md_document: 
+output:
+  md_document:
     variant: gfm
+    toc: true
+    toc_depth: 2
 csl: "https://raw.githubusercontent.com/citation-style-language/styles/master/apa-no-ampersand.csl"
-bibliography: "../content/references.bib"
+bibliography: "../content/references.bib" # Change back to "../content/references.bib" if README.Rmd is in a subfolder
 link-citations: true
 ---
 
-```{r setup, include=FALSE}
+<!-- README.md is generated from README.Rmd. Please edit README.Rmd and re-knit. -->
+
+```{r}
+#| label: setup
+#| include: false
+
 knitr::opts_chunk$set(echo = TRUE)
-```
 
-# [Basic Design-Based GAP Data Products](https://github.com/afsc-gap-products/gap_products) <img src="https://avatars.githubusercontent.com/u/91760178?s=96&amp;v=4" alt="Logo." align="right" width="139" height="139"/>
-
-The scripts therein reproducibly produce our typical data products.  
-
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
-```{r echo=FALSE, results="hide", message=FALSE, include=FALSE, echo = FALSE}
 link_repo <- "https://github.com/afsc-gap-products/gap_products"
+current_year <- format(Sys.Date(), "%Y")
 ```
 
-> This code is always in development. Find code used for various reports in the code [releases](`r paste0(link_repo, "/releases")`).
+# [Basic Design-Based GAP Data Products](https://github.com/afsc-gap-products/gap_products) <img src="https://avatars.githubusercontent.com/u/91760178?s=96&v=4" alt="AFSC GAP Products Logo" align="right" width="139" height="139"/>
 
-*This code is primarily maintained by:*
+This repository contains the reproducible code used to generate standard design-based bottom trawl survey data products for the NOAA Alaska Fisheries Science Center (AFSC) Groundfish Assessment Program (GAP).
 
-**Emily Markowitz** (Emily.Markowitz AT noaa.gov; [\@EmilyMarkowitz-NOAA](https://github.com/EmilyMarkowitz-NOAA)) 
+> **Living Codebase:** This code is under active development. For finalized code used in specific stock assessments and reports, see the tagged [GitHub Releases](`r paste0(link_repo, "/releases")`).
 
-**Zack Oyafuso** (Zack.Oyafuso AT noaa.gov; [\@zoyafuso-NOAA](https://github.com/zoyafuso-NOAA))  
+*Primarily maintained by:*
 
-Alaska Fisheries Science Center,
+* **Emily Markowitz** (Emily.Markowitz AT noaa.gov; [\@EmilyMarkowitz-NOAA](https://github.com/EmilyMarkowitz-NOAA))
+* **Zack Oyafuso** (Zack.Oyafuso AT noaa.gov; [\@zoyafuso-NOAA](https://github.com/zoyafuso-NOAA))
 
-National Marine Fisheries Service,
+Alaska Fisheries Science Center, National Marine Fisheries Service, NOAA — Seattle, WA 98195
 
-National Oceanic and Atmospheric Administration,
-
-Seattle, WA 98195
-
-## Table of contents
-
-```{r toc, echo = FALSE, eval = TRUE, warning=FALSE}
-toc <- strsplit(x = readtext::readtext(file = "./README.Rmd", verbosity = 0)[[2]], split = "\n")
-toc <- toc[[1]][substr(x = toc[[1]], start = 1, stop = 1) == "#"]
-toc <- toc[-c(1:3)]
-toc_list <- toc
-toc_list <- gsub(pattern = "### ", replacement = ">      - [*", x = toc_list, fixed = TRUE)
-toc_list <- gsub(pattern = "## ", replacement = ">    - [*", x = toc_list, fixed = TRUE)
-toc_list <- gsub(pattern = "# ", replacement = ">  - [*", x = toc_list, fixed = TRUE)
-toc_link <- tolower(gsub(pattern = " ", replacement = "-", 
-                          x = gsub(pattern = "#", replacement = "", 
-                                   x = gsub(pattern = "# ", replacement = "", 
-                                            x = toc, fixed = TRUE), fixed = TRUE)))
-toc <- paste0(toc_list, "*](#", toc_link, ")", collapse = "\n")
-```
-
-`r toc`
+---
 
 ## User Resources
 
-- [GitHub
-  repository](https://github.com/afsc-gap-products/gap_products)
+* [GitHub Repository](https://github.com/afsc-gap-products/gap_products)
+* [Access Tips and Documentation for All Production Data](https://afsc-gap-products.github.io/gap_products/)
+* [Fisheries One Stop Shop (FOSS)](https://www.fisheries.noaa.gov/foss)
+* [Groundfish Assessment Program Bottom Trawl Surveys](https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys)
+* [AFSC's Resource Assessment and Conservation Engineering Division](https://www.fisheries.noaa.gov/about/resource-assessment-and-conservation-engineering-division)
+* [Survey Code Books](https://www.fisheries.noaa.gov/resource/document/groundfish-survey-species-code-manual-and-data-codes-manual)
+* [Publications and Data Reports](https://repository.library.noaa.gov/)
+* [Research Surveys Conducted at AFSC](https://www.fisheries.noaa.gov/alaska/ecosystems/alaska-fish-research-surveys)
 
-- [Access Tips and Documentation for All Production
-  Data](https://afsc-gap-products.github.io/gap_products/)
+## Cite These Data
 
-- [Fisheries One Stop Shop (FOSS)](https://www.fisheries.noaa.gov/foss)
+Use the [BibTeX citations](https://github.com/afsc-gap-products/gap_products/blob/main/CITATION.bib) (also maintained in [`content/references.bib`](https://github.com/afsc-gap-products/gap_products/blob/main/content/references.bib)) when citing data created and maintained in this repository. Append `note = {Accessed: mm/dd/yyyy}` to record your access date:
 
-- [Groundfish Assessment Program Bottom Trawl
-  Surveys](https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys)
+* **Design-Based Production Data:** NOAA Fisheries Alaska Fisheries Science Center, Groundfish Assessment Program (`r current_year`).
+* **Public Data (FOSS):** NOAA Fisheries Alaska Fisheries Science Center (`r current_year`).
 
-- [AFSC’s Resource Assessment and Conservation Engineering
-  Division](https://www.fisheries.noaa.gov/about/resource-assessment-and-conservation-engineering-division)
+### Access Constraints & Contacts
 
-- [Survey code
-  books](https://www.fisheries.noaa.gov/resource/document/groundfish-survey-species-code-manual-and-data-codes-manual)
+There are no legal restrictions on access to these data; they reside in the public domain and can be freely distributed.
 
-- [Publications and Data Reports](https://repository.library.noaa.gov/)
+* **User Constraints:** Users must read and understand the metadata prior to use. Data should not be used beyond the limits of the source scale. Acknowledging the AFSC Groundfish Assessment Program as the data source in publications and derived products is requested.
+* **General Questions & Data Requests:** Email <nmfs.afsc.gap.metadata@noaa.gov> or open an [issue on our GitHub Organization](https://github.com/afsc-gap-products/data-requests). Stock assessment datasets are also distributed via the Alaska Fisheries Information Network (AKFIN).
+* **Regional & Program Leads:**
+  * *Eastern Bering Sea surveys:* Duane Stevenson (<Duane.Stevenson@noaa.gov>)
+  * *Gulf of Alaska & Aleutian Islands surveys:* Ned Laman (<Ned.Laman@noaa.gov>)
+  * *Crab data (all regions):* Mike Litzow (<Mike.Litzow@noaa.gov>), Shellfish Assessment Program Lead
+  * *FOSS platform feedback:* Use the Comments page on the [FOSS](https://www.fisheries.noaa.gov/foss) website.
 
-- [Research Surveys conducted at
-  AFSC](https://www.fisheries.noaa.gov/alaska/ecosystems/alaska-fish-research-surveys)
+## Relevant Publications
 
-# Cite this data
+```{r}
+#| label: source-current-tm
+#| include: false
 
-Use the below [bibtext
-citations](https://github.com/afsc-gap-products/gap_products/blob/main/CITATION.bib),
-as cited in our group’s [citation
-repository](https://github.com/afsc-gap-products/gap_products/blob/main/content/references.bib)
-for citing the data created and maintained in this repo. Add “note =
-{Accessed: mm/dd/yyyy}” to append the day this data was accessed.
-Included here are AFSC RACE Groundfish and Shellfish Assessment
-Program’s:
-
-- Design-Based Production Data (NOAA Fisheries Alaska Fisheries Science
-  Center, Goundfish Assessment Program, 2024).  
-- Public Data hosted on the Fisheries One Stop Shop (FOSS) Data Platform
-  (NOAA Fisheries Alaska Fisheries Science Center, 2024).
-
-## Access Constraints
-
-There are no legal restrictions on access to the data. They reside in
-public domain and can be freely distributed.
-
-**User Constraints:** Users must read and fully comprehend the metadata
-prior to use. Data should not be used beyond the limits of the source
-scale. Acknowledgement of AFSC Groundfish Assessment Program, as the
-source from which these data were obtained, in any publications and/or
-other representations of these data, is suggested.
-
-**General questions and more specific data requests** can be sent to
-<nmfs.afsc.gap.metadata@noaa.gov> or submitted as an [issue on our GitHub
-Organization](https://github.com/afsc-gap-products/data-requests). The
-version of this data used for stock assessments can be found through the
-Alaska Fisheries Information Network (AKFIN). For questions about the
-eastern Bering Sea surveys, contact Duane Stevenson
-(<Duane.Stevenson@noaa.gov>). For questions about the Gulf of Alaska or
-Aleutian Islands surveys, contact Ned Laman (<Ned.Laman@noaa.gov>). For
-questions specifically about crab data in any region, contact Mike
-Litzow (<Mike.Litzow@noaa.gov>), the Shellfish Assessment Program lead.
-
-For questions, comments, and concerns specifically about the [Fisheries
-One Stop Shop (FOSS)](https://www.fisheries.noaa.gov/foss) platform,
-please contact us using the Comments page on the
-[FOSS](https://www.fisheries.noaa.gov/foss) webpage.
-
-# Relevant publications
-
-```{r source-current-tm}
-source(here::here("content/references_current_tm.R")) # srvy_cite 
+source(here::here("content", "references_current_tm.R")) # Loads `srvy_cite`
 ```
 
-**Learn more about these surveys** [`r paste0("@", srvy_cite$CITE, collapse = "; ")`]. 
+**Learn more about these surveys:** [`r paste0("@", srvy_cite$CITE, collapse = "; ")`].
 
 <div id="refs"></div>
 
-
 ## Building the Documentation Webpages
 
-This project uses Quarto to generate the documentation site. You can build the docs locally using the command line or your IDE terminal.
-
-To render the entire site, make sure you are in the project's root directory and run:
+This project uses [Quarto](https://quarto.org/) to generate the documentation site. From the project's root directory, run:
 
 ```bash
 quarto render
 ```
 
-To save time during the rendering process, this project utilizes Quarto's freeze feature. In the [_quarto.yml](https://github.com/afsc-gap-products/gap_products/blob/main/_quarto.yml) file, you will see a line under the execute options that says `freeze: auto`.
+To speed up builds, [`_quarto.yml`](https://github.com/afsc-gap-products/gap_products/blob/main/_quarto.yml) enables Quarto's `freeze: auto` option so only modified pages are re-executed while unchanged pages use cached results.
 
-Keep `freeze: auto` active and it will only run pages that have actively changed. Quarto will use the cached results for any unmodified pages, making the build process much faster.
+If underlying data have changed and you need to force Quarto to re-run **all** pages from scratch, comment out `freeze: auto` in `_quarto.yml`:
 
-Hash the `freeze: auto` line out to re-run EVERYTHING. If underlying data has changed and you need to force Quarto to execute the code for all pages from scratch, simply comment out (hash out) the line in _quarto.yml so it looks like this:
-
-# Suggestions and Comments
-
-If you see that the data, product, or metadata can be improved, you are invited to create a 
-[pull request](`r paste0(link_repo, "/pulls")`), 
-[submit an issue to the GitHub organization](`r "https://github.com/afsc-gap-products/data-requests/issues"`), or 
-[submit an issue to the code's repository](`r paste0(link_repo, "/issues")`).
-
-## Run notes
-
-Will need to install [miktex](https://miktex.org/) and run the following code in the console. 
-
-```{r, eval = FALSE}
- # https://yihui.org/tinytex/r/#debugging
-update.packages(ask = FALSE, checkBuilt = TRUE)
-tinytex::tlmgr_update()
-tinytex::reinstall_tinytex()
-options(tinytex.verbose = TRUE)
+```yaml
+execute:
+  # freeze: auto
 ```
 
-```{r, eval = FALSE}
-install.packages("tinytex")   
-require("tinytex")
-install_tinytex(force = TRUE)
-tlmgr_install('montserrat') 
-xelatex('Report.tex')
+### PDF Rendering Notes (TinyTeX)
+
+If you are rendering PDF outputs and encounter LaTeX errors, install or update [TinyTeX](https://yihui.org/tinytex/r/#debugging) (avoid installing both MiKTeX and TinyTeX on the same machine):
+
+```{r}
+#| label: tinytex-setup
+#| eval: false
+
+# First-time setup
+install.packages("tinytex")
+tinytex::install_tinytex(force = TRUE)
+tinytex::tlmgr_install("montserrat")
+
+# If troubleshooting LaTeX build errors:
+# update.packages(ask = FALSE, checkBuilt = TRUE)
+# tinytex::tlmgr_update()
+# tinytex::reinstall_tinytex()
+# options(tinytex.verbose = TRUE)
 ```
+
+## Suggestions and Comments
+
+If you find discrepancies or ways to improve the data, code, or metadata, please:
+
+* Open a [pull request](`r paste0(link_repo, "/pulls")`),
+* Submit a [data request issue](https://github.com/afsc-gap-products/data-requests/issues), or
+* Submit a [code/documentation issue](`r paste0(link_repo, "/issues")`).
 
 ## R Version Metadata
 
-```{r session-info}
+```{r}
+#| label: session-info
+
 sessionInfo()
 ```
 
 ## NOAA README
 
-This repository is a scientific product and is not official communication of the National Oceanic and Atmospheric Administration, or the United States Department of Commerce. All NOAA GitHub project code is provided on an ‘as is’ basis and the user assumes responsibility for its use. Any claims against the Department of Commerce or Department of Commerce bureaus stemming from the use of this GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.
+This repository is a scientific product and is not official communication of the National Oceanic and Atmospheric Administration, or the United States Department of Commerce. All NOAA GitHub project code is provided on an 'as is' basis and the user assumes responsibility for its use. Any claims against the Department of Commerce or Department of Commerce bureaus stemming from the use of this GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.
 
 ## NOAA License
 
@@ -193,4 +142,5 @@ Software code created by U.S. Government employees is not subject to copyright i
 
 <img src="https://raw.githubusercontent.com/nmfs-general-modeling-tools/nmfspalette/main/man/figures/noaa-fisheries-rgb-2line-horizontal-small.png" alt="NOAA Fisheries" height="75"/>
 
-[U.S. Department of Commerce](https://www.commerce.gov/) \| [National Oceanographic and Atmospheric Administration](https://www.noaa.gov) \| [NOAA Fisheries](https://www.fisheries.noaa.gov/)
+[U.S. Department of Commerce](https://www.commerce.gov/) | [National Oceanic and Atmospheric Administration](https://www.noaa.gov) | [NOAA Fisheries](https://www.fisheries.noaa.gov/)
+

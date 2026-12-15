@@ -145,5 +145,8 @@
   },
   "content/end-refs-tm.qmd": {
     "end-refs-tm.html": "94e49678"
+  },
+  "content/product-oracle-sql-r.qmd": {
+    "product-oracle-sql-r.html": "56a938c1"
   }
 }

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Access via API and Python – GAP Production Data Documentation</title>
+<title>11&nbsp; Access FOSS API via Python – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,15 +75,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -118,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/foss-api-py.html"><span class="chapter-title">Access via API and Python</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/foss-api-py.html"><span class="chapter-title">Access FOSS API via Python</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -220,7 +225,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -235,12 +240,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -302,14 +307,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#afscgap-library-installation" id="toc-afscgap-library-installation" class="nav-link active" data-scroll-target="#afscgap-library-installation">{afscgap} Library Installation</a></li>
-  <li><a href="#basic-query" id="toc-basic-query" class="nav-link" data-scroll-target="#basic-query">Basic query</a></li>
-  <li><a href="#iterating-with-a-for-loop" id="toc-iterating-with-a-for-loop" class="nav-link" data-scroll-target="#iterating-with-a-for-loop">Iterating with a for loop</a></li>
-  <li><a href="#iterating-with-functional-programming" id="toc-iterating-with-functional-programming" class="nav-link" data-scroll-target="#iterating-with-functional-programming">Iterating with functional programming</a></li>
-  <li><a href="#load-into-pandas" id="toc-load-into-pandas" class="nav-link" data-scroll-target="#load-into-pandas">Load into Pandas</a></li>
-  <li><a href="#advanced-filtering" id="toc-advanced-filtering" class="nav-link" data-scroll-target="#advanced-filtering">Advanced filtering</a></li>
-  <li><a href="#zero-catch-inference" id="toc-zero-catch-inference" class="nav-link" data-scroll-target="#zero-catch-inference">Zero-catch inference</a></li>
-  <li><a href="#more-information" id="toc-more-information" class="nav-link" data-scroll-target="#more-information">More information</a></li>
+  <li><a href="#install-the-afscgap-library" id="toc-install-the-afscgap-library" class="nav-link active" data-scroll-target="#install-the-afscgap-library"><span class="header-section-number">11.1</span> Install the <code>afscgap</code> Library</a></li>
+  <li><a href="#ex.-basic-query" id="toc-ex.-basic-query" class="nav-link" data-scroll-target="#ex.-basic-query"><span class="header-section-number">11.2</span> Ex. Basic Query</a></li>
+  <li><a href="#ex.-iterate-with-a-for-loop" id="toc-ex.-iterate-with-a-for-loop" class="nav-link" data-scroll-target="#ex.-iterate-with-a-for-loop"><span class="header-section-number">11.3</span> Ex. Iterate with a <code>for</code> Loop</a></li>
+  <li><a href="#ex.-iterate-with-functional-programming" id="toc-ex.-iterate-with-functional-programming" class="nav-link" data-scroll-target="#ex.-iterate-with-functional-programming"><span class="header-section-number">11.4</span> Ex. Iterate with Functional Programming</a></li>
+  <li><a href="#ex.-load-results-into-pandas" id="toc-ex.-load-results-into-pandas" class="nav-link" data-scroll-target="#ex.-load-results-into-pandas"><span class="header-section-number">11.5</span> Ex. Load Results into Pandas</a></li>
+  <li><a href="#ex.-advanced-range-filtering" id="toc-ex.-advanced-range-filtering" class="nav-link" data-scroll-target="#ex.-advanced-range-filtering"><span class="header-section-number">11.6</span> Ex. Advanced Range Filtering</a></li>
+  <li><a href="#ex.-zero-catch-inference" id="toc-ex.-zero-catch-inference" class="nav-link" data-scroll-target="#ex.-zero-catch-inference"><span class="header-section-number">11.7</span> Ex. Zero-Catch Inference</a></li>
+  <li><a href="#dictionary-mapping-rounded-cpue-kgha---number-of-hauls" id="toc-dictionary-mapping-rounded-cpue-kgha---number-of-hauls" class="nav-link" data-scroll-target="#dictionary-mapping-rounded-cpue-kgha---number-of-hauls"><span class="header-section-number">12</span> Dictionary mapping rounded CPUE (kg/ha) -&gt; number of hauls</a></li>
+  <li><a href="#build-the-same-query-as-before-but-disable-presence-only-mode" id="toc-build-the-same-query-as-before-but-disable-presence-only-mode" class="nav-link" data-scroll-target="#build-the-same-query-as-before-but-disable-presence-only-mode"><span class="header-section-number">13</span> Build the same query as before, but disable presence-only mode</a></li>
+  <li><a href="#count-rounded-cpue-across-both-positive-catch-and-zero-catch-hauls" id="toc-count-rounded-cpue-across-both-positive-catch-and-zero-catch-hauls" class="nav-link" data-scroll-target="#count-rounded-cpue-across-both-positive-catch-and-zero-catch-hauls"><span class="header-section-number">14</span> Count rounded CPUE across both positive-catch and zero-catch hauls</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/afsc-gap-products/gap_products/edit/main/content/foss-api-py.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/foss-api-py.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -334,9 +341,10 @@ function googleTranslateElementInit() {
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/foss-api-py.html"><span class="chapter-title">Access via API and Python</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/foss-api-py.html"><span class="chapter-title">Access FOSS API via Python</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Access via API and Python</span></h1>
+<h1 class="title"><span class="chapter-title">Access FOSS API via Python</span></h1>
+<p class="subtitle lead">Querying public AFSC bottom trawl survey data using the third-party <code>afscgap</code> Python package</p>
 </div>
 
 
@@ -353,190 +361,206 @@ function googleTranslateElementInit() {
 </header>
 
 
-<section id="afscgap-library-installation" class="level3">
-<h3 class="anchored" data-anchor-id="afscgap-library-installation">{afscgap} Library Installation</h3>
 <blockquote class="blockquote">
-<p>author: Sam Pottinger (sam.pottinger@berkeley.edu; GitHub::sampottinger) date: May 13, 2023</p>
+<p><strong>Author:</strong> Sam Pottinger (<code>sam.pottinger@berkeley.edu</code>; GitHub: <code>@sampottinger</code>)<br>
+<strong>Original Date:</strong> May 13, 2023</p>
 </blockquote>
-<p>The third-party <code>afscgap</code> Python package interfaces with FOSS to access AFSC GAP data. It can be installed via pip:</p>
+<p>The third-party <strong><code>afscgap</code></strong> Python package provides a Pythonic interface to the public Fisheries One Stop Shop (FOSS) API for AFSC Groundfish Assessment Program (GAP) bottom trawl survey data. It handles pagination, <a href="https://www.oracle.com/database/technologies/appdev/rest.html">Oracle REST Data Services (ORDS)</a> query formatting, unit conversions, and zero-catch inference automatically.</p>
+<hr>
+<section id="install-the-afscgap-library" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="install-the-afscgap-library"><span class="header-section-number">11.1</span> Install the <code>afscgap</code> Library</h2>
+<p>Install the latest stable release from PyPI (recommended), or install the development version directly from GitHub:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#The reticulate package provides a comprehensive set of tools for interoperability between Python and R. </span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 1 (recommended): Install the latest stable release from PyPI</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install afscgap</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 2: Install the latest development version from GitHub</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install git+<span class="pp">[</span><span class="ss">https://github.com/SchmidtDSE/afscgap.git@main</span><span class="pp">]</span><span class="er">(</span><span class="ex">https://github.com/SchmidtDSE/afscgap.git@main</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Running Python from RStudio / Quarto?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If you are executing Python chunks inside an R Markdown or Quarto document via R, load the <code>reticulate</code> package first so R can interface with your Python environment:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pip install afscgap</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pip install git<span class="sc">+</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>SchmidtDSE<span class="sc">/</span>afscgap.git<span class="sc">@</span>main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Enables Python-R interoperability inside Quarto/R Markdown</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>For more information on installation and deployment, see the <a href="https://pyafscgap.org">library documentation</a>.</p>
+</div>
+</div>
+</div>
+<p>For detailed installation and deployment instructions, see the <a href="https://pyafscgap.org"><code>afscgap</code> library documentation</a>.</p>
+<hr>
 </section>
-<section id="basic-query" class="level3">
-<h3 class="anchored" data-anchor-id="basic-query">Basic query</h3>
-<p>This first example queries for Pacific glass shrimp (<em>Pasiphaea pacifica</em>) in the Gulf of Alaska in 2021. The library will automatically generate HTTP queries, converting from Python types to <a href="https://www.oracle.com/database/technologies/appdev/rest.html">ORDS</a> query syntax.</p>
+<section id="ex.-basic-query" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="ex.-basic-query"><span class="header-section-number">11.2</span> Ex. Basic Query</h2>
+<p>This example queries <strong>Pacific glass shrimp</strong> (<em>Pasiphaea pacifica</em>) in the <strong>2021 Gulf of Alaska (GOA)</strong> survey. <code>afscgap</code> automatically translates Python filter methods into ORDS HTTP query syntax.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> afscgap</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">eq=</span><span class="dv">2021</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize a new query builder</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> afscgap.Query()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply equality filters on year, survey region, and scientific name</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>query.filter_year(eq<span class="op">=</span><span class="dv">2021</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>query.filter_srvy(eq<span class="op">=</span><span class="st">"GOA"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>query.filter_scientific_name(eq<span class="op">=</span><span class="st">"Pasiphaea pacifica"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Execute the query; `results` is a lazy iterator that handles API pagination automatically</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> query.execute()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The <code>results</code> variable in this example is an iterator that will automatically perform pagination behind the scenes.</p>
+<hr>
 </section>
-<section id="iterating-with-a-for-loop" class="level3">
-<h3 class="anchored" data-anchor-id="iterating-with-a-for-loop">Iterating with a for loop</h3>
-<p>The easiest way to interact with results is a simple for loop. This next example determines the frequency of different catch per unit effort where Pacific glass shrimp were reported:</p>
+<section id="ex.-iterate-with-a-for-loop" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="ex.-iterate-with-a-for-loop"><span class="header-section-number">11.3</span> Ex. Iterate with a <code>for</code> Loop</h2>
+<p>The most straightforward way to process query results is a standard <code>for</code> loop. This example counts how often each rounded catch-per-unit-effort (CPUE) value occurred in hauls where Pacific glass shrimp were reported.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> afscgap</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping from CPUE to count</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>count_by_cpue <span class="ot">=</span> {}</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionary mapping rounded CPUE (kg/ha) -&gt; number of hauls</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>count_by_cpue <span class="op">=</span> {}</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Build query</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">eq=</span><span class="dv">2021</span>)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Build and execute the presence-only query</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> afscgap.Query()</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>query.filter_year(eq<span class="op">=</span><span class="dv">2021</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>query.filter_srvy(eq<span class="op">=</span><span class="st">"GOA"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>query.filter_scientific_name(eq<span class="op">=</span><span class="st">"Pasiphaea pacifica"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> query.execute()</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Iterate through results and count</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="cf">in</span> results<span class="sc">:</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  cpue <span class="ot">=</span> <span class="fu">record.get_cpue_weight</span>(<span class="at">units=</span><span class="st">'kg/ha'</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  cpue_rounded <span class="ot">=</span> <span class="fu">round</span>(cpue)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  count <span class="ot">=</span> <span class="fu">count_by_cpue.get</span>(cpue_rounded, <span class="dv">0</span>) <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  count_by_cpue[cpue_rounded] <span class="ot">=</span> count</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the result</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(count_by_cpue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through each returned catch record</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="kw">in</span> results:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Request weight CPUE in kilograms per hectare (also supports 'kg/km2')</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    cpue <span class="op">=</span> record.get_cpue_weight(units<span class="op">=</span><span class="st">"kg/ha"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    cpue_rounded <span class="op">=</span> <span class="bu">round</span>(cpue)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Increment the haul count for this rounded CPUE bin</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    count_by_cpue[cpue_rounded] <span class="op">=</span> count_by_cpue.get(cpue_rounded, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the frequency distribution</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count_by_cpue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Note that, in this example, only records with Pacific glass shrimp are included (“presence-only” data). See zero catch inference below. In other words, it reports on CPUE only for hauls in which Pacific glass shrimp were recorded, excluding some hauls like those in which Pacific glass shrimp were not found at all.</p>
-</section>
-<section id="iterating-with-functional-programming" class="level3">
-<h3 class="anchored" data-anchor-id="iterating-with-functional-programming">Iterating with functional programming</h3>
-<p>A for loop is not the only option for iterating through results. List comprehensions and other functional programming methods can be used as well.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>import statistics</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Build query</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">eq=</span><span class="dv">2021</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Get temperatures in Celsius</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>temperatures <span class="ot">=</span> [<span class="fu">record.get_bottom_temperature</span>(<span class="at">units=</span><span class="st">'c'</span>) <span class="cf">for</span> record <span class="cf">in</span> results]</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Take the median</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">statistics.median</span>(temperatures))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>This example reports the median temperature in Celcius for when Pacific glass shrimp was reported.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Presence-Only by Default
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By default, <code>afscgap.Query()</code> returns <strong>presence-only</strong> records—hauls where Pacific glass shrimp were actually caught. Hauls with zero catch are excluded unless you enable <a href="#ex.-zero-catch-inference">Zero-Catch Inference</a> below.</p>
+</div>
+</div>
+<hr>
 </section>
-<section id="load-into-pandas" class="level3">
-<h3 class="anchored" data-anchor-id="load-into-pandas">Load into Pandas</h3>
-<p>The results from the <code>afscgap</code> package are serializable and can be loaded into other tools like <a href="https://pandas.pydata.org/">Pandas</a>. This example loads Pacific glass shrimp from 2021 Gulf of Alaska into a data frame.</p>
+<section id="ex.-iterate-with-functional-programming" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="ex.-iterate-with-functional-programming"><span class="header-section-number">11.4</span> Ex. Iterate with Functional Programming</h2>
+<p>You can also use list comprehensions or Python’s built-in functional tools (<code>map</code>, <code>filter</code>). This example calculates the median bottom temperature (in Celsius) across hauls where Pacific glass shrimp were caught.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>import pandas</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">eq=</span><span class="dv">2021</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> afscgap</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build and execute the query</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> afscgap.Query()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>query.filter_year(eq<span class="op">=</span><span class="dv">2021</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>query.filter_srvy(eq<span class="op">=</span><span class="st">"GOA"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>query.filter_scientific_name(eq<span class="op">=</span><span class="st">"Pasiphaea pacifica"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> query.execute()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract bottom temperature in Celsius, skipping any hauls with missing (None) values</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>temperatures <span class="op">=</span> [</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    temp</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> record <span class="kw">in</span> results</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (temp <span class="op">:=</span> record.get_bottom_temperature(units<span class="op">=</span><span class="st">"c"</span>)) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute and print the median bottom temperature</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Median bottom temperature: </span><span class="sc">{</span>statistics<span class="sc">.</span>median(temperatures)<span class="sc">:.2f}</span><span class="ss"> °C"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+<section id="ex.-load-results-into-pandas" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="ex.-load-results-into-pandas"><span class="header-section-number">11.5</span> Ex. Load Results into Pandas</h2>
+<p>Query results are serializable via <code>.to_dicts()</code>, making it easy to load them directly into a <a href="https://pandas.pydata.org/">Pandas</a> DataFrame for analysis or plotting.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> afscgap</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build and execute the query</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> afscgap.Query()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>query.filter_year(eq<span class="op">=</span><span class="dv">2021</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>query.filter_srvy(eq<span class="op">=</span><span class="st">"GOA"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>query.filter_scientific_name(eq<span class="op">=</span><span class="st">"Pasiphaea pacifica"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> query.execute()</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">pandas.DataFrame</span>(<span class="fu">results.to_dicts</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert the record iterator into a Pandas DataFrame via to_dicts()</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(results.to_dicts())</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Preview the first 5 rows</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Specifically, <code>to_dicts</code> provides an iterator over a dictionary form of the data that can be read into tools like Pandas.</p>
+<hr>
 </section>
-<section id="advanced-filtering" class="level3">
-<h3 class="anchored" data-anchor-id="advanced-filtering">Advanced filtering</h3>
-<p>Queries so far have focused on filters requiring equality but range queries can be built as well.</p>
+<section id="ex.-advanced-range-filtering" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="ex.-advanced-range-filtering"><span class="header-section-number">11.6</span> Ex. Advanced Range Filtering</h2>
+<p>In addition to exact equality (<code>eq=</code>), <code>afscgap</code> supports range filters using <code>min_val</code> and <code>max_val</code>. This example sums the total weight (kg) of Pacific glass shrimp caught in the Gulf of Alaska between <strong>2015 and 2019</strong>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> afscgap</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Build query</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">min_val=</span><span class="dv">2015</span>, <span class="at">max_val=</span><span class="dv">2019</span>)   <span class="co"># Note min/max_val</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Build a multi-year range query using min_val and max_val (inclusive)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> afscgap.Query()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>query.filter_year(min_val<span class="op">=</span><span class="dv">2015</span>, max_val<span class="op">=</span><span class="dv">2019</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>query.filter_srvy(eq<span class="op">=</span><span class="st">"GOA"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>query.filter_scientific_name(eq<span class="op">=</span><span class="st">"Pasiphaea pacifica"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> query.execute()</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum weight</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">=</span> <span class="fu">map</span>(lambda x<span class="sc">:</span> <span class="fu">x.get_weight</span>(<span class="at">units=</span><span class="st">'kg'</span>), results)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>total_weight <span class="ot">=</span> <span class="fu">sum</span>(weights)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract catch weight (kg) from each record and sum across all hauls</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> <span class="bu">map</span>(<span class="kw">lambda</span> x: x.get_weight(units<span class="op">=</span><span class="st">"kg"</span>), results)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>total_weight <span class="op">=</span> <span class="bu">sum</span>(weights)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total weight (2015–2019): </span><span class="sc">{</span>total_weight<span class="sc">:.2f}</span><span class="ss"> kg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This example queries for Pacific glass shrimp data between 2015 and 2019, summing the total weight caught. Note that most users will likely take advantage of built-in Python to <a href="https://www.oracle.com/database/technologies/appdev/rest.html">ORDS</a> query generation which dictates how the library communicates with the API service. However, users can provide raw ORDS queries as well using <a href="https://pyafscgap.org/devdocs/afscgap.html#manual-filtering">manual filtering</a>.</p>
-</section>
-<section id="zero-catch-inference" class="level3">
-<h3 class="anchored" data-anchor-id="zero-catch-inference">Zero-catch inference</h3>
-<p>Until this point, these examples use presence-only data. However, the <code>afscgap</code> package can infer negative or “zero catch” records as well.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>import afscgap</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping from CPUE to count</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>count_by_cpue <span class="ot">=</span> {}</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Build query</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>query <span class="ot">=</span> <span class="fu">afscgap.Query</span>()</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_year</span>(<span class="at">eq=</span><span class="dv">2021</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_srvy</span>(<span class="at">eq=</span><span class="st">'GOA'</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">query.filter_scientific_name</span>(<span class="at">eq=</span><span class="st">'Pasiphaea pacifica'</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">query.set_presence_only</span>(False)  <span class="co"># Added to earlier example</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>results <span class="ot">=</span> <span class="fu">query.execute</span>()</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Iterate through results and count</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="cf">in</span> results<span class="sc">:</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  cpue <span class="ot">=</span> <span class="fu">record.get_cpue_weight</span>(<span class="at">units=</span><span class="st">'kg/ha'</span>)</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  cpue_rounded <span class="ot">=</span> <span class="fu">round</span>(cpue)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  count <span class="ot">=</span> <span class="fu">count_by_cpue.get</span>(cpue_rounded, <span class="dv">0</span>) <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  count_by_cpue[cpue_rounded] <span class="ot">=</span> count</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the result</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(count_by_cpue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>This example revisits the earlier snippet for CPUE counts but <code>set_presence_only(False)</code> directs the library to look at additional data on hauls, determining which hauls did not have Pacific glass shrimp. This lets the library return records for hauls in which Pacific glass shrimp were not found. This can be seen in differences in counts reported:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 41%">
-<col style="width: 42%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Rounded CPUE</th>
-<th>Count with set_presence_only(True)</th>
-<th>Count with set_presence_only(False)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0 kg/ha</td>
-<td>44</td>
-<td>521</td>
-</tr>
-<tr class="even">
-<td>1 kg/ha</td>
-<td>7</td>
-<td>7</td>
-</tr>
-<tr class="odd">
-<td>2 kg/ha</td>
-<td>1</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>Put simply, while the earlier example showed CPUE counts for hauls in which Pacific glass shrimp were seen, this revised example reports for all hauls in the Gulf of Alaska in 2021.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Need Custom ORDS Filters?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Most workflows are covered by <code>afscgap</code>’s built-in filter methods, but you can also pass raw ORDS query dictionaries using <a href="https://pyafscgap.org/devdocs/afscgap.html#manual-filtering">manual filtering</a>.</p>
+</div>
+</div>
+<hr>
 </section>
-<section id="more-information" class="level3">
-<h3 class="anchored" data-anchor-id="more-information">More information</h3>
-<p>Please see the <a href="https://pyafscgap.org/devdocs/afscgap.html">API documentation</a> for the Python library for additional details.</p>
+<section id="ex.-zero-catch-inference" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="ex.-zero-catch-inference"><span class="header-section-number">11.7</span> Ex. Zero-Catch Inference</h2>
+<p>To include hauls where a species was <strong>not</strong> caught (essential for unbiased mean CPUE, biomass estimates, and distribution maps), call <code>query.set_presence_only(False)</code>. The library will cross-reference the FOSS haul table and generate zero-catch records automatically.</p>
+<p>#| label: query6</p>
+<p>import afscgap</p>
+</section>
+<section id="dictionary-mapping-rounded-cpue-kgha---number-of-hauls" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Dictionary mapping rounded CPUE (kg/ha) -&gt; number of hauls</h1>
+<p>count_by_cpue = {}</p>
+</section>
+<section id="build-the-same-query-as-before-but-disable-presence-only-mode" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Build the same query as before, but disable presence-only mode</h1>
+<p>query = afscgap.Query() query.filter_year(eq=2021) query.filter_srvy(eq=“GOA”) query.filter_scientific_name(eq=“Pasiphaea pacifica”) query.set_presence_only(False) # Infer 0-catch records for all 2021 GOA hauls results = query.execute()</p>
+</section>
+<section id="count-rounded-cpue-across-both-positive-catch-and-zero-catch-hauls" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Count rounded CPUE across both positive-catch and zero-catch hauls</h1>
+<p>for record in results: cpue = record.get_cpue_weight(units=“kg/ha”)</p>
 
 
 </section>
@@ -944,8 +968,8 @@ function googleTranslateElementInit() {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../content/foss-api-r.html" class="pagination-link" aria-label="Access via API and R">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Access via API and R</span></span>
+      <a href="../content/foss-api-r.html" class="pagination-link" aria-label="Access FOSS API via R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Access FOSS API via R</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
