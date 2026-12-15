@@ -25,7 +25,7 @@ akfin_views <- RODBC::sqlQuery(
   query = "SELECT table_name 
 FROM all_tables
 WHERE owner = 'GAP_PRODUCTS'
-AND TABLE_NAME IN ('CRUISE', 'HAUL', 'CPUE', 'ENVIRONMETNAL', )")
+AND TABLE_NAME IN ('CRUISE', 'HAUL', 'CPUE', 'ENVIRONMENTAL')")
 
 str00 <- print_table_metadata(channel = channel, 
                               locations = akfin_views$TABLE_NAME) 
