@@ -1,0 +1,718 @@
+---
+title: "Access Data via Oracle and R"
+subtitle: "SQL and R examples for querying GAP_PRODUCTS tables directly from the AFSC Oracle database"
+number-sections: true
+number-depth: 3
+---
+
+```{r}
+#| label: setup
+#| include: false
+#| file: functions.R
+
+# Set global knitr chunk defaults for this chapter
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  error   = FALSE,
+  message = FALSE,
+  eval    = TRUE,
+  comment = FALSE
+)
+```
+
+## Access Data via Oracle (AFSC Only) {.unnumbered}
+
+AFSC `Oracle` users can use **Oracle SQL Developer** or **R** to view and pull production data directly from the `GAP_PRODUCTS` Oracle schema.
+
+::: {.callout-note}
+## Prerequisites
+1. Connect to the **NOAA VPN** (if working remotely).
+2. Install the `RODBC` R package and submit an **OFIS (IT)** ticket to configure Oracle ODBC drivers for R.
+3. Never hardcode your Oracle username or password in scripts that may be shared or committed to GitHub.
+:::
+
+### Connect to Oracle from R
+
+Call `gapindex::get_connected()` with no arguments to trigger secure pop-up prompts for your Oracle username and password.
+
+```{r}
+#| label: oracle-connect-2
+#| echo: true
+#| eval: false
+
+# Opens an interactive login prompt and returns an RODBC connection object
+channel <- gapindex::get_connected()
+```
+
+---
+
+## Data SQL Query Examples {.unnumbered}
+
+```{r}
+#| label: load-packages
+#| echo: true
+#| eval: true
+
+# --- Database & AFSC packages ---
+library(gapindex)    # Provides get_connected() for AFSC Oracle authentication
+library(RODBC)       # Executes SQL queries against Oracle via ODBC
+library(akgfmaps)    # Builds Alaska base layers and IDW interpolation maps
+
+# --- Data wrangling, plotting, and table formatting ---
+library(tidyverse)   # Loads dplyr, tidyr, ggplot2, readr, etc.
+library(janitor)     # clean_names() standardizes UPPERCASE Oracle columns to snake_case
+library(scales)      # comma() and label_number() for clean plot axes
+library(ggridges)    # Ridge plots for multi-year size compositions
+library(flextable)   # Formatted preview tables
+library(here)        # Project-relative file paths
+
+# Prevent thousands commas on numeric IDs/years in flextable by default
+flextable::set_flextable_defaults(big.mark = "")
+
+# Helper: surface the exact Oracle error instead of returning a character vector silently
+safe_sql_query <- function(channel, query) {
+  res <- RODBC::sqlQuery(channel = channel, query = query)
+  if (!is.data.frame(res)) {
+    stop("Oracle query failed:\n", paste(res, collapse = "\n"))
+  }
+  res
+}
+```
+
+---
+
+### Ex. Bulk Download All `GAP_PRODUCTS` Tables to CSV
+
+Download a local snapshot of all core `GAP_PRODUCTS` tables into a `data/` folder in your project directory.
+
+```{r}
+#| label: test-0
+#| eval: false
+#| echo: true
+
+# Vector of GAP_PRODUCTS tables to export
+tbl_names <- c(
+  "AGECOMP", "AREA", "BIOMASS", "CPUE", "CRUISE", "HAUL", "LENGTH",
+  "METADATA_COLUMN", "SIZECOMP", "SPECIMEN", "STRATUM_GROUPS", "SURVEY_DESIGN"
+)
+
+# Create a local `data/` directory (works across Windows, macOS, and Linux)
+output_dir <- here::here("data")
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
+
+# Loop through each table, query Oracle, and save as CSV without row numbers
+for (itbl in tbl_names) {
+  df <- safe_sql_query(
+    channel = channel,
+    query   = paste0("SELECT * FROM GAP_PRODUCTS.", itbl)
+  )
+  readr::write_csv(df, file = file.path(output_dir, paste0(tolower(itbl), ".csv")))
+  message("Finished downloading ", itbl)
+}
+```
+
+---
+
+### Ex. CPUE for EBS and NBS Stations with Haul, Cruise, and Species Metadata
+
+```{r}
+#| label: test-7
+#| echo: true
+#| tbl-cap: "Preview of CPUE for EBS and NBS stations joined with haul, cruise, and active taxonomic metadata."
+
+a <- safe_sql_query(
+  channel = channel,
+  query = "
+    -- Select cruise, haul, taxonomic, and CPUE fields
+    SELECT
+      cr.CRUISEJOIN,
+      cr.CRUISE,
+      cr.YEAR,
+      cr.SURVEY_DEFINITION_ID,
+      cr.SURVEY_NAME,
+      cr.VESSEL_ID,
+      cr.VESSEL_NAME,
+      cp.HAULJOIN,
+      cp.SPECIES_CODE,
+      tt.SPECIES_NAME,
+      tt.COMMON_NAME,
+      cp.WEIGHT_KG,
+      cp.COUNT,
+      cp.AREA_SWEPT_KM2,
+      cp.CPUE_KGKM2,
+      cp.CPUE_NOKM2,
+      hh.HAUL,
+      hh.STATION
+    FROM GAP_PRODUCTS.HAUL hh
+    LEFT JOIN GAP_PRODUCTS.CRUISE cr
+      ON hh.CRUISEJOIN = cr.CRUISEJOIN
+    LEFT JOIN GAP_PRODUCTS.CPUE cp
+      ON hh.HAULJOIN = cp.HAULJOIN
+    LEFT JOIN GAP_PRODUCTS.TAXONOMIC_CLASSIFICATION tt
+      ON cp.SPECIES_CODE = tt.SPECIES_CODE
+    WHERE cr.SURVEY_DEFINITION_ID IN (143, 98) -- 143 = NBS, 98 = EBS
+      AND tt.ACTIVE = 1                        -- Keep only active taxonomic records
+    -- Limit output to 6 rows for a fast preview (remove this line for full pulls)
+    FETCH FIRST 6 ROWS ONLY
+  "
+)
+
+# Display columns 2–8 as a compact preview table
+flextable::flextable(head(a[, 2:8])) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
+```
+
+---
+
+### Ex. Western Aleutian Islands Pacific Cod CPUE
+
+Join `SURVEY_DESIGN` and `STRATUM_GROUPS` so each haul is mapped to the correct subarea (`AREA_ID = 299`, Western Aleutian Islands) for its survey design year.
+
+```{r}
+#| label: test-8
+#| echo: true
+#| tbl-cap: "Pacific cod CPUE in the Western Aleutian Islands (AREA_ID = 299)."
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      cruise.SURVEY_DEFINITION_ID,
+      cruise.YEAR,
+      cpue.HAULJOIN,
+      cpue.SPECIES_CODE,
+      haul.STRATUM,
+      haul.LATITUDE_DD_START,
+      haul.LONGITUDE_DD_START,
+      cpue.CPUE_KGKM2,
+      haul.GEAR_TEMPERATURE_C
+    FROM GAP_PRODUCTS.CPUE cpue
+    -- Attach haul coordinates, stratum, and temperature
+    INNER JOIN GAP_PRODUCTS.HAUL haul
+      ON haul.HAULJOIN = cpue.HAULJOIN
+    -- Attach survey ID and year
+    INNER JOIN GAP_PRODUCTS.CRUISE cruise
+      ON cruise.CRUISEJOIN = haul.CRUISEJOIN
+    -- Match each survey year to its corresponding DESIGN_YEAR
+    INNER JOIN GAP_PRODUCTS.SURVEY_DESIGN design
+      ON design.SURVEY_DEFINITION_ID = cruise.SURVEY_DEFINITION_ID
+      AND design.YEAR = cruise.YEAR
+    -- Map strata to subareas using SURVEY_DEFINITION_ID and DESIGN_YEAR
+    INNER JOIN GAP_PRODUCTS.STRATUM_GROUPS sg
+      ON sg.STRATUM = haul.STRATUM
+      AND sg.SURVEY_DEFINITION_ID = cruise.SURVEY_DEFINITION_ID
+      AND sg.DESIGN_YEAR = design.DESIGN_YEAR
+    WHERE cpue.SPECIES_CODE = 21720          -- 21720 = Pacific cod
+      AND cruise.SURVEY_DEFINITION_ID = 52   -- 52 = Aleutian Islands
+      AND sg.AREA_ID = 299                   -- 299 = Western Aleutian Islands
+  "
+)
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
+```
+
+---
+
+### Ex. EBS Pacific Ocean Perch CPUE & `akgfmaps` IDW Map
+
+Pull 2021 Eastern Bering Sea Pacific Ocean perch (`SPECIES_CODE = 30060`) CPUE from `GAP_PRODUCTS.CPUE` and plot an inverse-distance weighted (IDW) map with [`akgfmaps`](https://github.com/afsc-gap-products/akgfmaps).
+
+```{r}
+#| label: test-6
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      (cp.CPUE_KGKM2 / 100) AS CPUE_KGHA, -- Convert kg/km^2 to kg/ha for akgfmaps
+      hh.LATITUDE_DD_START  AS LATITUDE,
+      hh.LONGITUDE_DD_START AS LONGITUDE
+    FROM GAP_PRODUCTS.CPUE cp
+    LEFT JOIN GAP_PRODUCTS.HAUL hh
+      ON cp.HAULJOIN = hh.HAULJOIN
+    LEFT JOIN GAP_PRODUCTS.CRUISE cc
+      ON hh.CRUISEJOIN = cc.CRUISEJOIN
+    WHERE cp.SPECIES_CODE = 30060         -- 30060 = Pacific Ocean perch
+      AND cc.SURVEY_DEFINITION_ID = 98    -- 98 = Eastern Bering Sea Shelf
+      AND cc.YEAR = 2021
+    ORDER BY cp.CPUE_KGKM2 DESC           -- Highest CPUE stations first
+  "
+)
+```
+
+```{r}
+#| label: test-6-tbl
+#| tbl-cap: "Top 2021 EBS Pacific Ocean perch CPUE stations."
+#| echo: true
+
+dat |>
+  head() |>
+  flextable::flextable() |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-6-fig
+#| fig-cap: "2021 EBS Pacific Ocean perch IDW CPUE map generated with `akgfmaps`."
+#| echo: true
+
+# Build a 20x20 km IDW interpolation map in Alaska Albers projection (EPSG:3338)
+figure <- akgfmaps::make_idw_map(
+  x          = dat,                   # Data frame with CPUE_KGHA, LATITUDE, LONGITUDE
+  region     = "bs.south",            # Predefined Eastern Bering Sea Shelf extent
+  set.breaks = "jenks",               # Jenks natural breaks via classInt
+  in.crs     = "+proj=longlat",       # Input coordinates in decimal degrees
+  out.crs    = "EPSG:3338",           # Output projection in Alaska Albers
+  grid.cell  = c(20000, 20000),       # 20 x 20 km grid cells
+  key.title  = "Pacific Ocean perch"  # Legend title
+)
+
+figure$plot
+```
+
+---
+
+### Ex. GOA Pacific Ocean Perch Biomass and Abundance (1990–2023)
+
+Pull biomass (metric tons) and population counts for Gulf of Alaska regulatory areas and the full GOA region using the pre-2025 stratification (`DESIGN_YEAR = 2024`).
+
+```{r}
+#| label: test-1
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      bio.YEAR,
+      bio.SPECIES_CODE,
+      strata.AREA_ID,
+      strata.DESCRIPTION,
+      bio.BIOMASS_MT,
+      bio.POPULATION_COUNT
+    FROM GAP_PRODUCTS.BIOMASS bio
+    INNER JOIN GAP_PRODUCTS.AREA strata
+      ON strata.AREA_ID = bio.AREA_ID
+    WHERE bio.SPECIES_CODE = 30060
+      AND bio.YEAR BETWEEN 1990 AND 2023
+      AND strata.AREA_TYPE IN ('REGULATORY AREA', 'REGION')
+      AND strata.SURVEY_DEFINITION_ID = 47  -- 47 = Gulf of Alaska
+      AND strata.DESIGN_YEAR = 2024         -- Pre-2025 GOA stratification
+    ORDER BY bio.YEAR, strata.AREA_ID
+  "
+)
+```
+
+```{r}
+#| label: test-1-tbl
+#| tbl-cap: "GOA Pacific Ocean perch biomass and abundance (1990–2023)."
+#| echo: true
+
+# Reshape to long format and scale biomass to million metric tons (Mmt) and abundance to billions (B)
+dat0 <- dat |>
+  janitor::clean_names() |>
+  dplyr::select(biomass_mt, population_count, year, area = description) |>
+  tidyr::pivot_longer(
+    cols      = c("biomass_mt", "population_count"),
+    names_to  = "var",
+    values_to = "val"
+  ) |>
+  dplyr::mutate(
+    val  = ifelse(var == "biomass_mt", val / 1e6, val / 1e9),
+    var  = ifelse(var == "biomass_mt", "Biomass (Mmt)", "Population (B)"),
+    area = gsub(pattern = " - ", replacement = "\n", x = area),
+    area = gsub(pattern = ": ",  replacement = "\n", x = area),
+    type = sapply(strsplit(x = area, split = "\n", fixed = TRUE), `[[`, 2)
+  ) |>
+  dplyr::arrange(type) |>
+  dplyr::mutate(
+    area = factor(area, levels = unique(area), ordered = TRUE)
+  )
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::colformat_num(j = "YEAR", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-1-plot
+#| fig-cap: "GOA Pacific Ocean perch biomass (Mmt) and population abundance (billions), 1990–2023."
+#| echo: true
+
+figure <- ggplot2::ggplot(
+  data    = dat0,
+  mapping = aes(x = year, y = val, color = type)
+) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::facet_grid(cols = vars(area), rows = vars(var), scales = "free_y") +
+  ggplot2::scale_x_continuous(name = "Year", n.breaks = 3) +
+  ggplot2::scale_y_continuous(name = "Estimate", labels = scales::comma) +
+  ggplot2::labs(title = "GOA Pacific Ocean perch biomass and abundance (1990–2023)") +
+  ggplot2::guides(color = guide_legend(title = "Region Type")) +
+  ggplot2::scale_color_grey() +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.direction = "horizontal", legend.position = "bottom")
+
+figure
+```
+
+---
+
+### Ex. AI Rock Sole Size Compositions and Ridge Plot
+
+Pull northern rock sole (`10261`), southern rock sole (`10262`), and unidentified rock sole (`10260`) size compositions for the Aleutian Islands (`AREA_ID = 99904`) and visualize with [`ggridges`](https://cran.r-project.org/web/packages/ggridges/vignettes/introduction.html).
+
+```{r}
+#| label: test-2
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      YEAR,
+      LENGTH_MM / 10 AS LENGTH_CM,           -- Convert mm to cm
+      SUM(POPULATION_COUNT) AS POPULATION_COUNT
+    FROM GAP_PRODUCTS.SIZECOMP
+    WHERE AREA_ID = 99904                    -- 99904 = Total Aleutian Islands region
+      AND SPECIES_CODE IN (10260, 10261, 10262) -- Rock sole complex
+      AND LENGTH_MM > 0                      -- Exclude unmeasured (-9) length code
+    GROUP BY YEAR, LENGTH_MM
+    ORDER BY YEAR, LENGTH_MM
+  "
+)
+```
+
+```{r}
+#| label: test-2-tbl
+#| tbl-cap: "Aleutian Islands rock sole size composition preview."
+#| echo: true
+
+dat |>
+  janitor::clean_names() |>
+  head() |>
+  flextable::flextable() |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::colformat_num(j = "year", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-2-plot
+#| fig-cap: "Aleutian Islands rock sole size composition ridge plot across survey years."
+#| echo: true
+
+figure <- ggplot2::ggplot(
+  data    = dat,
+  mapping = aes(x = LENGTH_CM, y = YEAR, height = POPULATION_COUNT, group = YEAR)
+) +
+  ggridges::geom_density_ridges(stat = "identity", scale = 1) +
+  ggplot2::scale_x_continuous(name = "Length (cm)") +
+  ggplot2::ylab("Year") +
+  ggplot2::labs(
+    title    = "Aleutian Islands Rock Sole Size Compositions",
+    subtitle = paste0(min(dat$YEAR), "–", max(dat$YEAR))
+  ) +
+  ggplot2::theme_bw()
+
+figure
+```
+
+---
+
+### Ex. 2023 EBS Walleye Pollock Age Compositions and Age Pyramid
+
+```{r}
+#| label: test-3
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      SEX,
+      AGE,
+      POPULATION_COUNT
+    FROM GAP_PRODUCTS.AGECOMP
+    WHERE AREA_ID = 99900       -- 99900 = EBS Standard + NW Area
+      AND SPECIES_CODE = 21740  -- 21740 = Walleye pollock
+      AND YEAR = 2023
+      AND AGE >= 0              -- Exclude unaged (-9) records
+  "
+)
+```
+
+```{r}
+#| label: test-3-tbl
+#| tbl-cap: "2023 EBS walleye pollock age composition preview."
+#| echo: true
+
+# Keep sexed fish (1 = Male, 2 = Female) and mirror males to negative values for the pyramid plot
+dat0 <- dat |>
+  janitor::clean_names() |>
+  dplyr::filter(sex %in% c(1, 2)) |>
+  dplyr::mutate(
+    sex = ifelse(sex == 1, "M", "F"),
+    population_count = ifelse(sex == "M", -population_count, population_count) / 1e9
+  )
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-3-plot
+#| fig-cap: "2023 EBS (Standard + NW Area) walleye pollock age pyramid by sex."
+#| echo: true
+
+figure <- ggplot2::ggplot(
+  data    = dat0,
+  mapping = aes(x = age, y = population_count, fill = sex)
+) +
+  ggplot2::geom_bar(stat = "identity") +
+  ggplot2::coord_flip() +
+  ggplot2::scale_fill_grey() +
+  ggplot2::scale_x_continuous(name = "Age") +
+  # Use abs() on the y-axis so male counts display as positive billions
+  ggplot2::scale_y_continuous(name = "Population (billions)", labels = abs) +
+  ggplot2::ggtitle("2023 EBS (Standard + NW Area) Walleye Pollock Age Composition") +
+  ggplot2::guides(fill = guide_legend(title = "Sex")) +
+  ggplot2::theme_bw()
+
+figure
+```
+
+---
+
+### Ex. NBS Pacific Cod Biomass and Abundance by Stratum
+
+```{r}
+#| label: test-4
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      bio.YEAR,
+      bio.AREA_ID AS STRATUM,
+      area.AREA_NAME,
+      bio.BIOMASS_MT,
+      bio.POPULATION_COUNT
+    FROM GAP_PRODUCTS.BIOMASS bio
+    -- Join SURVEY_DESIGN to get the correct DESIGN_YEAR for each survey year
+    INNER JOIN GAP_PRODUCTS.SURVEY_DESIGN design
+      ON design.SURVEY_DEFINITION_ID = bio.SURVEY_DEFINITION_ID
+      AND design.YEAR = bio.YEAR
+    -- Join AREA using AREA_ID, SURVEY_DEFINITION_ID, and DESIGN_YEAR
+    INNER JOIN GAP_PRODUCTS.AREA area
+      ON area.AREA_ID = bio.AREA_ID
+      AND area.SURVEY_DEFINITION_ID = bio.SURVEY_DEFINITION_ID
+      AND area.DESIGN_YEAR = design.DESIGN_YEAR
+    WHERE bio.SURVEY_DEFINITION_ID = 143 -- 143 = Northern Bering Sea
+      AND bio.SPECIES_CODE = 21720       -- 21720 = Pacific cod
+      AND area.AREA_TYPE = 'STRATUM'
+    ORDER BY bio.YEAR, bio.AREA_ID
+  "
+)
+```
+
+```{r}
+#| label: test-4-tbl
+#| tbl-cap: "NBS Pacific cod biomass and abundance by stratum."
+#| echo: true
+
+dat0 <- dat |>
+  janitor::clean_names() |>
+  dplyr::select(year, area_name, biomass_mt, population_count) |>
+  tidyr::pivot_longer(
+    cols      = c("biomass_mt", "population_count"),
+    names_to  = "var",
+    values_to = "val"
+  ) |>
+  dplyr::mutate(
+    val  = ifelse(var == "biomass_mt", val / 1e6, val / 1e9),
+    var  = ifelse(var == "biomass_mt", "Biomass (Mmt)", "Population (B)"),
+    area = factor(area_name, levels = unique(area_name), ordered = TRUE)
+  )
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::colformat_num(j = "YEAR", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-4-fig
+#| fig-cap: "NBS Pacific cod biomass (Mmt) and population abundance (billions) stacked by stratum."
+#| echo: true
+
+figure <- ggplot2::ggplot(
+  data    = dat0,
+  mapping = aes(x = year, y = val, fill = area)
+) +
+  ggplot2::geom_bar(position = "stack", stat = "identity") +
+  ggplot2::facet_grid(rows = vars(var), scales = "free_y") +
+  ggplot2::scale_y_continuous(name = "Estimate", labels = scales::comma) +
+  ggplot2::scale_x_continuous(name = "Year", breaks = unique(dat0$year)) +
+  ggplot2::labs(title = "NBS Pacific cod biomass and abundance by stratum") +
+  ggplot2::guides(fill = guide_legend(title = "Stratum")) +
+  ggplot2::scale_fill_grey() +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.direction = "horizontal", legend.position = "bottom")
+
+figure
+```
+
+---
+
+### Ex. GOA Pacific Ocean Perch Biomass Time Series with 95% Confidence Intervals
+
+```{r}
+#| label: test-5
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT
+      YEAR,
+      SURVEY_DEFINITION_ID,
+      BIOMASS_MT / 1000000 AS BIOMASS_MMT,
+      -- Approximate 95% CI (+/- 2 SE) in million metric tons
+      (BIOMASS_MT - 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_DW,
+      (BIOMASS_MT + 2 * SQRT(BIOMASS_VAR)) / 1000000 AS BIOMASS_CI_UP
+    FROM GAP_PRODUCTS.BIOMASS
+    WHERE SPECIES_CODE = 30060
+      AND SURVEY_DEFINITION_ID = 47 -- 47 = Gulf of Alaska
+      AND AREA_ID = 99903           -- 99903 = Total GOA survey region
+    ORDER BY YEAR
+  "
+) |>
+  janitor::clean_names()
+```
+
+```{r}
+#| label: test-5-tbl
+#| tbl-cap: "GOA Pacific Ocean perch biomass time series (million metric tons)."
+#| echo: true
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::colformat_num(j = "year", big.mark = "") |>
+  flextable::align(align = "center", part = "all")
+```
+
+```{r}
+#| label: test-5-fig
+#| fig-cap: "GOA Pacific Ocean perch biomass time series with approximate 95% confidence intervals and time-series mean."
+#| echo: true
+
+# Compute time-series mean and year bounds for the horizontal reference line
+a_mean <- dat |>
+  dplyr::group_by(survey_definition_id) |>
+  dplyr::summarise(
+    biomass_mmt = mean(biomass_mmt, na.rm = TRUE),
+    minyr       = min(year, na.rm = TRUE),
+    maxyr       = max(year, na.rm = TRUE),
+    .groups     = "drop"
+  )
+
+figure <- ggplot2::ggplot(
+  data    = dat,
+  mapping = aes(x = year, y = biomass_mmt)
+) +
+  ggplot2::geom_point(size = 2.5, color = "grey40") +
+  ggplot2::geom_errorbar(
+    mapping = aes(ymin = biomass_ci_dw, ymax = biomass_ci_up),
+    alpha   = 0.5,
+    width   = 0.4
+  ) +
+  ggplot2::geom_segment(
+    data      = a_mean,
+    mapping   = aes(x = minyr, xend = maxyr, y = biomass_mmt, yend = biomass_mmt),
+    linetype  = "dashed",
+    linewidth = 1.2
+  ) +
+  ggplot2::scale_x_continuous(
+    name   = "Year",
+    labels = scales::label_number(accuracy = 1, big.mark = "")
+  ) +
+  ggplot2::scale_y_continuous(name = "Biomass (Mmt)", labels = scales::comma) +
+  ggplot2::ggtitle(
+    label    = paste0("GOA Pacific Ocean Perch Biomass (", a_mean$minyr, "–", a_mean$maxyr, ")"),
+    subtitle = paste0(
+      "Time-series mean = ",
+      formatC(x = a_mean$biomass_mmt, digits = 2, big.mark = ",", format = "f"),
+      " Mmt"
+    )
+  ) +
+  ggplot2::theme_bw()
+
+figure
+```
+
+---
+
+### Ex. 2022 Aleutian Islands Specimen Summary (`SPECIMEN_COUNT` View)
+
+The `GAP_PRODUCTS.SPECIMEN_COUNT` view summarizes haul and individual counts for lengths, otoliths, and age reads. Below is an example querying otolith collections and completed age reads from the 2022 Aleutian Islands survey.
+
+```{r}
+#| label: test-10a
+#| echo: true
+
+dat <- safe_sql_query(
+  channel = channel,
+  query = "
+    SELECT *
+    FROM GAP_PRODUCTS.SPECIMEN_COUNT
+    WHERE SURVEY_DEFINITION_ID = 52               -- 52 = Aleutian Islands
+      AND YEAR = 2022
+      AND SPECIMEN_SAMPLE_TYPE IN ('OTOLITH', 'AGE')
+    ORDER BY SPECIES_CODE
+  "
+) |>
+  janitor::clean_names()
+```
+
+```{r}
+#| label: test-10b-tbl
+#| tbl-cap: "2022 Aleutian Islands otolith collections and completed age reads (preview)."
+#| echo: true
+
+flextable::flextable(head(dat)) |>
+  flextable::fit_to_width(max_width = 6) |>
+  flextable::theme_zebra() |>
+  flextable::colformat_num(j = c("year", "species_code"), big.mark = "") |>
+  flextable::align(align = "center", part = "all")
+```
+
+---
+
+## Close Your Oracle Connection {.unnumbered}
+
+```{r}
+#| label: rodbc-close
+#| echo: true
+#| eval: true
+
+# Close all open RODBC connections cleanly
+RODBC::odbcCloseAll()
+```

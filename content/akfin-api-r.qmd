@@ -1,123 +1,230 @@
 ---
-title: Access API data via R
+title: "Access Data via AKFIN (Database & API)"
+subtitle: "Querying GAP_PRODUCTS tables through the Alaska Fisheries Information Network (AKFIN) using Oracle or R web services"
 number-sections: true
 number-depth: 3
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 #| file: functions.R
-#| eval: false
 
-knitr::opts_chunk$set(eval = FALSE, echo = TRUE, include = TRUE, )
-# tell R to not use scientific notation
-options(scipen=999)
+# Global chunk defaults: keep eval = FALSE for live AKFIN/API examples unless credentials are active
+knitr::opts_chunk$set(eval = FALSE, echo = TRUE, include = TRUE)
+
+# Prevent scientific notation on large IDs (e.g., hauljoin, species_code)
+options(scipen = 999)
 ```
 
-AKFIN has developed web services (apis) to distribute GAP data. Like the GAP_PRODUCTS schema, these are under active development. These do not require VPN or an oracle connection but they are protected by Oracle authentication, please contact matt.callahan@noaa.gov for information on how to get an api token to use this option.
+[AKFIN Answers](https://akfin.psmfc.org/akfin-answers/) is an Oracle BI tool used for distributing data to stock assessors and other users. Usernames and passwords are distinct from direct AKFIN database credentials. 
 
-The url structure is "https://apex.psmfc.org/akfin/data_marts/gap_products/gap_[base table name]" . For example "https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass" is the base url to get data from the akfin_biomass table. Web services linked to large tables have mandatory parameters to reduce data download size. For example to get agecomp data for Bering Sea pollock in area_id 10 in 2022 you would use "https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass?survey_definition_id=98&area_id=10&species_code=21740&start_year=2022&end_year=2022”.
+```{r table-locations, eval = TRUE, echo = FALSE}
+akfin_views <- RODBC::sqlQuery(
+  channel = channel,
+  query = "SELECT table_name 
+FROM all_tables
+WHERE owner = 'GAP_PRODUCTS'
+AND TABLE_NAME IN ('CRUISE', 'HAUL', 'CPUE', 'ENVIRONMENTAL')")
 
-If you’re using R to pull data through web services you might find the [akfingapdata](https://github.com/MattCallahan-NOAA/akfingapdata/tree/main) (pronounced **akfin-gap-data** not **ak-eff-ing-app-data**) R package helpful.
-
-### Load packages and helpful functions
-
-```{r akfin-api-fn}
-#| eval: false
-
-# load libraries
-library(dplyr)
-library(magrittr)
-library(httr)
-library(flextable)
-# pak::pak("MattCallahan-NOAA/akfingapdata")
-library(akfingapdata)
-
-# function for pulling data from the api using the httr package
-get_gap_biomass<-function(area_id, species_code) {
-  # paste(... collapse=",") puts commas between vector elements
-  area_id <- paste(area_id, collapse = ",")
-  species_code <- paste(species_code, collapse = ",")
-  # httr code, parameters are after the '?'
-  httr::content(
-    httr::GET(paste0("https://apex.psmfc.org/akfin/data_marts/akmp/gap_biomass?area_id=",
-                     area_id,
-                     "&species_code=",
-                     species_code)),
-    type = "application/json") |>
-    # convert to data frame
-    bind_rows()
-}
+str00 <- print_table_metadata(channel = channel, 
+                              locations = akfin_views$TABLE_NAME) 
 ```
 
-## Ex. Direct database query in R using the [akfingapdata R package README](https://github.com/MattCallahan-NOAA/akfingapdata/blob/main/README.Rmd):
+`r str00` 
+
+These production data are used directly by stock assessment authors and are distributed through the [Alaska Fisheries Information Network (AKFIN)](https://akfin.psmfc.org/).
+
+## The Alaska Fisheries Information Network
+
+The **Alaska Fisheries Information Network (AKFIN)** is a regional program that consolidates and supports the processing, analysis, and reporting of fisheries data for Alaskan fisheries. AKFIN integrates this information into a single data management system using consistent methods and standardized formats, enabling fishery managers, scientists, and partner agencies to conduct stock assessments using `GAP_PRODUCTS` bottom trawl survey data.
+
+## Data Access Options
+
+| Access Method | Best For | Requirements |
+| :--- | :--- | :--- |
+| **Direct AKFIN Oracle DB** | AFSC staff running custom SQL joins in R, Python, or SQL Developer | NOAA network/VPN + AKFIN Oracle account + `tnsnames.ora` entry |
+| **AKFIN Web Services (API)** | Pulling `GAP_PRODUCTS` tables into R **without VPN or Oracle drivers** | AKFIN API token (contact `matt.callahan@noaa.gov`) |
+| **AKFIN Answers** | Browser-based Oracle BI dashboards *(planned for `GAP_PRODUCTS`)* | Separate AKFIN Answers login |
+
+### AKFIN Answers (BI Portal)
+
+[AKFIN Answers](https://akfin.psmfc.org/akfin-answers/) is an Oracle BI tool used to distribute data to stock assessors and other users (credentials are separate from direct AKFIN Oracle logins). Distribution of `GAP_PRODUCTS` on AKFIN Answers is planned but not yet implemented. The legacy *RACE Survey* tab on the stock assessment dashboard contains reports generated from deprecated tables that predated `GAP_PRODUCTS`; AKFIN retains these for reference, but they are not updated from 2024 onward.
+
+```{r}
+#| label: fig-akfin-platform
+#| fig-cap: "Alaska Fisheries Information Network (AKFIN) platform."
+#| echo: false
+#| eval: true
+
+knitr::include_graphics(path = here::here("img", "akfin.jpg"))
+```
+
+---
+
+## Option 1: Direct AKFIN Oracle Database Connection in R
+
+AFSC employees on the NOAA network or VPN can connect directly to the AKFIN Oracle database. Note that this is a **separate database** from the internal AFSC Oracle database and requires its own credentials and a `tnsnames.ora` entry from NOAA IT.
+
+### Connect to AKFIN Oracle
 
 ```{r}
 #| label: test-2a
 #| eval: false
 
-# load packages
+# Load database and credential-prompting packages
+library(DBI)
 library(odbc)
 library(getPass)
-library(tidyverse)
+library(dplyr)
 
-# connect to AKFIN Oracle database
-con <- dbConnect(odbc::odbc(), "akfin", UID=getPass(msg="USER NAME"), PWD=getPass())
+# Connect to the AKFIN Oracle database using secure interactive pop-up prompts
+# (Never hardcode your UID or PWD directly in scripts!)
+con <- DBI::dbConnect(
+  drv = odbc::odbc(),
+  dsn = "akfin",
+  UID = getPass::getPass(msg = "AKFIN Username"),
+  PWD = getPass::getPass(msg = "AKFIN Password")
+)
 ```
 
-```{r}
-#| label: test-2b
-#| eval: false
-#| echo: false
-
-library(odbc)
-library(getPass)
-library(tidyverse)
-
-con <- channel_akfin
-```
-
+### Ex. Query `GAP_PRODUCTS.BIOMASS` via SQL
 
 ```{r}
 #| label: test-2c
-#| tbl-cap: "Ex. Load data with {akfingapdata}. "
+#| tbl-cap: "Preview of EBS walleye pollock biomass queried directly from AKFIN Oracle."
 #| eval: false
 
-library(DBI)
-library(magrittr)
-
-# define species code for pollock
+# Target species code: 21740 = Walleye pollock
 my_species <- 21740
 
-#query database
-data<- DBI::dbFetch(dbSendQuery(conn = con,
-                                statement = 
-                           paste0("select * from gap_products.akfin_biomass 
-where species_name = ", my_species, 
-" and survey_definition_id = 98, 
-and area_id = 10"))) |>
-dplyr::rename_with(tolower) # everyone likes lower case letters better
+# Query AKFIN Oracle and automatically clear the result set using DBI::dbGetQuery()
+data <- DBI::dbGetQuery(
+  conn = con,
+  statement = paste0(
+    "SELECT *
+     FROM gap_products.biomass
+     WHERE species_code = ", my_species, "
+       AND survey_definition_id = 98
+       AND area_id = 10"
+  )
+) |>
+  # Convert UPPERCASE Oracle column names to lowercase for easier typing in R
+  dplyr::rename_with(tolower)
 
+# Preview the first 6 rows
 head(data)
 ```
 
-Sign into akfin with token (need to request token from AKFIN)
+---
+
+## Option 2: AKFIN Web Services (API) via R
+
+AKFIN provides REST web services (APIs) to distribute `GAP_PRODUCTS` data **without requiring a NOAA VPN or local Oracle client**. Because these endpoints are protected by Oracle authentication, email **matt.callahan@noaa.gov** to request an API token.
+
+### Endpoint URL Structure
+
+Every table follows the base pattern:
+
+`https://apex.psmfc.org/akfin/data_marts/gap_products/gap_<base_table_name>`
+
+For example, `https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass` queries the `biomass` table. Endpoints for large tables require filter parameters to limit download size. For example, to pull **age composition** (`gap_agecomp`) for Eastern Bering Sea (`98`) walleye pollock (`21740`) in `area_id = 10` for `2022`:
+
+```text
+[https://apex.psmfc.org/akfin/data_marts/gap_products/gap_agecomp?survey_definition_id=98&area_id=10&species_code=21740&start_year=2022&end_year=2022](https://apex.psmfc.org/akfin/data_marts/gap_products/gap_agecomp?survey_definition_id=98&area_id=10&species_code=21740&start_year=2022&end_year=2022)
+```
+
+### Load Packages & Authenticate with `{akfingapdata}`
+
+The [`akfingapdata`](https://github.com/MattCallahan-NOAA/akfingapdata/tree/main) R package (pronounced **akfin-gap-data**, not *ak-eff-ing-app-data*) wraps these web services into tidy R functions.
 
 ```{r}
+#| label: akfin-api-setup
 #| eval: false
 
+# Core data, HTTP, and table-formatting packages
+library(dplyr)
+library(httr)
+library(flextable)
+library(here)
+
+# Install akfingapdata from GitHub if not already installed:
+# pak::pak("MattCallahan-NOAA/akfingapdata")
 library(akfingapdata)
-token <- akfingapdata::create_token(x = paste0(dirname(here::here()), "/akfin_token.txt"))
+
+# Authenticate using your AKFIN token file stored outside the project repository
+# (Keep token files out of Git-tracked folders so they are never pushed to GitHub)
+token <- akfingapdata::create_token(
+  x = file.path(dirname(here::here()), "akfin_token.txt")
+)
 ```
+
+### Ex. Pull Catch Data with `{akfingapdata}`
 
 ```{r}
 #| label: test-3
-#| tbl-cap: "Ex. 2: Load catch data with {akfingapdata}. "
+#| tbl-cap: "Preview of catch data pulled from AKFIN web services using `{akfingapdata}`."
 #| eval: false
-#| echo: true
 
-akfingapdata::get_gap_catch()[,1:6] |> 
-  head() |> 
+# Pull catch records via the AKFIN API and display the first 6 columns and rows
+akfingapdata::get_gap_catch()[, 1:6] |>
+  head() |>
   flextable::flextable() |>
   flextable::theme_zebra()
+```
+
+### Ex. Custom `httr` Helper Function (Alternative to `{akfingapdata}`)
+
+If you prefer calling the REST endpoint directly with `httr`, you can wrap `httr::GET()` in a reusable helper function:
+
+```{r}
+#| label: akfin-api-fn
+#| eval: false
+
+# Custom function to query gap_biomass directly via httr
+# Arguments:
+#   area_id      : Numeric or vector of AREA_IDs (e.g., 10 or c(10, 20))
+#   species_code : Numeric or vector of SPECIES_CODEs (e.g., 21740)
+get_gap_biomass_httr <- function(area_id, species_code) {
+  # Collapse vector inputs into comma-separated query strings
+  area_id      <- paste(area_id, collapse = ",")
+  species_code <- paste(species_code, collapse = ",")
+
+  # Send GET request to the GAP_PRODUCTS AKFIN endpoint
+  res <- httr::GET(
+    url = "[https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass](https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass)",
+    query = list(area_id = area_id, species_code = species_code)
+  )
+
+  # Stop with a clear error message if authentication or the request fails
+  httr::stop_for_status(res)
+
+  # Parse JSON response and bind rows into a single data frame
+  httr::content(res, type = "application/json") |>
+    dplyr::bind_rows()
+}
+```
+
+---
+
+## Cite These Data
+
+Use the [BibTeX citation](https://github.com/afsc-gap-products/gap_products/blob/main/content/references.bib) below when citing GAP production data obtained via AKFIN [@GAPakfin], and append `note = {Accessed: mm/dd/yyyy}` with your access date.
+
+```{r}
+#| label: load-citation
+#| echo: false
+#| eval: true
+
+find_citation_for(bib_ref = "GAPakfin")
+```
+
+```{r}
+#| label: rodbc-close
+#| echo: false
+#| eval: true
+
+# Close any open RODBC connections cleanly at the end of the chapter
+RODBC::odbcCloseAll()
 ```
 

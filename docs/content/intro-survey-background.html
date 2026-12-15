@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Survey Background – GAP Production Data Documentation</title>
+<title>1&nbsp; Survey Background – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -54,15 +60,14 @@ div.csl-indent {
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -209,12 +214,12 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access API data via R</span></a>
+  <a href="../content/akfin-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via AKFIN (Database &amp; API)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -224,12 +229,12 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -291,17 +296,14 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-we-do" id="toc-what-we-do" class="nav-link active" data-scroll-target="#what-we-do">What we do</a></li>
-  <li><a href="#who-is-conducting-the-research" id="toc-who-is-conducting-the-research" class="nav-link" data-scroll-target="#who-is-conducting-the-research">Who is conducting the research?</a></li>
-  <li><a href="#what-is-the-research-objective" id="toc-what-is-the-research-objective" class="nav-link" data-scroll-target="#what-is-the-research-objective">What is the research objective?</a></li>
-  <li><a href="#who-is-conducting-the-research-1" id="toc-who-is-conducting-the-research-1" class="nav-link" data-scroll-target="#who-is-conducting-the-research-1">Who is conducting the research?</a></li>
-  <li><a href="#bottom-trawl-surveys-and-regions" id="toc-bottom-trawl-surveys-and-regions" class="nav-link" data-scroll-target="#bottom-trawl-surveys-and-regions">Bottom trawl surveys and regions</a>
+  <li><a href="#research-objectives-collaborators" id="toc-research-objectives-collaborators" class="nav-link active" data-scroll-target="#research-objectives-collaborators"><span class="header-section-number">1.1</span> Research Objectives &amp; Collaborators</a></li>
+  <li><a href="#bottom-trawl-surveys-and-regions" id="toc-bottom-trawl-surveys-and-regions" class="nav-link" data-scroll-target="#bottom-trawl-surveys-and-regions"><span class="header-section-number">1.2</span> Bottom Trawl Surveys and Regions</a>
   <ul class="collapse">
-  <li><a href="#aleutian-islands" id="toc-aleutian-islands" class="nav-link" data-scroll-target="#aleutian-islands"><strong>Aleutian Islands</strong></a></li>
-  <li><a href="#gulf-of-alaska" id="toc-gulf-of-alaska" class="nav-link" data-scroll-target="#gulf-of-alaska"><strong>Gulf of Alaska</strong></a></li>
-  <li><a href="#eastern-bering-sea-shelf" id="toc-eastern-bering-sea-shelf" class="nav-link" data-scroll-target="#eastern-bering-sea-shelf"><strong>Eastern Bering Sea Shelf</strong></a></li>
-  <li><a href="#northern-bering-sea" id="toc-northern-bering-sea" class="nav-link" data-scroll-target="#northern-bering-sea"><strong>Northern Bering Sea</strong></a></li>
-  <li><a href="#eastern-bering-sea-upper-continental-slope" id="toc-eastern-bering-sea-upper-continental-slope" class="nav-link" data-scroll-target="#eastern-bering-sea-upper-continental-slope"><strong>Eastern Bering Sea Upper Continental Slope</strong></a></li>
+  <li><a href="#aleutian-islands" id="toc-aleutian-islands" class="nav-link" data-scroll-target="#aleutian-islands"><span class="header-section-number">1.2.1</span> Aleutian Islands</a></li>
+  <li><a href="#gulf-of-alaska" id="toc-gulf-of-alaska" class="nav-link" data-scroll-target="#gulf-of-alaska"><span class="header-section-number">1.2.2</span> Gulf of Alaska</a></li>
+  <li><a href="#eastern-bering-sea-shelf" id="toc-eastern-bering-sea-shelf" class="nav-link" data-scroll-target="#eastern-bering-sea-shelf"><span class="header-section-number">1.2.3</span> Eastern Bering Sea Shelf</a></li>
+  <li><a href="#northern-bering-sea" id="toc-northern-bering-sea" class="nav-link" data-scroll-target="#northern-bering-sea"><span class="header-section-number">1.2.4</span> Northern Bering Sea</a></li>
+  <li><a href="#eastern-bering-sea-upper-continental-slope" id="toc-eastern-bering-sea-upper-continental-slope" class="nav-link" data-scroll-target="#eastern-bering-sea-upper-continental-slope"><span class="header-section-number">1.2.5</span> Eastern Bering Sea Upper Continental Slope</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/afsc-gap-products/gap_products/edit/main/content/intro-survey-background.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/intro-survey-background.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -330,6 +332,7 @@ function googleTranslateElementInit() {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Welcome</a></li><li class="breadcrumb-item"><a href="../content/intro-survey-background.html"><span class="chapter-title">Survey Background</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Survey Background</span></h1>
+<p class="subtitle lead">Overview of AFSC Groundfish Assessment Program bottom trawl surveys, regions, and sampling designs</p>
 </div>
 
 
@@ -346,125 +349,139 @@ function googleTranslateElementInit() {
 </header>
 
 
-<section id="what-we-do" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-do">What we do</h2>
-</section>
-<section id="who-is-conducting-the-research" class="level2">
-<h2 class="anchored" data-anchor-id="who-is-conducting-the-research">Who is conducting the research?</h2>
-<p>Scientists from the Alaska Fisheries Science Center’s Groundfish Assessment Program (GAP) conduct these bottom trawl surveys with participation from the Alaska Department of Fish &amp; Game (ADF&amp;G), the International Pacific Halibut Commission (IPHC), universities, and other organizations. This research is conducted primarily on chartered fishing vessels.</p>
-</section>
-<section id="what-is-the-research-objective" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-the-research-objective">What is the research objective?</h2>
-<p>Learn more about the <a href="https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys">program</a>. The objectives of these surveys are to:</p>
+<section id="research-objectives-collaborators" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="research-objectives-collaborators"><span class="header-section-number">1.1</span> Research Objectives &amp; Collaborators</h2>
+<p>Learn more about the <a href="https://www.fisheries.noaa.gov/alaska/science-data/groundfish-assessment-program-bottom-trawl-surveys">Groundfish Assessment Program</a>. The primary objectives of these bottom trawl surveys are to:</p>
 <ul>
-<li>monitor the population and environmental trends in the marine ecosystem of the Bering Sea, Aleutian Islands, and Gulf of Alaska,</li>
-<li>produce fishery-independent biomass (weight) and abundance (number) estimates for commercially important fish and crab species, and</li>
-<li>collect other biological and environmental data for use in ecosystem-based fishery management.</li>
+<li>Monitor population and environmental trends in the marine ecosystems of the Bering Sea, Aleutian Islands, and Gulf of Alaska.</li>
+<li>Produce fishery-independent biomass (weight) and abundance (number) estimates for commercially important fish and crab species.</li>
+<li>Collect biological and environmental data to support ecosystem-based fishery management.</li>
 </ul>
+<p>Scientists from the Alaska Fisheries Science Center’s Groundfish Assessment Program (GAP) conduct these surveys aboard chartered commercial fishing vessels with participation from the Alaska Department of Fish &amp; Game (ADF&amp;G), the International Pacific Halibut Commission (IPHC), universities, and partner organizations.</p>
+<hr>
 </section>
-<section id="who-is-conducting-the-research-1" class="level2">
-<h2 class="anchored" data-anchor-id="who-is-conducting-the-research-1">Who is conducting the research?</h2>
-<p>Scientists from the Alaska Fisheries Science Center conduct these bottom trawl surveys with participation from the Alaska Department of Fish &amp; Game (ADF&amp;G), the International Pacific Halibut Commission (IPHC), and universities. This research is conducted on chartered fishing vessels.</p>
-</section>
-<section id="bottom-trawl-surveys-and-regions" class="level2">
-<h2 class="anchored" data-anchor-id="bottom-trawl-surveys-and-regions">Bottom trawl surveys and regions</h2>
+<section id="bottom-trawl-surveys-and-regions" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="bottom-trawl-surveys-and-regions"><span class="header-section-number">1.2</span> Bottom Trawl Surveys and Regions</h2>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../img/survey_plot_all.png" class="img-fluid figure-img" width="1050"></p>
-<figcaption>Strata used in the all surveys.</figcaption>
+<figcaption>Coverage of all AFSC bottom trawl survey regions.</figcaption>
 </figure>
 </div>
-<p>Each survey conducted by the <a href="https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation">Groundfish Assessment Program</a> are multispecies bottom trawl surveys. We collect environmental and biological data to assess how climate variability and <a href="https://www.fisheries.noaa.gov/alaska/ecosystems/habitat-and-ecological-processes-research-regarding-loss-sea-ice">loss of sea</a> ice are affecting bottom-dwelling marine life on the Bering Sea shelf. We monitor trends in the distribution (location and movement patterns) and abundance of groundfish and crab species as well as oceanographic data (e.g., water temperature, depth). We collect biological information such as organism weight, length, stomachs to learn about diets, and <a href="https://www.fisheries.noaa.gov/alaska/science-data/alaska-age-and-growth-procedures-otolith-examination">otoliths</a> to <a href="https://www.fisheries.noaa.gov/alaska/science-data/fish-otolith-chronologies">determine fish ages</a>. We use this information in <a href="https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation">annual stock assessments</a> and to assess the state of the ecosystem. This research is conducted on fishing industry contract vessels.</p>
-<div class="cell" data-tbl-cap="Survey summary stats">
+</div>
+</div>
+<p>Each survey conducted by the <a href="https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation">Groundfish Assessment Program</a> is a multispecies bottom trawl survey. We collect environmental and biological data to assess how climate variability and <a href="https://www.fisheries.noaa.gov/alaska/ecosystems/habitat-and-ecological-processes-research-regarding-loss-sea-ice">loss of sea ice</a> affect bottom-dwelling marine life on the Bering Sea shelf. We monitor trends in the distribution (location and movement patterns) and abundance of groundfish and crab species alongside oceanographic variables (e.g., water temperature and depth). Biological collections include organism weight, length, stomachs for diet studies, and <a href="https://www.fisheries.noaa.gov/alaska/science-data/alaska-age-and-growth-procedures-otolith-examination">otoliths</a> to <a href="https://www.fisheries.noaa.gov/alaska/science-data/fish-otolith-chronologies">determine fish ages</a>. These data feed directly into <a href="https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation">annual stock assessments</a> and ecosystem evaluations.</p>
+<div class="cell" data-tbl-cap="Summary statistics across AFSC bottom trawl survey regions.">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-31e46462{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-6477613b{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-a1958ec5{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-a87b1e2d{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-19158a3f{width:1.5in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f49bb43{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8778da33{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-57175167{width:1.5in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d086ef0a{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-871bcaa4{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b1f75cf9{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-99338632{width:1.5in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-628a2ea3{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1c23095b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a18b2e34{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><caption><p>Survey summary stats</p></caption><thead><tr style="overflow-wrap:break-word;"><th class="cl-19158a3f"><p class="cl-6477613b"><span class="cl-31e46462">Survey</span></p></th><th class="cl-5f49bb43"><p class="cl-a1958ec5"><span class="cl-31e46462">Survey Definition ID</span></p></th><th class="cl-8778da33"><p class="cl-6477613b"><span class="cl-31e46462">Years</span></p></th><th class="cl-8778da33"><p class="cl-6477613b"><span class="cl-31e46462">Depth (m)</span></p></th><th class="cl-8778da33"><p class="cl-6477613b"><span class="cl-31e46462">Area (km2)</span></p></th><th class="cl-5f49bb43"><p class="cl-a1958ec5"><span class="cl-31e46462"># Statistical Areas</span></p></th><th class="cl-5f49bb43"><p class="cl-a1958ec5"><span class="cl-31e46462"># Possible Stations</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Aleutian</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Islands</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-d086ef0a"><p class="cl-a87b1e2d"><span class="cl-9f1c1ce9">52</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">2026</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">1991</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(15)</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">1</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">500</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">64,415.0</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">80</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">1,312</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-99338632"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Slope</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-628a2ea3"><p class="cl-a87b1e2d"><span class="cl-9f1c1ce9">78</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">2016</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">2002</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(6)</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">201</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">1,200</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">32,861.3</span></p></td><td class="cl-a18b2e34"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">37</span></p></td><td class="cl-a18b2e34"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Crab/Groundfish</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-d086ef0a"><p class="cl-a87b1e2d"><span class="cl-9f1c1ce9">98</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">2026</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">1982</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(44)</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">1</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">200</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">492,989.9</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">28</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">515</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-99338632"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Gulf</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">of</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Alaska</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-628a2ea3"><p class="cl-a87b1e2d"><span class="cl-9f1c1ce9">47</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">2025</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">1990</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(17)</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">1</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">1,000</span></p></td><td class="cl-1c23095b"><p class="cl-6477613b"><span class="cl-9f1c1ce9">315,501.9</span></p></td><td class="cl-a18b2e34"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">37</span></p></td><td class="cl-a18b2e34"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">6,939</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Northern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Crab/Groundfish</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Shelf</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Extension</span></p></td><td class="cl-d086ef0a"><p class="cl-a87b1e2d"><span class="cl-9f1c1ce9">143</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">2025</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">2010</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(7)</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">1</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">100</span></p></td><td class="cl-871bcaa4"><p class="cl-6477613b"><span class="cl-9f1c1ce9">189,191.4</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">4</span></p></td><td class="cl-b1f75cf9"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">144</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-31e46462{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-dff000cf{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-19158a3f{width:1.5in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f49bb43{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8778da33{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-57175167{width:1.5in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d086ef0a{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-871bcaa4{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b1f75cf9{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-99338632{width:1.5in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-628a2ea3{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1c23095b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a18b2e34{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><caption><p>Summary statistics across AFSC bottom trawl survey regions.</p></caption><thead><tr style="overflow-wrap:break-word;"><th class="cl-19158a3f"><p class="cl-0f1762d3"><span class="cl-31e46462">Survey</span></p></th><th class="cl-5f49bb43"><p class="cl-23f6e2f7"><span class="cl-31e46462">Survey Definition ID</span></p></th><th class="cl-8778da33"><p class="cl-0f1762d3"><span class="cl-31e46462">Years</span></p></th><th class="cl-8778da33"><p class="cl-0f1762d3"><span class="cl-31e46462">Depth (m)</span></p></th><th class="cl-8778da33"><p class="cl-0f1762d3"><span class="cl-31e46462">Area (km²)</span></p></th><th class="cl-5f49bb43"><p class="cl-23f6e2f7"><span class="cl-31e46462"># Statistical Areas</span></p></th><th class="cl-5f49bb43"><p class="cl-23f6e2f7"><span class="cl-31e46462"># Possible Stations</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Aleutian</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Islands</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-d086ef0a"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">52</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1991–2026</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(15)</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1–500</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">64,415.0</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">80</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">1,312</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-99338632"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Slope</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-628a2ea3"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">78</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2002–2016</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(6)</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">201–1,200</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">32,861.3</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">37</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9"></span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Crab/Groundfish</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-d086ef0a"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">98</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1982–2026</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(44)</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1–200</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">492,989.9</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">28</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">515</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-99338632"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Gulf</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">of</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Alaska</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bottom</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Trawl</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span></p></td><td class="cl-628a2ea3"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">47</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1990–2025</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(17)</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1–1,000</span></p></td><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">315,501.9</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">37</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">6,939</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-57175167"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Northern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Crab/Groundfish</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">-</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Eastern</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Bering</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Sea</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Shelf</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Survey</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">Extension</span></p></td><td class="cl-d086ef0a"><p class="cl-dff000cf"><span class="cl-9f1c1ce9">143</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2010–2025</span><span class="cl-9f1c1ce9"> </span><span class="cl-9f1c1ce9">(7)</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1–100</span></p></td><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">189,191.4</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">4</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">144</span></p></td></tr></tbody></table></div>
 </div>
 </div>
-<section id="aleutian-islands" class="level3">
-<h3 class="anchored" data-anchor-id="aleutian-islands"><strong>Aleutian Islands</strong></h3>
-<p>Most recent data report: <span class="citation" data-cites="AI2024">(<a href="end-refs.html#ref-AI2024" role="doc-biblioref">Dowlin et al., 2026</a>)</span></p>
+<hr>
+<section id="aleutian-islands" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="aleutian-islands"><span class="header-section-number">1.2.1</span> Aleutian Islands</h3>
+<p><strong>Most recent data report:</strong> <span class="citation" data-cites="AI2024">(<a href="end-refs.html#ref-AI2024" role="doc-biblioref">Dowlin et al., 2026</a>)</span></p>
 <ul>
-<li>Upper Continental Slope of the Aleutian Islands from Unimak Pass to Stalemate Bank</li>
-<li>Triennial (1990s)/Biennial since 2000 in even years, since 1992</li>
-<li>Modified Index-Stratified Random of Successful Stations Survey Design</li>
-<li>Important commercial fish species include Atka mackerel, <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, <a href="https://www.fisheries.noaa.gov/species/sablefish">sablefish</a>, and other rockfish species.</li>
+<li><strong>Extent:</strong> Upper continental slope of the Aleutian Islands from Unimak Pass to Stalemate Bank.</li>
+<li><strong>Cadence:</strong> Triennial in the 1990s; biennial in even years since 2000 (time series begins in 1991/1992).</li>
+<li><strong>Design:</strong> Modified index-stratified random survey of previously successful stations.</li>
+<li><strong>Key commercial species:</strong> Atka mackerel, <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, <a href="https://www.fisheries.noaa.gov/species/sablefish">sablefish</a>, and other rockfish species.</li>
 </ul>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../img/survey_plot_ai.png" class="img-fluid figure-img" width="1050"></p>
 <figcaption>Strata used in the Aleutian Islands bottom trawl survey.</figcaption>
 </figure>
 </div>
+</div>
+</div>
 </section>
-<section id="gulf-of-alaska" class="level3">
-<h3 class="anchored" data-anchor-id="gulf-of-alaska"><strong>Gulf of Alaska</strong></h3>
-<p>Most recent data report: <span class="citation" data-cites="GOA2025">(<a href="end-refs.html#ref-GOA2025" role="doc-biblioref">Siple et al., 2026</a>)</span></p>
+<section id="gulf-of-alaska" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="gulf-of-alaska"><span class="header-section-number">1.2.2</span> Gulf of Alaska</h3>
+<p><strong>Most recent data report:</strong> <span class="citation" data-cites="GOA2025">(<a href="end-refs.html#ref-GOA2025" role="doc-biblioref">Siple et al., 2026</a>)</span></p>
 <ul>
-<li>Continental Shelf and Upper Slope of the Gulf of Alaska extending from the Islands of Four Mountains 2,300 km east to Dixon Entrance</li>
-<li>Triennial (1990s)/Biennial since 2001 in odd years, since 1991</li>
-<li>Stratified Random Survey Design</li>
-<li>Important commercial species in the Gulf of Alaska include <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, flatfish, and other rockfish species.</li>
+<li><strong>Extent:</strong> Continental shelf and upper slope of the Gulf of Alaska extending 2,300 km east from the Islands of Four Mountains to Dixon Entrance.</li>
+<li><strong>Cadence:</strong> Triennial in the 1990s; biennial in odd years since 2001 (time series begins in 1990/1991).</li>
+<li><strong>Design:</strong> Stratified random survey design.</li>
+<li><strong>Key commercial species:</strong> <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, flatfish, and other rockfish species.</li>
 </ul>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../img/survey_plot_goa.png" class="img-fluid figure-img" width="1050"></p>
 <figcaption>Strata used in the Gulf of Alaska bottom trawl survey.</figcaption>
 </figure>
 </div>
+</div>
+</div>
 </section>
-<section id="eastern-bering-sea-shelf" class="level3">
-<h3 class="anchored" data-anchor-id="eastern-bering-sea-shelf"><strong>Eastern Bering Sea Shelf</strong></h3>
-<p>Most recent data report: <span class="citation" data-cites="EBS2025">(<a href="end-refs.html#ref-EBS2025" role="doc-biblioref">Markowitz et al., 2026</a>)</span></p>
+<section id="eastern-bering-sea-shelf" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="eastern-bering-sea-shelf"><span class="header-section-number">1.2.3</span> Eastern Bering Sea Shelf</h3>
+<p><strong>Most recent data report:</strong> <span class="citation" data-cites="EBS2025">(<a href="end-refs.html#ref-EBS2025" role="doc-biblioref">Markowitz et al., 2026</a>)</span></p>
 <ul>
-<li>The continental shelf of the eastern Bering Sea from the Aleutian Islands to the Bering Strait</li>
-<li>Conducted annually since 1982.</li>
-<li>Uses a stratified systematic sampling survey design with fixed stations at center of 20 x 20 nm grid.</li>
-<li>Similar in design to the northern Bering Sea shelf bottom trawl survey.</li>
-<li>Focus species for the Bering Sea include <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, <a href="https://www.fisheries.noaa.gov/species/greenland-turbot">Greenland turbot</a>, <a href="https://www.fisheries.noaa.gov/species/yellowfin-sole">yellowfin sole</a>, <a href="https://www.fisheries.noaa.gov/species/rock-sole">northern rock sole</a>, <a href="https://www.fisheries.noaa.gov/species/red-king-crab">red king crab</a>, and <a href="https://www.fisheries.noaa.gov/species/alaska-snow-crab">snow</a> and Tanner crabs.</li>
+<li><strong>Extent:</strong> Continental shelf of the eastern Bering Sea from the Aleutian Islands to the Bering Strait.</li>
+<li><strong>Cadence:</strong> Annual since 1982.</li>
+<li><strong>Design:</strong> Stratified systematic sampling with fixed stations at the center of a 20 × 20 nautical mile grid (same design as the Northern Bering Sea survey).</li>
+<li><strong>Key commercial species:</strong> <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, <a href="https://www.fisheries.noaa.gov/species/pacific-cod">Pacific cod</a>, <a href="https://www.fisheries.noaa.gov/species/greenland-turbot">Greenland turbot</a>, <a href="https://www.fisheries.noaa.gov/species/yellowfin-sole">yellowfin sole</a>, <a href="https://www.fisheries.noaa.gov/species/rock-sole">northern rock sole</a>, <a href="https://www.fisheries.noaa.gov/species/red-king-crab">red king crab</a>, and <a href="https://www.fisheries.noaa.gov/species/alaska-snow-crab">snow</a> and Tanner crabs.</li>
 </ul>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../img/survey_plot_ebs.png" class="img-fluid figure-img" width="1050"></p>
 <figcaption>Strata used in the Eastern Bering Sea bottom trawl survey.</figcaption>
 </figure>
 </div>
+</div>
+</div>
 </section>
-<section id="northern-bering-sea" class="level3">
-<h3 class="anchored" data-anchor-id="northern-bering-sea"><strong>Northern Bering Sea</strong></h3>
-<p>Most recent data report: <span class="citation" data-cites="EBS2025">(<a href="end-refs.html#ref-EBS2025" role="doc-biblioref">Markowitz et al., 2026</a>)</span></p>
+<section id="northern-bering-sea" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="northern-bering-sea"><span class="header-section-number">1.2.4</span> Northern Bering Sea</h3>
+<p><strong>Most recent data report:</strong> <span class="citation" data-cites="EBS2025">(<a href="end-refs.html#ref-EBS2025" role="doc-biblioref">Markowitz et al., 2026</a>)</span></p>
 <ul>
-<li>The continental shelf of the northern Bering Sea, including the area north of St.&nbsp;Lawrence Island and Norton Sound</li>
-<li>Biennial/Annual; conducted intermittently since 2010</li>
-<li>Uses a stratified systematic sampling survey design with fixed stations at center of 20 x 20 nm grid.</li>
-<li>Similar in design to the eastern Bering Sea shelf bottom trawl survey.</li>
+<li><strong>Extent:</strong> Continental shelf of the northern Bering Sea, including the area north of St.&nbsp;Lawrence Island and Norton Sound.</li>
+<li><strong>Cadence:</strong> Biennial/annual; conducted intermittently since 2010.</li>
+<li><strong>Design:</strong> Stratified systematic sampling with fixed stations at the center of a 20 × 20 nautical mile grid (same design as the Eastern Bering Sea Shelf survey).</li>
 </ul>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../img/survey_plot_nbs.png" class="img-fluid figure-img" width="1050"></p>
 <figcaption>Strata used in the Northern Bering Sea bottom trawl survey.</figcaption>
 </figure>
 </div>
+</div>
+</div>
 </section>
-<section id="eastern-bering-sea-upper-continental-slope" class="level3">
-<h3 class="anchored" data-anchor-id="eastern-bering-sea-upper-continental-slope"><strong>Eastern Bering Sea Upper Continental Slope</strong></h3>
-<p>Most recent data report: <span class="citation" data-cites="BSS2016">(<a href="end-refs.html#ref-BSS2016" role="doc-biblioref">Hoff, 2016</a>)</span></p>
+<section id="eastern-bering-sea-upper-continental-slope" class="level3" data-number="1.2.5">
+<h3 data-number="1.2.5" class="anchored" data-anchor-id="eastern-bering-sea-upper-continental-slope"><span class="header-section-number">1.2.5</span> Eastern Bering Sea Upper Continental Slope</h3>
+<p><strong>Most recent data report:</strong> <span class="citation" data-cites="BSS2016">(<a href="end-refs.html#ref-BSS2016" role="doc-biblioref">Hoff, 2016</a>)</span></p>
 <ul>
-<li>The eastern Bering Sea upper continental slope survey area extends from Unalaska and Akutan Islands to the U.S.-Russian Maritime Boundary at 61° N near the International Date Line (166° E to 180° W) at depths from 200 to 1,200 m</li>
-<li>Conducted intermittently since 2002 (funding dependent)</li>
-<li>Modified Index-Stratified Random of Successful Stations Survey Design</li>
-<li>Focus species for the Bering Sea slope include giant grenadier, <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, popeye grenadier, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, and <a href="https://www.fisheries.noaa.gov/species/arrowtooth-flounder">arrowtooth flounder</a>.</li>
+<li><strong>Extent:</strong> Eastern Bering Sea upper continental slope from Unalaska and Akutan Islands to the U.S.-Russia Maritime Boundary at 61° N near the International Date Line (166° E to 180° W), at depths of 200 to 1,200 m.</li>
+<li><strong>Cadence:</strong> Intermittent since 2002 (funding dependent).</li>
+<li><strong>Design:</strong> Modified index-stratified random survey of previously successful stations.</li>
+<li><strong>Key commercial species:</strong> Giant grenadier, <a href="https://www.fisheries.noaa.gov/species/pacific-ocean-perch">Pacific ocean perch</a>, popeye grenadier, <a href="https://www.fisheries.noaa.gov/species/alaska-pollock">walleye pollock</a>, and <a href="https://www.fisheries.noaa.gov/species/arrowtooth-flounder">arrowtooth flounder</a>.</li>
 </ul>
+<div class="cell">
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../img/bss-strata.png" class="img-fluid figure-img" width="1100"></p>
-<figcaption>Strata used in the Bering Sea Slope bottom trawl survey.</figcaption>
+<p><img src="../img/survey_plot_bss.png" class="img-fluid figure-img" width="1050"></p>
+<figcaption>Strata used in the Eastern Bering Sea Slope bottom trawl survey.</figcaption>
 </figure>
+</div>
+</div>
 </div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
 <div id="ref-AI2024" class="csl-entry" role="listitem">
-Dowlin, A. N., Siple, M. C., and Szalay, P. G. von. (2026). <em>Data report: 2024 <span>Aleutian Islands</span> bottom trawl survey</em> (AFSC Processed Rep. 2026-03; p. 190). <span>NOAA Alaska Fisheries Science Center</span>; <span>U.S. Dep. Commer.</span> <a href="https://doi.org/10.25923/090j-8132">https://doi.org/10.25923/090j-8132</a>
+Dowlin, A. N., Siple, M. C., and Szalay, P. G. von. (2026). <em>Data report: 2024 <span>Aleutian Islands</span> bottom trawl survey</em> (AFSC Processed Rep. Nos. 2026-03; p. 190). <span>NOAA Alaska Fisheries Science Center</span>; <span>U.S. Dep. Commer.</span> <a href="https://doi.org/10.25923/090j-8132">https://doi.org/10.25923/090j-8132</a>
 </div>
 <div id="ref-BSS2016" class="csl-entry" role="listitem">
 Hoff, G. R. (2016). <em>Results of the 2016 eastern <span>Bering Sea</span> upper continental slope survey of groundfishes and invertebrate resources</em> (NOAA Tech. Memo. NOAA-AFSC-339; p. 288). <span>NOAA Alaska Fisheries Science Center</span>; <span>U.S. Dep. Commer.</span> <a href="https://doi.org/10.7289/V5/TM-AFSC-339">https://doi.org/10.7289/V5/TM-AFSC-339</a>

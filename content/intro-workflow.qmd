@@ -1,275 +1,340 @@
 ---
-title: Workflow
+title: "Workflow"
+subtitle: "Annual production timeline, ship-to-database data pipeline, and data processing levels"
+number-sections: true
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 #| file: functions.R
 ```
 
 ## Operational Product Development Timeline
 
-Over the course of the year, the survey team is developing a variety of different data products. Planning and preparation for surveys happens in the late winter and spring, surveys occur in the summer, data validation takes place over the course of the survey and after the survey, and data products are produced through fall and late winter.  
+Over the course of the year, the Groundfish Assessment Program (GAP) survey team plans field operations, conducts summer bottom trawl surveys, validates incoming data, and publishes standard data products. Planning and preparation occur primarily in fall and winter, field surveys run from May through August, and finalized data products are released from fall through late winter.
 
 ```{r}
-#| tbl-cap: Operational product development timeline. 
-#| label: prod-timeline
+#| label: tbl-prod-timeline
+#| tbl-cap: "Annual operational product development timeline by month. Shaded cells indicate active months for each workflow phase."
+#| echo: false
+#| message: false
+#| warning: false
 
-dat <- data.frame(Month = unique(months(as.Date(x = 1:365, format = "%m"))), 
-                  Surveys = 
-                    c(0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0), 
-                  Planning = 
-                    c(1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1), 
-                  Development = 
-                    c(1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1), 
-                  deployment_deliverables = # Deployment (survey deliverables)
-                    c(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1), 
-                  deployment_operations = # Deployment (survey operations)
-                    c(0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0), 
-                  triage = 1, # Triage (fixing bugs and errors)
-                  feedback = 1 # User feedback and brainstorming
-) |> 
-  t() |> 
-  data.frame()
+library(flextable)
+library(viridis)
 
-names(dat) <- dat[1,]
-dat <- dat[-1,]
-cols  <- viridis_pal(option = "G", begin = .2, end = .8)(nrow(dat))
-# dat$cols <- cols
-dat[dat == 0] <- ""
-# for (i in 1:nrow(dat)) {
-#   dat[i,][dat == TRUE] <- rownames(dat)[i]
-# }
-dat <- cbind.data.frame(" " = c("Surveys", "Planning", "Development", "Deployment (survey deliverables)", "Deployment (survey operations)", "Triage (fixing bugs and errors)", "User feedback and brainstorming"), 
-                        dat)
-t0 <- dat |> 
-  flextable::flextable() |> # col_keys = names(dat)[-ncol(dat)]
-  flextable::vline(j = 1)
+# Define active months (1 = active, 0 = inactive) for each annual workflow phase
+timeline_matrix <- data.frame(
+  Activity = c(
+    "Surveys",
+    "Planning",
+    "Development",
+    "Deployment (survey deliverables)",
+    "Deployment (survey operations)",
+    "Triage (fixing bugs and errors)",
+    "User feedback and brainstorming"
+  ),
+  Jan = c(0, 1, 1, 0, 0, 1, 1),
+  Feb = c(0, 1, 1, 0, 0, 1, 1),
+  Mar = c(0, 1, 1, 0, 0, 1, 1),
+  Apr = c(0, 0, 1, 0, 0, 1, 1),
+  May = c(1, 0, 1, 0, 1, 1, 1),
+  Jun = c(1, 0, 0, 0, 1, 1, 1),
+  Jul = c(1, 0, 0, 0, 1, 1, 1),
+  Aug = c(1, 0, 0, 0, 1, 1, 1),
+  Sep = c(0, 1, 0, 1, 0, 1, 1),
+  Oct = c(0, 1, 1, 1, 0, 1, 1),
+  Nov = c(0, 1, 1, 1, 0, 1, 1),
+  Dec = c(0, 1, 1, 1, 0, 1, 1),
+  check.names = FALSE
+)
 
-for (i in 1:nrow(dat)){
-  for (j in 2:(ncol(dat))) {
-    if (dat[i,j] == 1) {
-      t0 <- t0 |> 
-        flextable::bg(i = i, j = j, bg = cols[i], part = "body")  |> 
-        flextable::color(i = i, j = j, color = cols[i], part = "body") 
-    }
+# Keep a separate logical mask for shading so displayed cells remain blank (no hidden "1"s)
+active_mask <- timeline_matrix[, -1] == 1
+
+# Replace 0/1 values with empty strings for clean visual and screen-reader output
+display_df <- timeline_matrix
+display_df[, -1] <- ""
+
+# Generate one distinct color per workflow row from the viridis "mako" ("G") palette
+row_colors <- viridis::viridis(n = nrow(display_df), option = "G", begin = 0.2, end = 0.8)
+
+# Build the base flextable with a vertical divider after the Activity column
+t0 <- display_df |>
+  flextable::flextable() |>
+  flextable::set_header_labels(Activity = "") |>
+  flextable::vline(j = 1) |>
+  flextable::align(j = 2:ncol(display_df), align = "center", part = "all")
+
+# Shade every active month cell using its row's assigned color
+for (i in seq_len(nrow(active_mask))) {
+  active_cols <- which(active_mask[i, ]) + 1 # +1 offsets the Activity column
+  if (length(active_cols) > 0) {
+    t0 <- t0 |>
+      flextable::bg(i = i, j = active_cols, bg = row_colors[i], part = "body")
   }
 }
 
-t0
+t0 |> flextable::autofit()
 ```
 
-## Data workflow from boat to production
+---
 
-Organisms first need to be collected aboard the vessel before data can be entered into tablets. 
+## Data Workflow: From Boat to Production
+
+### Shipboard Deck Processing
+
+Organisms are first sorted, weighed, and sampled aboard contracted commercial fishing vessels before data are entered into ruggedized deck tablets (@fig-deck-bio-workflow).
 
 ```{mermaid}
 %%| label: fig-deck-bio-workflow
-%%| fig-cap: "Simplified boat deck processing workflow."
+%%| fig-cap: "Simplified shipboard deck processing and tablet data-entry workflow."
 
-flowchart 
-A1[Net and catch total weight/volume] --> A2
-A1 --> |Catch tablet|BB
-A2[Fish are collected and dumped on the table] --> A3[Initial on deck sampling decisions  and sort by species and mix]
-P1[Specimen bag and tag] --> P5[Observer collections]
-P1 --> P6[Museum collections]
-P1 --> P7[Research samples]
-P2[SAT/PAT fish and crab tagging]
-P3[Species condition]
-P4[Genetics]
-A3 --> C1[Crab: Sex, weight]
-A3 --> C2[Fish, size varying: Weight, sex, length]
-A3 --> |Catch tablet|C3[Fish, small: Weight, sex]
-A3 --> C4[Invertebrates, colonial: Weight]
-A3 --> C5[Invertebrates, other: Weight, count]
-C1 --> |Crab tablet|S1[Length, width, weight,  shell condition]
-C2 --> |Specimen tablet|S2[Otolith, length, width,  weight, sex]
-C2 --> |Length tablet|S3[Length, sex]
-C2 --> |Stomach tablet|S4[Diet/stomach samples]
-V1[Fish collections in formalin 10%]
-V2[Invertebrate collections in ethanol]
-subgraph AA[Net on deck]
-A1
-A2
-A3
-subgraph BB[Benthic bag]
-B[Identify, presence/absence]
-end
-end
-subgraph CC[Bag composition data]
-C1
-C2
-C3
-C4
-C5
-subgraph VV[Voucher collections]
-V1
-V2
-end
-end
-subgraph SS[Individual specimen data]
-S1
-S2
-S3
-S4
-subgraph PP[Non-core science project requests]
-P1
-P2
-P3
-P4
-P5
-P6
-P7
-end
-end
-style AA fill:white,::
-style SS fill:beige,::
-style BB fill:beige,::
-style CC fill:beige,::
-style PP fill:white,::
-style VV fill:white,::
+flowchart TD
+  %% --- Net on deck & sorting ---
+  subgraph AA[Net on deck]
+    A1[Net and catch total weight/volume] --> A2[Fish collected and dumped on sorting table]
+    A2 --> A3[Initial on-deck sampling decisions; sort by species and mix]
+
+    subgraph BB[Benthic bag]
+      B[Identify presence/absence]
+    end
+  end
+
+  A1 --> |Catch tablet| BB
+
+  %% --- Bag composition & voucher collections ---
+  subgraph CC[Bag composition data]
+    C1[Crab: Sex, weight]
+    C2[Fish, size-varying: Weight, sex, length]
+    C3[Fish, small: Weight, sex]
+    C4[Invertebrates, colonial: Weight]
+    C5[Invertebrates, other: Weight, count]
+
+    subgraph VV[Voucher collections]
+      V1[Fish collections in 10% formalin]
+      V2[Invertebrate collections in ethanol]
+    end
+  end
+
+  A3 --> C1
+  A3 --> C2
+  A3 --> |Catch tablet| C3
+  A3 --> C4
+  A3 --> C5
+
+  %% --- Individual specimen data & special projects ---
+  subgraph SS[Individual specimen data]
+    S1[Length, width, weight, shell condition]
+    S2[Otolith, length, width, weight, sex]
+    S3[Length, sex]
+    S4[Diet/stomach samples]
+
+    subgraph PP[Non-core science project requests]
+      P1[Specimen bag and tag] --> P5[Observer collections]
+      P1 --> P6[Museum collections]
+      P1 --> P7[Research samples]
+      P2[SAT/PAT fish and crab tagging]
+      P3[Species condition]
+      P4[Genetics]
+    end
+  end
+
+  C1 --> |Crab tablet| S1
+  C2 --> |Specimen tablet| S2
+  C2 --> |Length tablet| S3
+  C2 --> |Stomach tablet| S4
+
+  %% Valid Mermaid styling (fill + border stroke)
+  style AA fill:#ffffff,stroke:#666666
+  style BB fill:#f5f5dc,stroke:#666666
+  style CC fill:#f5f5dc,stroke:#666666
+  style VV fill:#ffffff,stroke:#666666
+  style SS fill:#f5f5dc,stroke:#666666
+  style PP fill:#ffffff,stroke:#666666
 ```
 
-The objective of this process is to take raw data, QA/QC and clean these data, curate standard data products for these survey. Please note, through this process we are not providing "data" (what we consider lower level data material; see the data levels section below) but "data products", which is intended to facilitate the most fool-proof standard interpretation of the data. These data products only use data from standard and validated hauls, and has undergone careful review. 
+### Production Pipeline (`run.R`)
 
-**Once survey data collected on the vessel has been checked and validated**, the [`gap_products/code/run.R`](https://github.com/afsc-gap-products/gap_products/blob/main/code/run.R) script is used to orchestrate a sequence of programs that calculate the standard data products resulting from the NOAA AFSC GAP bottom trawl surveys. Standard data products are the CPUE, BIOMASS, SIZECOMP, and AGECOMP tables in the `GAP_PRODUCTS` Oracle schema. The tables are slated to be updated twice a year: once after the survey season following finalization of that summer's bottom trawl survey data to incorporate the new catch, size, and effort data and once prior to an upcoming survey to incorporate new age data that were processed after the prior summer's survey season ended. This second pre-survey production run will also incorporate changes in the data due to the specimen voucher process as well as other post-hoc changes in the survey data. 
+The objective of this pipeline is to take raw survey observations, perform QA/QC and cleaning, and curate standardized **data products** rather than unvalidated raw tables (see [Data Levels](#data-levels) below). These products include only standard, validated hauls that have undergone full post-survey review.
 
-> The data from these surveys constitute a **living data set** so we can continue to **provide the best available data to all partners, stakeholders, and fellow scientists**. 
+Once vessel data have been checked and validated, [`gap_products/code/run.R`](https://github.com/afsc-gap-products/gap_products/blob/main/code/run.R) orchestrates the calculation of standard design-based products—`CPUE`, `BIOMASS`, `SIZECOMP`, and `AGECOMP`—in the `GAP_PRODUCTS` Oracle schema (@fig-workflow). Production tables are refreshed across **four scheduled milestones per year** (@tbl-refresh-schedule): after summer survey finalization, after Bering Sea pollock otoliths are aged in early fall, after winter taxonomic/voucher updates, and after spring age updates.
+
+::: {.callout-note}
+## Living Dataset
+The data from these surveys constitute a **living dataset** so we can continuously incorporate new age reads, voucher identifications, and QA/QC corrections—providing the best available scientific data to partners, stakeholders, and fellow scientists.
+:::
 
 ```{mermaid}
 %%| label: fig-workflow
-%%| fig-cap: "Simplified data workflow from boat to production."
+%%| fig-cap: "Simplified data workflow from raw shipboard collection (Level 0) to public analysis-ready products (Levels 2–3)."
 
 flowchart LR
-A([Catch data deck tablet]) --> B1[METIS Biological data editing software]
-A1([Length data deck tablets]) --> B1
-A2([Specimen data deck tablet]) --> B1
-A3([Haul performance w/ Marport sensors]) --> B2[Poseidon haul data] 
-A4([CTD]) --> B2
-A5([sea state obersvations]) --> B2
-A6([HOBO bottom contact sensor]) --> B2
-A7{{navmaps R package for navigation}} --> B2
-B1 --> C[GIDES & RACE_EDIT Oracle schema & whole-survey review & data checking]
-B2 --> C
-C --> D[RACEBASE and RACE_DATA Oracle schemata]
-D1{{gapindex R package}} --> F[Public Data Product: tables in GAP_PRODUCTS Oracle schema]
-D2{{gap_products R scripts}} --> F
-D --> D1
-D1 --> D2
-D --> F
-subgraph AA[Data Level 0: Raw]
-A
-A1
-A2
-A3
-A4
-A5
-A6
-A7
-end
-subgraph BB[Data Level 1: QA/QC'ed data]
-B1
-B2
-end
-subgraph CC[Data Level 2: Analysis ready product for internal use]
-C
-D
-end
-subgraph FF[Data Level 3: Analysis ready product for external/public use]
-F
-end
-style AA fill:beige,::
-style BB fill:white,::
-style CC fill:beige,::
-style FF fill:white,::
+  %% --- Level 0: Raw shipboard & sensor data ---
+  subgraph AA[Data Level 0: Raw]
+    A([Catch data deck tablet])
+    A1([Length data deck tablets])
+    A2([Specimen data deck tablet])
+    A3([Haul performance w/ Marport sensors])
+    A4([CTD])
+    A5([Sea state observations])
+    A6([HOBO bottom contact sensor])
+    A7{{navmaps R package for navigation}}
+  end
+
+  %% --- Level 1: QA/QC'd internal databases ---
+  subgraph BB[Data Level 1: QA/QC'd Data]
+    B1[METIS biological data editing software]
+    B2[Poseidon haul data]
+    C[GIDES & RACE_EDIT Oracle schema: whole-survey review]
+    D[RACEBASE & RACE_DATA Oracle schemata]
+  end
+
+  %% --- Levels 2–3: Analysis-ready production tables ---
+  subgraph FF[Data Levels 2–3: Analysis-Ready Production Products]
+    D1{{gapindex R package}}
+    D2{{gap_products R scripts}}
+    F[Public & Partner Products: GAP_PRODUCTS Oracle schema]
+  end
+
+  %% Biological inputs -> METIS
+  A --> B1
+  A1 --> B1
+  A2 --> B1
+
+  %% Haul & environmental inputs -> Poseidon
+  A3 --> B2
+  A4 --> B2
+  A5 --> B2
+  A6 --> B2
+  A7 --> B2
+
+  %% QA/QC -> Internal Oracle -> Production pipeline
+  B1 --> C
+  B2 --> C
+  C --> D
+  D --> D1
+  D1 --> D2
+  D1 --> F
+  D2 --> F
+  D --> F
+
+  style AA fill:#f5f5dc,stroke:#666666
+  style BB fill:#ffffff,stroke:#666666
+  style FF fill:#f5f5dc,stroke:#666666
 ```
 
-### During each data product run cycle:
+### Steps in Each Production Run Cycle
 
-1.  The `gapindex` R package is used to calculate the four major standard GAP_PRODUCTS data tables: CPUE, BIOMASS, SIZECOMP, AGECOMP across regions, year, and taxa. 
-
-2.  Each updated data table is compared to what is currently on GAP_PRODUCTS. Any new/removed/modified records are documented and checked to make sure the changes are intentional and pushed to a stage table in GAP_PRODUCTS. 
-
-3.  GAP_PRODUCTS tables are then updated to reflect the new changes in the data table.
-
-4.  GAP_PRODUCTS tables from the AFSC Oracle server are then transferred to the AKFIN Oracle server in the GAP_PRODUCTS_STAGE schema. 
-
-5.  A changelog that summarizes data table changes are uploaded to the News section of the gap_products website. 
+1. **Calculate standard products:** The `gapindex` R package computes the four core `GAP_PRODUCTS` tables (`CPUE`, `BIOMASS`, `SIZECOMP`, `AGECOMP`) across survey regions, years, and taxa.
+2. **Diff & stage review:** Each newly generated table is compared against the current production table in `GAP_PRODUCTS`. Added, removed, and modified records are logged and verified as intentional before pushing to a staging table.
+3. **Update AFSC Oracle:** Verified staging tables are promoted to the live `GAP_PRODUCTS` schema.
+4. **Sync to AKFIN:** Updated `GAP_PRODUCTS` tables are transferred from the AFSC Oracle server to the AKFIN Oracle server (`GAP_PRODUCTS_STAGE` schema).
+5. **Publish changelog:** A summary of table changes is posted to the [News](intro-news.qmd) page of this documentation site.
 
 ```{r}
-dat <- data.frame(matrix(data = c(
-  "TABLE NAMES" ,"TABLE TYPE","REFRESH FREQUENCY",
-  
-  "AGECOMP\nBIOMASS\nCPUE\nSIZECOMP",
-  "TABLE",
-  "Quarterly: manually updated according to the following schedule\nLate Summer: after survey data are finalized for each region surveyed\nEarly Fall: after Bering Sea pollock otoliths are read\nWinter: If there are changes to the taxonomic tables\nLate Spring: after Spring ages are updated",
-  
-  "CRUISE\nHAUL\nLENGTH\nSPECIMEN", 
-  "MATERIALIZED VIEW",
-  "As needed: Refreshes any time the underlying tables for these queries change.",
-  
-  "SURVEY_DESIGN", 
-  "TABLE", 
-  "Annually (beginning of year): manually updated.",
-  
-  "AREA\nSTRATUM_GROUPS\nMETADATA_COLUMN\nMETADATA_TABLE",
-  "TABLE",
-  "As needed: manually updated.",
-  
-  "SPECIMEN_COUNT",
-  "VIEW",
-  "When queried."), ncol = 3, byrow = TRUE)
+#| label: tbl-refresh-schedule
+#| tbl-cap: "Refresh schedule and database object types for tables and views in the `GAP_PRODUCTS` Oracle schema."
+#| echo: false
+#| message: false
+#| warning: false
+
+library(flextable)
+
+# Define table groups, Oracle object types, and refresh cadence
+refresh_df <- data.frame(
+  `TABLE NAMES` = c(
+    "AGECOMP\nBIOMASS\nCPUE\nSIZECOMP",
+    "CRUISE\nHAUL\nLENGTH\nSPECIMEN",
+    "SURVEY_DESIGN",
+    "AREA\nSTRATUM_GROUPS\nMETADATA_COLUMN\nMETADATA_TABLE",
+    "SPECIMEN_COUNT"
+  ),
+  `TABLE TYPE` = c(
+    "TABLE",
+    "MATERIALIZED VIEW",
+    "TABLE",
+    "TABLE",
+    "VIEW"
+  ),
+  `REFRESH FREQUENCY` = c(
+    paste(
+      "Quarterly (manually updated across four milestones):",
+      "- Late Summer: after survey data are finalized for each surveyed region",
+      "- Early Fall: after Bering Sea pollock otoliths are read",
+      "- Winter: when taxonomic or voucher tables are updated",
+      "- Late Spring: after spring age reads are finalized",
+      sep = "\n"
+    ),
+    "As needed: refreshes whenever underlying source tables change.",
+    "Annually (beginning of year): manually updated.",
+    "As needed: manually updated.",
+    "Real-time: computed dynamically when queried."
+  ),
+  check.names = FALSE
 )
-names(dat) <- dat[1,]
-dat <- dat[2:nrow(dat),] 
 
-t0 <- dat |> 
-  flextable::flextable() |> # col_keys = names(dat)[-ncol(dat)]
-  flextable::theme_zebra() |> 
+refresh_df |>
+  flextable::flextable() |>
+  flextable::theme_zebra() |>
+  flextable::valign(valign = "top", part = "body") |>
   flextable::autofit()
-
-t0
-
 ```
 
+### Downstream End-Users (Data Level 4)
 
 ```{mermaid}
 %%| label: fig-data-used
-%%| fig-cap: "Major end-users of the GAP data product tables. "
+%%| fig-cap: "Major downstream analytical products, portals, and end-users of the `GAP_PRODUCTS` tables."
 
-flowchart
-subgraph AA[Data Level 4]
-A[GAP_PRODUCTS Oracle data product tables] --> C[Data process reports & presentations]
-A --> G3{{esrindex R package}}
-G3 --> G1[ESP: Ecosystem Status Reports]
-G3 --> G2[ESR: Ecosystem and Socioeconomic Profiles]
-G3 --> C
-G3 --> G4[Stock assessment risk assessment tables]
-A --> D[Outreach]
-D --> E[Plan Team Presentations]
-D --> F[Community Highlight Documents]
-D --> H[Survey progress & temperature maps]
-A --> I[Data Platforms]
-I --> J[AKFIN: Alaska Fisheries Information Network]
-I --> K[FOSS: Fisheries One Stop Shop]
-I --> L{{afscgap Python package}}
-A --> M[Model-Based Indices]
-M --> N{{VAST/tinyVAST}}
-M --> O{{sdmTMB}}
-M --> P[EFH: Essential Fish Habitat]
-F
-end
-style AA fill:beige,::
+flowchart TD
+  subgraph AA[Data Level 4: Downstream Products & Applications]
+    A[GAP_PRODUCTS Oracle data product tables]
 
+    %% Reports & Ecosystem products
+    A --> C[Data reports & presentations]
+    A --> G3{{esrindex R package}}
+    G3 --> G1[ESR: Ecosystem Status Reports]
+    G3 --> G2[ESP: Ecosystem and Socioeconomic Profiles]
+    G3 --> C
+    G3 --> G4[Stock assessment risk tables]
+
+    %% Outreach
+    A --> D[Outreach]
+    D --> E[Plan Team presentations]
+    D --> F[Community Highlight documents]
+    D --> H[Survey progress & temperature maps]
+
+    %% Public & partner data platforms
+    A --> I[Data Platforms]
+    I --> J[AKFIN: Alaska Fisheries Information Network]
+    I --> K[FOSS: Fisheries One Stop Shop]
+    I --> L{{afscgap Python package}}
+
+    %% Model-based products
+    A --> M[Model-Based Indices]
+    M --> N{{VAST / tinyVAST}}
+    M --> O{{sdmTMB}}
+    M --> P[EFH: Essential Fish Habitat]
+  end
+
+  style AA fill:#f5f5dc,stroke:#666666
 ```
 
-## Data levels {#data-levels}
+---
 
-GAP produces numerous data products that are subjected to different levels of processing, ranging from raw to highly-derived. The suitability of these data products for analysis varies and there is ambiguity about which data products can be used for which purpose. This ambiguity can create challenges in communicating about data products and potentially lead to misunderstanding and misuse of data. One approach to communicating about the level of processing applied to data products and their suitability for analysis is to describe data products using a Data Processing Level system. Data Processing Level systems are widely used in earth system sciences to characterize the extent of processing that has been applied to data products. For example, the NOAA National Centers for Environmental Information (NCEI) Satellite Program uses a Data Processing Level system to describe data on a scale of 0-4, where Level 0 is raw data and Level 4 is model output or results from analysis. Example of how [NASA remote sensing data products](https://ladsweb.modaps.eosdis.nasa.gov/search/) are shared through a public data portal with levels of data processing and documentation.
+## Data Levels {#data-levels}
 
-For more information, see [Sean Rohan's October 2022 SCRUGS presentation](https://docs.google.com/presentation/d/1rWSZpeghWJqzWMIa5oBc4BCoy-zy1Yue86RoTw58u6M/edit?usp=sharing) on the topic.
+GAP produces datasets at multiple stages of processing, from raw vessel files to modeled management indicators. Using a standardized **Data Processing Level** framework—modeled on earth-science systems such as the NOAA NCEI Satellite Program and [NASA remote sensing data portals](https://ladsweb.modaps.eosdis.nasa.gov/search/)—clarifies which products are appropriate for a given analysis and prevents misinterpretation.
 
--   **Level 0**: Raw and unprocessed data. Ex: Data on the G drive, some tables in RACE_DATA
--   **Level 1**: Data products with QA/QC applied that may or may not be expanded to analysis units, but either not georeferenced or does not include full metadata. Ex: Some tables in RACE_DATA and RACEBASE
--   **Level 2**: Analysis-ready data products that are derived for a standardized extent and account for zeros and missing/bad data. Ex: CPUE tables, some data products in public-facing archives and repositories
--   **Level 3**: Data products that are synthesized across a standardized extent, often inputs in a higher-level analytical product. Ex: Abundance indices, some data products in public-facing archives and repositories
--   **Level 4**: Analytically generated data products that are derived from lower-level data, often to inform management. Ex: Biological reference points from stock assessments, Essential Fish Habitat layers, indicators in Ecosystem Status Reports and Ecosystem and Socioeconomic Profiles
+For additional background, see [Sean Rohan's October 2022 SCRUGS presentation](https://docs.google.com/presentation/d/1rWSZpeghWJqzWMIa5oBc4BCoy-zy1Yue86RoTw58u6M/edit?usp=sharing).
+
+| Data Level | Description | Examples |
+| :--- | :--- | :--- |
+| **Level 0** | Raw, unprocessed field data. | Files on the G drive; raw tables in `RACE_DATA`. |
+| **Level 1** | QA/QC'd data that may be expanded to sampling units but are not yet standardized or accompanied by complete public metadata. | Validated tables in `RACE_DATA` and `RACEBASE`. |
+| **Level 2** | Analysis-ready, haul-level products derived for a standardized extent that account for zero-catch hauls and missing/bad hauls. | `GAP_PRODUCTS.CPUE` and public FOSS catch/haul tables. |
+| **Level 3** | Synthesized design-based indices aggregated across standardized survey strata and areas, ready as inputs to higher-level models. | `GAP_PRODUCTS.BIOMASS`, `SIZECOMP`, and `AGECOMP`. |
+| **Level 4** | Analytically modeled outputs derived from lower-level products to directly inform fishery management. | Stock assessment biological reference points, Essential Fish Habitat (EFH) layers, ESR/ESP indicators. |
+

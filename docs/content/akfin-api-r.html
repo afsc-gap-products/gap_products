@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Access API data via R – GAP Production Data Documentation</title>
+<title>8&nbsp; Access Data via AKFIN (Database &amp; API) – GAP Production Data Documentation</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -20,42 +26,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
 }
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
 }
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
 }
-</style>
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -65,19 +56,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../content/foss-platform.html" rel="next">
-<link href="../content/akfin-oracle-sql-r.html" rel="prev">
+<link href="../content/product-oracle-sql-r.html" rel="prev">
 <link href="../img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-37d1ee9bb9e4ee22461313e7e1f9d1dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ca2f424470eac22994ca27c9f3ccd3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -118,7 +108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/akfin-api-r.html"><span class="chapter-title">Access API data via R</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/akfin-api-r.html"><span class="chapter-title">Access Data via AKFIN (Database &amp; API)</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -220,12 +210,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access data via Oracle and R</span></a>
+  <a href="../content/product-oracle-sql-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access Data via Oracle and R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/akfin-api-r.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Access API data via R</span></a>
+  <a href="../content/akfin-api-r.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Access Data via AKFIN (Database &amp; API)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -235,12 +225,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and R</span></a>
+  <a href="../content/foss-api-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access via API and Python</span></a>
+  <a href="../content/foss-api-py.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Access FOSS API via Python</span></a>
   </div>
 </li>
       </ul>
@@ -302,8 +292,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#load-packages-and-helpful-functions" id="toc-load-packages-and-helpful-functions" class="nav-link active" data-scroll-target="#load-packages-and-helpful-functions"><span class="header-section-number">8.0.1</span> Load packages and helpful functions</a></li>
-  <li><a href="#ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme" id="toc-ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme" class="nav-link" data-scroll-target="#ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme"><span class="header-section-number">8.1</span> Ex. Direct database query in R using the akfingapdata R package README:</a></li>
+  <li><a href="#the-alaska-fisheries-information-network" id="toc-the-alaska-fisheries-information-network" class="nav-link active" data-scroll-target="#the-alaska-fisheries-information-network"><span class="header-section-number">8.1</span> The Alaska Fisheries Information Network</a></li>
+  <li><a href="#data-access-options" id="toc-data-access-options" class="nav-link" data-scroll-target="#data-access-options"><span class="header-section-number">8.2</span> Data Access Options</a>
+  <ul class="collapse">
+  <li><a href="#akfin-answers-bi-portal" id="toc-akfin-answers-bi-portal" class="nav-link" data-scroll-target="#akfin-answers-bi-portal"><span class="header-section-number">8.2.1</span> AKFIN Answers (BI Portal)</a></li>
+  </ul></li>
+  <li><a href="#option-1-direct-akfin-oracle-database-connection-in-r" id="toc-option-1-direct-akfin-oracle-database-connection-in-r" class="nav-link" data-scroll-target="#option-1-direct-akfin-oracle-database-connection-in-r"><span class="header-section-number">8.3</span> Option 1: Direct AKFIN Oracle Database Connection in R</a>
+  <ul class="collapse">
+  <li><a href="#connect-to-akfin-oracle" id="toc-connect-to-akfin-oracle" class="nav-link" data-scroll-target="#connect-to-akfin-oracle"><span class="header-section-number">8.3.1</span> Connect to AKFIN Oracle</a></li>
+  <li><a href="#ex.-query-gap_products.biomass-via-sql" id="toc-ex.-query-gap_products.biomass-via-sql" class="nav-link" data-scroll-target="#ex.-query-gap_products.biomass-via-sql"><span class="header-section-number">8.3.2</span> Ex. Query <code>GAP_PRODUCTS.BIOMASS</code> via SQL</a></li>
+  </ul></li>
+  <li><a href="#option-2-akfin-web-services-api-via-r" id="toc-option-2-akfin-web-services-api-via-r" class="nav-link" data-scroll-target="#option-2-akfin-web-services-api-via-r"><span class="header-section-number">8.4</span> Option 2: AKFIN Web Services (API) via R</a>
+  <ul class="collapse">
+  <li><a href="#endpoint-url-structure" id="toc-endpoint-url-structure" class="nav-link" data-scroll-target="#endpoint-url-structure"><span class="header-section-number">8.4.1</span> Endpoint URL Structure</a></li>
+  <li><a href="#load-packages-authenticate-with-akfingapdata" id="toc-load-packages-authenticate-with-akfingapdata" class="nav-link" data-scroll-target="#load-packages-authenticate-with-akfingapdata"><span class="header-section-number">8.4.2</span> Load Packages &amp; Authenticate with <code>{akfingapdata}</code></a></li>
+  <li><a href="#ex.-pull-catch-data-with-akfingapdata" id="toc-ex.-pull-catch-data-with-akfingapdata" class="nav-link" data-scroll-target="#ex.-pull-catch-data-with-akfingapdata"><span class="header-section-number">8.4.3</span> Ex. Pull Catch Data with <code>{akfingapdata}</code></a></li>
+  <li><a href="#ex.-custom-httr-helper-function-alternative-to-akfingapdata" id="toc-ex.-custom-httr-helper-function-alternative-to-akfingapdata" class="nav-link" data-scroll-target="#ex.-custom-httr-helper-function-alternative-to-akfingapdata"><span class="header-section-number">8.4.4</span> Ex. Custom <code>httr</code> Helper Function (Alternative to <code>{akfingapdata}</code>)</a></li>
+  </ul></li>
+  <li><a href="#cite-these-data" id="toc-cite-these-data" class="nav-link" data-scroll-target="#cite-these-data"><span class="header-section-number">8.5</span> Cite These Data</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/afsc-gap-products/gap_products/edit/main/content/akfin-api-r.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/akfin-api-r.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/afsc-gap-products/gap_products/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -328,9 +334,10 @@ function googleTranslateElementInit() {
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/akfin-api-r.html"><span class="chapter-title">Access API data via R</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/product-intro.html">GAP Production Data</a></li><li class="breadcrumb-item"><a href="../content/akfin-api-r.html"><span class="chapter-title">Access Data via AKFIN (Database &amp; API)</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Access API data via R</span></h1>
+<h1 class="title"><span class="chapter-title">Access Data via AKFIN (Database &amp; API)</span></h1>
+<p class="subtitle lead">Querying GAP_PRODUCTS tables through the Alaska Fisheries Information Network (AKFIN) using Oracle or R web services</p>
 </div>
 
 
@@ -347,23 +354,122 @@ function googleTranslateElementInit() {
 </header>
 
 
-<p>AKFIN has developed web services (apis) to distribute GAP data. Like the GAP_PRODUCTS schema, these are under active development. These do not require VPN or an oracle connection but they are protected by Oracle authentication, please contact matt.callahan@noaa.gov for information on how to get an api token to use this option.</p>
-<p>The url structure is “https://apex.psmfc.org/akfin/data_marts/gap_products/gap_[base table name]” . For example “https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass” is the base url to get data from the akfin_biomass table. Web services linked to large tables have mandatory parameters to reduce data download size. For example to get agecomp data for Bering Sea pollock in area_id 10 in 2022 you would use “https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass?survey_definition_id=98&amp;area_id=10&amp;species_code=21740&amp;start_year=2022&amp;end_year=2022”.</p>
-<p>If you’re using R to pull data through web services you might find the <a href="https://github.com/MattCallahan-NOAA/akfingapdata/tree/main">akfingapdata</a> (pronounced <strong>akfin-gap-data</strong> not <strong>ak-eff-ing-app-data</strong>) R package helpful.</p>
-<section id="load-packages-and-helpful-functions" class="level3" data-number="8.0.1">
-<h3 data-number="8.0.1" class="anchored" data-anchor-id="load-packages-and-helpful-functions"><span class="header-section-number">8.0.1</span> Load packages and helpful functions</h3>
+<p>These production data are used directly by stock assessment authors and are distributed through the <a href="https://akfin.psmfc.org/">Alaska Fisheries Information Network (AKFIN)</a>.</p>
+<section id="the-alaska-fisheries-information-network" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="the-alaska-fisheries-information-network"><span class="header-section-number">8.1</span> The Alaska Fisheries Information Network</h2>
+<p>The <strong>Alaska Fisheries Information Network (AKFIN)</strong> is a regional program that consolidates and supports the processing, analysis, and reporting of fisheries data for Alaskan fisheries. AKFIN integrates this information into a single data management system using consistent methods and standardized formats, enabling fishery managers, scientists, and partner agencies to conduct stock assessments using <code>GAP_PRODUCTS</code> bottom trawl survey data.</p>
 </section>
-<section id="ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme"><span class="header-section-number">8.1</span> Ex. Direct database query in R using the <a href="https://github.com/MattCallahan-NOAA/akfingapdata/blob/main/README.Rmd">akfingapdata R package README</a>:</h2>
-<p>Sign into akfin with token (need to request token from AKFIN)</p>
-<div class="cell" data-tbl-cap="Ex. 2: Load catch data with {akfingapdata}. ">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>akfingapdata<span class="sc">::</span><span class="fu">get_gap_catch</span>()[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>] <span class="sc">|&gt;</span> </span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">flextable</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">theme_zebra</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="data-access-options" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="data-access-options"><span class="header-section-number">8.2</span> Data Access Options</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Access Method</th>
+<th style="text-align: left;">Best For</th>
+<th style="text-align: left;">Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Direct AKFIN Oracle DB</strong></td>
+<td style="text-align: left;">AFSC staff running custom SQL joins in R, Python, or SQL Developer</td>
+<td style="text-align: left;">NOAA network/VPN + AKFIN Oracle account + <code>tnsnames.ora</code> entry</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>AKFIN Web Services (API)</strong></td>
+<td style="text-align: left;">Pulling <code>GAP_PRODUCTS</code> tables into R <strong>without VPN or Oracle drivers</strong></td>
+<td style="text-align: left;">AKFIN API token (contact <code>matt.callahan@noaa.gov</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>AKFIN Answers</strong></td>
+<td style="text-align: left;">Browser-based Oracle BI dashboards <em>(planned for <code>GAP_PRODUCTS</code>)</em></td>
+<td style="text-align: left;">Separate AKFIN Answers login</td>
+</tr>
+</tbody>
+</table>
+<section id="akfin-answers-bi-portal" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="akfin-answers-bi-portal"><span class="header-section-number">8.2.1</span> AKFIN Answers (BI Portal)</h3>
+<p><a href="https://akfin.psmfc.org/akfin-answers/">AKFIN Answers</a> is an Oracle BI tool used to distribute data to stock assessors and other users (credentials are separate from direct AKFIN Oracle logins). Distribution of <code>GAP_PRODUCTS</code> on AKFIN Answers is planned but not yet implemented. The legacy <em>RACE Survey</em> tab on the stock assessment dashboard contains reports generated from deprecated tables that predated <code>GAP_PRODUCTS</code>; AKFIN retains these for reference, but they are not updated from 2024 onward.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-akfin-platform" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-akfin-platform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../img/akfin.jpg" class="img-fluid figure-img" width="932">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-akfin-platform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Alaska Fisheries Information Network (AKFIN) platform.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="option-1-direct-akfin-oracle-database-connection-in-r" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="option-1-direct-akfin-oracle-database-connection-in-r"><span class="header-section-number">8.3</span> Option 1: Direct AKFIN Oracle Database Connection in R</h2>
+<p>AFSC employees on the NOAA network or VPN can connect directly to the AKFIN Oracle database. Note that this is a <strong>separate database</strong> from the internal AFSC Oracle database and requires its own credentials and a <code>tnsnames.ora</code> entry from NOAA IT.</p>
+<section id="connect-to-akfin-oracle" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="connect-to-akfin-oracle"><span class="header-section-number">8.3.1</span> Connect to AKFIN Oracle</h3>
+</section>
+<section id="ex.-query-gap_products.biomass-via-sql" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="ex.-query-gap_products.biomass-via-sql"><span class="header-section-number">8.3.2</span> Ex. Query <code>GAP_PRODUCTS.BIOMASS</code> via SQL</h3>
+<hr>
+</section>
+</section>
+<section id="option-2-akfin-web-services-api-via-r" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="option-2-akfin-web-services-api-via-r"><span class="header-section-number">8.4</span> Option 2: AKFIN Web Services (API) via R</h2>
+<p>AKFIN provides REST web services (APIs) to distribute <code>GAP_PRODUCTS</code> data <strong>without requiring a NOAA VPN or local Oracle client</strong>. Because these endpoints are protected by Oracle authentication, email <strong>matt.callahan@noaa.gov</strong> to request an API token.</p>
+<section id="endpoint-url-structure" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="endpoint-url-structure"><span class="header-section-number">8.4.1</span> Endpoint URL Structure</h3>
+<p>Every table follows the base pattern:</p>
+<p><code>https://apex.psmfc.org/akfin/data_marts/gap_products/gap_&lt;base_table_name&gt;</code></p>
+<p>For example, <code>https://apex.psmfc.org/akfin/data_marts/gap_products/gap_biomass</code> queries the <code>biomass</code> table. Endpoints for large tables require filter parameters to limit download size. For example, to pull <strong>age composition</strong> (<code>gap_agecomp</code>) for Eastern Bering Sea (<code>98</code>) walleye pollock (<code>21740</code>) in <code>area_id = 10</code> for <code>2022</code>:</p>
+<pre class="text"><code>[https://apex.psmfc.org/akfin/data_marts/gap_products/gap_agecomp?survey_definition_id=98&amp;area_id=10&amp;species_code=21740&amp;start_year=2022&amp;end_year=2022](https://apex.psmfc.org/akfin/data_marts/gap_products/gap_agecomp?survey_definition_id=98&amp;area_id=10&amp;species_code=21740&amp;start_year=2022&amp;end_year=2022)</code></pre>
+</section>
+<section id="load-packages-authenticate-with-akfingapdata" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="load-packages-authenticate-with-akfingapdata"><span class="header-section-number">8.4.2</span> Load Packages &amp; Authenticate with <code>{akfingapdata}</code></h3>
+<p>The <a href="https://github.com/MattCallahan-NOAA/akfingapdata/tree/main"><code>akfingapdata</code></a> R package (pronounced <strong>akfin-gap-data</strong>, not <em>ak-eff-ing-app-data</em>) wraps these web services into tidy R functions.</p>
+</section>
+<section id="ex.-pull-catch-data-with-akfingapdata" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="ex.-pull-catch-data-with-akfingapdata"><span class="header-section-number">8.4.3</span> Ex. Pull Catch Data with <code>{akfingapdata}</code></h3>
+</section>
+<section id="ex.-custom-httr-helper-function-alternative-to-akfingapdata" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="ex.-custom-httr-helper-function-alternative-to-akfingapdata"><span class="header-section-number">8.4.4</span> Ex. Custom <code>httr</code> Helper Function (Alternative to <code>{akfingapdata}</code>)</h3>
+<p>If you prefer calling the REST endpoint directly with <code>httr</code>, you can wrap <code>httr::GET()</code> in a reusable helper function:</p>
+<hr>
+</section>
+</section>
+<section id="cite-these-data" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="cite-these-data"><span class="header-section-number">8.5</span> Cite These Data</h2>
+<p>Use the <a href="https://github.com/afsc-gap-products/gap_products/blob/main/content/references.bib">BibTeX citation</a> below when citing GAP production data obtained via AKFIN <span class="citation" data-cites="GAPakfin">(<a href="end-refs.html#ref-GAPakfin" role="doc-biblioref">Alaska Fisheries Information Network (AKFIN), 2024</a>)</span>, and append <code>note = {Accessed: mm/dd/yyyy}</code> with your access date.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "@misc{GAPakfin,"                                                                                   
+ [2] "  author = {{Alaska Fisheries Information Network (AKFIN)}}, "                                     
+ [3] "  institution = {{NOAA Fisheries Alaska Fisheries Science Center, Groundfish Assessment Program}},"
+ [4] "  year = {2024}, "                                                                                 
+ [5] "  title = {{AFSC} Groundfish Assessment Program Design-Based Production Data},"                    
+ [6] "  howpublished = {https://akfinbi.psmfc.org/analytics/},"                                          
+ [7] "  url = {https://www.psmfc.org/program/alaska-fisheries-information-network-akfin},"               
+ [8] "  publisher = {{U.S. Dep. Commer.}},"                                                              
+ [9] "  copyright = {Public Domain} "                                                                    
+[10] "}"                                                                                                 </code></pre>
+</div>
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-GAPakfin" class="csl-entry" role="listitem">
+Alaska Fisheries Information Network (AKFIN). (2024). <em><span>AFSC</span> groundfish assessment program design-based production data</em>. <span>NOAA Fisheries Alaska Fisheries Science Center, Groundfish Assessment Program</span>; https://akfinbi.psmfc.org/analytics/; <span>U.S. Dep. Commer.</span> <a href="https://www.psmfc.org/program/alaska-fisheries-information-network-akfin">https://www.psmfc.org/program/alaska-fisheries-information-network-akfin</a>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -769,8 +875,8 @@ function googleTranslateElementInit() {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../content/akfin-oracle-sql-r.html" class="pagination-link" aria-label="Access data via Oracle and R">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Access data via Oracle and R</span></span>
+      <a href="../content/product-oracle-sql-r.html" class="pagination-link" aria-label="Access Data via Oracle and R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Access Data via Oracle and R</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
