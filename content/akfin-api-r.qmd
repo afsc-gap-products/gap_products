@@ -17,6 +17,22 @@ knitr::opts_chunk$set(eval = FALSE, echo = TRUE, include = TRUE)
 options(scipen = 999)
 ```
 
+[AKFIN Answers](https://akfin.psmfc.org/akfin-answers/) is an Oracle BI tool used for distributing data to stock assessors and other users. Usernames and passwords are distinct from direct AKFIN database credentials. 
+
+```{r table-locations, eval = TRUE, echo = FALSE}
+akfin_views <- RODBC::sqlQuery(
+  channel = channel,
+  query = "SELECT table_name 
+FROM all_tables
+WHERE owner = 'GAP_PRODUCTS'
+AND TABLE_NAME IN ('CRUISE', 'HAUL', 'CPUE', 'ENVIRONMETNAL', )")
+
+str00 <- print_table_metadata(channel = channel, 
+                              locations = akfin_views$TABLE_NAME) 
+```
+
+`r str00` 
+
 These production data are used directly by stock assessment authors and are distributed through the [Alaska Fisheries Information Network (AKFIN)](https://akfin.psmfc.org/).
 
 ## The Alaska Fisheries Information Network

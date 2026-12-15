@@ -48,7 +48,6 @@ book:
         - content/foss-platform.qmd
         - content/foss-api-r.qmd
         - content/foss-api-py.qmd
-        # - content/foss-oracle-r.qmd
     - part: content/other-intro.qmd
       chapters:
         - content/other-pkgs.qmd

@@ -6829,47 +6829,171 @@ Connection}\label{close-your-oracle-connection}
 \end{Highlighting}
 \end{Shaded}
 
-\chapter{Access API data via R}\label{access-api-data-via-r}
+\chapter{Access Data via AKFIN (Database \&
+API)}\label{access-data-via-akfin-database-api}
 
-AKFIN has developed web services (apis) to distribute GAP data. Like the
-GAP\_PRODUCTS schema, these are under active development. These do not
-require VPN or an oracle connection but they are protected by Oracle
-authentication, please contact matt.callahan@noaa.gov for information on
-how to get an api token to use this option.
+Querying GAP\_PRODUCTS tables through the Alaska Fisheries Information
+Network (AKFIN) using Oracle or R web services
 
-The url structure is
-``https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_{[}base
-table name{]}'' . For example
-``https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_biomass''
-is the base url to get data from the akfin\_biomass table. Web services
-linked to large tables have mandatory parameters to reduce data download
-size. For example to get agecomp data for Bering Sea pollock in area\_id
-10 in 2022 you would use
-``https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_biomass?survey\_definition\_id=98\&area\_id=10\&species\_code=21740\&start\_year=2022\&end\_year=2022''.
+\hfill\break
 
-If you're using R to pull data through web services you might find the
-\href{https://github.com/MattCallahan-NOAA/akfingapdata/tree/main}{akfingapdata}
-(pronounced \textbf{akfin-gap-data} not \textbf{ak-eff-ing-app-data}) R
-package helpful.
+These production data are used directly by stock assessment authors and
+are distributed through the \href{https://akfin.psmfc.org/}{Alaska
+Fisheries Information Network (AKFIN)}.
 
-\subsection{Load packages and helpful
-functions}\label{load-packages-and-helpful-functions}
+\section{The Alaska Fisheries Information
+Network}\label{the-alaska-fisheries-information-network-1}
 
-\section{\texorpdfstring{Ex. Direct database query in R using the
-\href{https://github.com/MattCallahan-NOAA/akfingapdata/blob/main/README.Rmd}{akfingapdata
-R package
-README}:}{Ex. Direct database query in R using the akfingapdata R package README:}}\label{ex.-direct-database-query-in-r-using-the-akfingapdata-r-package-readme}
+The \textbf{Alaska Fisheries Information Network (AKFIN)} is a regional
+program that consolidates and supports the processing, analysis, and
+reporting of fisheries data for Alaskan fisheries. AKFIN integrates this
+information into a single data management system using consistent
+methods and standardized formats, enabling fishery managers, scientists,
+and partner agencies to conduct stock assessments using
+\texttt{GAP\_PRODUCTS} bottom trawl survey data.
 
-Sign into akfin with token (need to request token from AKFIN)
+\section{Data Access Options}\label{data-access-options-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Access Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Best For
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requirements
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Direct AKFIN Oracle DB} & AFSC staff running custom SQL joins in
+R, Python, or SQL Developer & NOAA network/VPN + AKFIN Oracle account +
+\texttt{tnsnames.ora} entry \\
+\textbf{AKFIN Web Services (API)} & Pulling \texttt{GAP\_PRODUCTS}
+tables into R \textbf{without VPN or Oracle drivers} & AKFIN API token
+(contact \texttt{matt.callahan@noaa.gov}) \\
+\textbf{AKFIN Answers} & Browser-based Oracle BI dashboards
+\emph{(planned for \texttt{GAP\_PRODUCTS})} & Separate AKFIN Answers
+login \\
+\end{longtable}
+}
+
+\subsection{AKFIN Answers (BI Portal)}\label{akfin-answers-bi-portal}
+
+\href{https://akfin.psmfc.org/akfin-answers/}{AKFIN Answers} is an
+Oracle BI tool used to distribute data to stock assessors and other
+users (credentials are separate from direct AKFIN Oracle logins).
+Distribution of \texttt{GAP\_PRODUCTS} on AKFIN Answers is planned but
+not yet implemented. The legacy \emph{RACE Survey} tab on the stock
+assessment dashboard contains reports generated from deprecated tables
+that predated \texttt{GAP\_PRODUCTS}; AKFIN retains these for reference,
+but they are not updated from 2024 onward.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=6.22in,height=\textheight,keepaspectratio]{content/../img/akfin.jpg}
+
+}
+
+\caption{\label{fig-akfin-platform}Alaska Fisheries Information Network
+(AKFIN) platform.}
+
+\end{figure}%
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Option 1: Direct AKFIN Oracle Database Connection in
+R}\label{option-1-direct-akfin-oracle-database-connection-in-r}
+
+AFSC employees on the NOAA network or VPN can connect directly to the
+AKFIN Oracle database. Note that this is a \textbf{separate database}
+from the internal AFSC Oracle database and requires its own credentials
+and a \texttt{tnsnames.ora} entry from NOAA IT.
+
+\subsection{Connect to AKFIN Oracle}\label{connect-to-akfin-oracle}
+
+\subsection{\texorpdfstring{Ex. Query \texttt{GAP\_PRODUCTS.BIOMASS} via
+SQL}{Ex. Query GAP\_PRODUCTS.BIOMASS via SQL}}\label{ex.-query-gap_products.biomass-via-sql}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Option 2: AKFIN Web Services (API) via
+R}\label{option-2-akfin-web-services-api-via-r}
+
+AKFIN provides REST web services (APIs) to distribute
+\texttt{GAP\_PRODUCTS} data \textbf{without requiring a NOAA VPN or
+local Oracle client}. Because these endpoints are protected by Oracle
+authentication, email \textbf{matt.callahan@noaa.gov} to request an API
+token.
+
+\subsection{Endpoint URL Structure}\label{endpoint-url-structure}
+
+Every table follows the base pattern:
+
+\texttt{https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_\textless{}base\_table\_name\textgreater{}}
+
+For example,
+\texttt{https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_biomass}
+queries the \texttt{biomass} table. Endpoints for large tables require
+filter parameters to limit download size. For example, to pull
+\textbf{age composition} (\texttt{gap\_agecomp}) for Eastern Bering Sea
+(\texttt{98}) walleye pollock (\texttt{21740}) in
+\texttt{area\_id\ =\ 10} for \texttt{2022}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{akfingapdata}\SpecialCharTok{::}\FunctionTok{get\_gap\_catch}\NormalTok{()[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{] }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{head}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-\NormalTok{  flextable}\SpecialCharTok{::}\FunctionTok{flextable}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
-\NormalTok{  flextable}\SpecialCharTok{::}\FunctionTok{theme\_zebra}\NormalTok{()}
+\NormalTok{[https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_agecomp?survey\_definition\_id=98\&area\_id=10\&species\_code=21740\&start\_year=2022\&end\_year=2022](https://apex.psmfc.org/akfin/data\_marts/gap\_products/gap\_agecomp?survey\_definition\_id=98\&area\_id=10\&species\_code=21740\&start\_year=2022\&end\_year=2022)}
 \end{Highlighting}
 \end{Shaded}
+
+\subsection{\texorpdfstring{Load Packages \& Authenticate with
+\texttt{\{akfingapdata\}}}{Load Packages \& Authenticate with \{akfingapdata\}}}\label{load-packages-authenticate-with-akfingapdata}
+
+The
+\href{https://github.com/MattCallahan-NOAA/akfingapdata/tree/main}{\texttt{akfingapdata}}
+R package (pronounced \textbf{akfin-gap-data}, not
+\emph{ak-eff-ing-app-data}) wraps these web services into tidy R
+functions.
+
+\subsection{\texorpdfstring{Ex. Pull Catch Data with
+\texttt{\{akfingapdata\}}}{Ex. Pull Catch Data with \{akfingapdata\}}}\label{ex.-pull-catch-data-with-akfingapdata}
+
+\subsection{\texorpdfstring{Ex. Custom \texttt{httr} Helper Function
+(Alternative to
+\texttt{\{akfingapdata\}})}{Ex. Custom httr Helper Function (Alternative to \{akfingapdata\})}}\label{ex.-custom-httr-helper-function-alternative-to-akfingapdata}
+
+If you prefer calling the REST endpoint directly with \texttt{httr}, you
+can wrap \texttt{httr::GET()} in a reusable helper function:
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Cite These Data}\label{cite-these-data}
+
+Use the
+\href{https://github.com/afsc-gap-products/gap_products/blob/main/content/references.bib}{BibTeX
+citation} below when citing GAP production data obtained via AKFIN
+(Alaska Fisheries Information Network (AKFIN), 2024), and append
+\texttt{note\ =\ \{Accessed:\ mm/dd/yyyy\}} with your access date.
+
+\begin{verbatim}
+ [1] "@misc{GAPakfin,"                                                                                   
+ [2] "  author = {{Alaska Fisheries Information Network (AKFIN)}}, "                                     
+ [3] "  institution = {{NOAA Fisheries Alaska Fisheries Science Center, Groundfish Assessment Program}},"
+ [4] "  year = {2024}, "                                                                                 
+ [5] "  title = {{AFSC} Groundfish Assessment Program Design-Based Production Data},"                    
+ [6] "  howpublished = {https://akfinbi.psmfc.org/analytics/},"                                          
+ [7] "  url = {https://www.psmfc.org/program/alaska-fisheries-information-network-akfin},"               
+ [8] "  publisher = {{U.S. Dep. Commer.}},"                                                              
+ [9] "  copyright = {Public Domain} "                                                                    
+[10] "}"                                                                                                 
+\end{verbatim}
 
 \chapter{Using the FOSS platform}\label{using-the-foss-platform}
 
@@ -9196,6 +9320,47 @@ P. Dang (2011). \emph{Cruise Report F/T Seafisher Cruise SF201101
 (August 13th - September 4th, 2011): Atka Mackerel Tag Recovery Seguam
 Pass, Tanaga Pass and Petrel Bank, Aleutian Islands Alaska}. Cruise
 Report SF201101. NOAA Alaska Fisheries Science Center.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Pacific Cod Tagging}\label{pacific-cod-tagging}
+
+Rand, K. M., C. Levy, S. McDermott, J. Nielsen, B. K. Prohaska, A.
+Vinson, A. Dowlin, and E. H. Markowitz (2026). \emph{Pacific cod
+satellite tagging results from Gulf of Alaska deployments: Spring 2024}.
+NOAA Tech. Memo. NMFS-AFSC-524. NOAA Alaska Fisheries Science Center.
+DOI: \href{https://doi.org/10.25923\%2F07ge-bq62}{10.25923/07ge-bq62}.
+URL: \url{https://repository.library.noaa.gov/view/noaa/74168}.
+
+Rand, K. M., C. Levy, S. McDermott, J. Nielsen, B. K. Prohaska, E.
+Dawson, A. Dowlin, and E. H. Markowitz (2026a). \emph{Pacific cod
+satellite tagging results from Gulf of Alaska deployments: Spring 2023}.
+NOAA Tech. Memo. NMFS-AFSC-523. NOAA Alaska Fisheries Science Center.
+DOI: \href{https://doi.org/10.25923\%2Fvww6-7885}{10.25923/vww6-7885}.
+URL: \url{https://repository.library.noaa.gov/view/noaa/74167}.
+
+Rand, K. M., C. Levy, S. McDermott, J. Nielsen, B. K. Prohaska, E.
+Dawson, A. Dowlin, and E. H. Markowitz (2026b). \emph{Pacific cod
+satellite tagging results from Gulf of Alaska deployments: Spring 2022}.
+NOAA Tech. Memo. NMFS-AFSC-522. NOAA Alaska Fisheries Science Center.
+DOI: \href{https://doi.org/10.25923\%2F5zng-ye40}{10.25923/5zng-ye40}.
+URL: \url{https://repository.library.noaa.gov/view/noaa/74166}.
+
+Rand, K. M., C. Levy, S. McDermott, J. Nielsen, B. K. Prohaska, R.
+Haehn-Tam, E. Dawson, A. Dowlin, and E. H. Markowitz (2026).
+\emph{Pacific cod satellite tagging results from Gulf of Alaska
+deployments: Spring 2021}. NOAA Tech. Memo. NMFS-AFSC-518. NOAA Alaska
+Fisheries Science Center. DOI:
+\href{https://doi.org/10.25923\%2Fz1r2-rz05}{10.25923/z1r2-rz05}. URL:
+\url{https://repository.library.noaa.gov/view/noaa/73939}.
+
+Markowitz, E. H., K. M. Rand, D. Bryan, E. Dawson, A. Dowlin, C. Levy,
+S. McDermott, J. Nielsen, B. Prohaska, and S. Rohan (2025).
+\emph{Pacific cod satellite tagging results from the Bering Sea summer
+2019 deployments}. NOAA Tech. Memo. NMFS-AFSC-497. NOAA Alaska Fisheries
+Science Center. DOI:
+\href{https://doi.org/10.25923\%2Fegkq-tj76}{10.25923/egkq-tj76}. URL:
+\url{https://doi.org/10.25923/egkq-tj76}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
