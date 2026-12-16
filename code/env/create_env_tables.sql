@@ -51,10 +51,7 @@ CREATE TABLE ENVIRONMENTAL (
   VALUE      NUMBER(11,6)  NOT NULL, 
   
   -- Foreign Key Constraints
-  --CONSTRAINT fk_env_hauljoin 
-    --FOREIGN KEY (HAULJOIN) REFERENCES RACEBASE.HAUL(HAULJOIN), 
-    
-    CONSTRAINT fk_env_instrument 
+  CONSTRAINT fk_env_instrument 
     FOREIGN KEY (INSTRUMENT) REFERENCES INSTRUMENT_CODES(INSTRUMENT),
     
   CONSTRAINT fk_env_direction 
@@ -63,15 +60,31 @@ CREATE TABLE ENVIRONMENTAL (
   CONSTRAINT fk_env_variable 
     FOREIGN KEY (VARIABLE) REFERENCES VARIABLE_CODES(VARIABLE),
     
+  -- Check Constraints
+  CONSTRAINT chk_env_depth_m 
+    CHECK (DEPTH_M >= 0),  
+  
   -- Composite Primary Key Constraint
   CONSTRAINT pk_env_data 
     PRIMARY KEY (HAULJOIN, DIRECTION, DEPTH_M, VARIABLE)
 );
+
+-- Trigger to check that HAULJOIN values match what is in RACEBASE.HAUL 
+CREATE OR REPLACE TRIGGER trg_env_chk_hauljoin
+  BEFORE INSERT OR UPDATE OF HAULJOIN ON ENVIRONMENTAL
+  FOR EACH ROW
+DECLARE
+  v_exists NUMBER;
+BEGIN
+  SELECT COUNT(*)
+    INTO v_exists
+    FROM RACEBASE.HAUL
+   WHERE HAULJOIN = :NEW.HAULJOIN;
+
+  IF v_exists = 0 THEN
+    RAISE_APPLICATION_ERROR(-20001, 'Invalid HAULJOIN: not found in RACEBASE.HAUL');
+  END IF;
+END;
+/
+
 GRANT SELECT ON ENVIRONMENTAL TO PUBLIC;
-
-
-
-
-
-
-
